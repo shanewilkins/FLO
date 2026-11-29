@@ -285,7 +285,7 @@ The 0.4 gate explicitly excludes multi-page publication, automatic child maps,
 Yellow Belt swimlane and spaghetti acceptance, and Green Belt value-stream-map
 acceptance.
 
-#### Next sprint: Pydantic input validation
+#### Pydantic input validation
 
 Take selective Pydantic adoption first, starting with configuration validation,
 then trial Pint in movement analysis before designing source quantity models.
@@ -357,19 +357,90 @@ deferred. See [core language](specs/core_language.md) and
 
 ### 0.5: Yellow Belt Delivery
 
-- Complete the accepted multi-page SPPM publication boundary, including Typst
-  composition, stable step references, continuation anchors, child maps,
-  deterministic warnings, and strict-mode failures.
-- Make first-class authored locations and optional spatial geometry complete and
-  well-validated for Yellow Belt source, canonical IR, JSON, and public API use.
-- Deliver Yellow Belt acceptance for swimlane maps and for material, people,
-  aggregate, and worker-level spaghetti maps, including deterministic partial
-  rendering and strict missing-spatial behavior.
-- Provide the deterministic review bundle needed for multi-page and multi-view
-  review, with canonical JSON, provenance, model identity, and warnings.
-- Add measurement profiles and compact, detailed, and machine-readable
-  measurement projections for the Yellow Belt book, while keeping telemetry
-  and value-stream-map belt acceptance out of the 0.5 release gate.
+The [book's Yellow Belt workflow contract](design/yellow_belt_workflow_contract.md)
+defines the learner artifacts and shared Riverside acceptance checks. FLO's
+[Riverside request-review example](../examples/reference/riverside/README.md)
+provides reusable modeling and diagnostic examples. The course deliverables below
+use the Riverside referral case and its staged records.
+
+#### Next sprint: Yellow Belt delivery
+
+Start with the Chapter 22 model and Chapter 24 Box 3 rerun. Schedule all work
+below in this sprint. Estimates are hands-on effort. Course, book, and lss4py
+ownership and availability need confirmation with those teams. The estimates
+exclude curriculum review, creation of staged evidence, and release scheduling.
+
+Confirm the course inputs at sprint kickoff. The learner run needs the pinned
+initial archive. The later exercises need the structured observation packet,
+layout and routes where applicable, and the capstone case brief and inputs.
+Track those dependencies with the course team alongside the runnable artifacts.
+
+**Riverside Box 3 milestone — 6–11 person-days across teams**
+
+- [ ] **Chapter 22 model and repair exercise — FLO and course, 2–3 days.**
+  Deliver a versioned referral current-state `.flo` model, a partial learner
+  starter, and a repair exercise with actionable, source-located diagnostics.
+  Verify the roles, handoffs, decision branches, parallel work, and clarification
+  loop against a known referral history. Produce a readable single-page print
+  SPPM SVG and canonical JSON with a stable administrative-completion step ID.
+- [ ] **Chapter 24 observation table and A3 handoff — course, FLO, and lss4py,
+  2–4 days.** Deliver a runnable marimo notebook using the staged initial
+  Riverside extract. Use Polars to preserve one row per referral, the first
+  recorded administrative completion's event ID, and the explicit mapping
+  from `admin_complete` to the FLO step. State the start and end definitions,
+  eligibility, cutoff, units, and exclusions. Report eligible, recorded-complete,
+  and unresolved counts and verify `RV2-0002006` at two calendar days. Link the
+  lss4py summary, companion observation table, portable projection, and SPPM
+  SVG from Box 3. Keep observed elapsed intervals separate from modeled timing.
+- [ ] **Compatible released dependency set — FLO, lss4py, and course, 1–2 days.**
+  Record and lock one learner package set. Verify that FLO accepts display-only
+  timing profiles without an invalid-duration warning, and that lss4py accepts
+  the actual FLO producer version and round-trips the referral model's step IDs
+  and rework metadata. Use the display-only timing fix already on `master` as
+  the FLO patch baseline and coordinate adapter support for the patch version.
+  Record the released summary API and its percentile convention if used.
+- [ ] **Clean learner setup and end-to-end check — course and FLO, 1–2 days.**
+  Document the Node.js prerequisite and add a real SPPM render to the learner
+  setup check. From a clean environment, prepare the pinned learner archive
+  and rerun validation, repair, rendering, export, and the Box 3 notebook.
+  Record the input release, exact commands and package versions, artifact
+  paths, expected outputs, acceptance owner, and verification date.
+
+**Later course artifacts — 3–6 person-days across teams**
+
+- [ ] **Chapter 30 current/proposed comparison — course and FLO.** Deliver a
+  separately revisioned proposed `.flo` model and comparable SVGs for the A3.
+  Preserve IDs for corresponding steps, label proposed assumptions, and retain
+  the observed baseline and evidence references. Use the course observation
+  packet for any measured touch time or process-cycle efficiency and use
+  supplied coordinates and route observations for any spaghetti exercise.
+- [ ] **Chapter 34 regeneration and Chapter 35 capstone — course and FLO.**
+  Deliver a script that rebuilds the Riverside model and evidence artifacts
+  from pinned inputs, preserving source and step IDs, definitions, exclusions,
+  and expected results. Once the course defines the inventory/ordering case,
+  deliver and rehearse its FLO starter, validation, SPPM SVG, and JSON handoff.
+
+**FLO publication and renderer acceptance — 3–6 engineering weeks**
+
+- [ ] **Multi-page SPPM publication.** Deliver Typst source and page SVGs for
+  accepted linear and nonlinear fixtures. Verify stable step references,
+  continuation anchors, child maps, deterministic warnings, and strict-mode
+  failures for unsupported splits. Record which graph shapes can paginate.
+- [ ] **Spatial source and renderer acceptance.** Verify authored locations
+  and optional geometry through source validation, canonical IR, JSON, and the
+  Python API. Check printed swimlane output and material, people, aggregate,
+  and worker-level spaghetti views. Verify deterministic partial output and
+  strict rejection when required coordinates are missing.
+- [ ] **Deterministic multi-view review bundle.** Deliver a supported command
+  or API that writes the selected views, canonical JSON, and a manifest with
+  model identity, provenance, and structured warnings. Verify that repeat runs
+  on identical inputs produce identical artifacts and manifest entries.
+- [ ] **Measurement publication.** Verify the existing measurement profiles
+  through compact diagram labels and canonical JSON. Deliver a detailed view
+  that preserves basis, statistic and unit, sample count and unit, evidence
+  reference, and missingness. Test observed, simulated, and estimated profiles,
+  including explicit zero and display-only measurements. Telemetry and
+  value-stream-map acceptance remain outside the 0.5 release gate.
 
 #### 0.5 Deferred Backlog
 
@@ -381,8 +452,6 @@ without promotion through the normative requirements process.
   connector clearance, and local rework-loop routing.
 - Add a first-class monochrome output profile with deliberate patterns, border
   treatments, and non-color semantic distinctions.
-- Complete rich detailed measurement publication beyond the now-implemented
-  profile, provenance, sample-count and selector primitives.
 - Add dedicated generic-branch and dispatch visualization without presenting a
   generic branch as a decision.
 - Coordinate downstream book adoption of released themes, fixtures, and
