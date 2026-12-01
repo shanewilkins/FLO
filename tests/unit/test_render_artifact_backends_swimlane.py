@@ -54,11 +54,41 @@ def test_reference_swimlane_svg_artifact_is_deterministic():
     }
 
 
-def _render_reference_swimlane():
-    path = Path("examples/reference/swimlane.flo")
-    adapter_model = parse_adapter(
-        path.read_text(encoding="utf-8"), source_path=str(path)
+def test_compiled_swimlane_preserves_lane_names_and_fits_long_labels():
+    artifact = _render_reference_swimlane(
+        lane_name="AP17 referring practice",
+        task_name="Record administrative completion",
     )
+    root = ET.fromstring(artifact.content)  # noqa: S314 - Renderer-produced SVG.
+    lane = next(
+        element for element in root.iter() if element.get("data-lane-id") == "requester"
+    )
+    node = next(
+        element
+        for element in root.iter()
+        if element.get("data-node-id") == "draft_request"
+    )
+
+    assert lane.get("aria-label") == "AP17 referring practice"
+    assert any(element.text == "AP17 referring practice" for element in root.iter())
+    shape, *labels = node
+    lines = [label.text or "" for label in labels]
+    assert " ".join(lines) == "Record administrative completion"
+    assert len(labels) > 2
+    assert max(map(len, lines)) * 12 < float(shape.attrib["width"])
+    top = float(shape.attrib["y"])
+    bottom = top + float(shape.attrib["height"])
+    assert all(top < float(label.attrib["y"]) < bottom for label in labels)
+
+
+def _render_reference_swimlane(
+    *, lane_name: str = "Requester", task_name: str = "Draft Request"
+):
+    path = Path("examples/reference/swimlane.flo")
+    source = path.read_text(encoding="utf-8")
+    source = source.replace("name: Requester", f"name: {lane_name}")
+    source = source.replace("name: Draft Request", f"name: {task_name}")
+    adapter_model = parse_adapter(source, source_path=str(path))
     ir = compile_adapter(adapter_model)
     validate_ir(ir)
     ensure_schema_aligned(ir)

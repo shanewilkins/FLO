@@ -23,6 +23,15 @@ A swimlane diagram depends on:
 When lane assignments are incomplete, FLO may still render the process, but the
 responsibility view becomes partial rather than disappearing entirely.
 
+Render the swimlane from the same validated `.flo` source used for SPPM and
+canonical JSON. For the Riverside Yellow Belt responsibility exercise in
+Chapter 23, use the print theme and top-to-bottom flow:
+
+```sh
+flo render riverside-intake.flo --diagram swimlane --orientation tb \
+  --theme print --layout-fit fit-strict --render-to riverside-intake-swimlane.svg
+```
+
 ## Normative characteristics
 
 A swimlane diagram in FLO must satisfy the following characteristics:
@@ -34,6 +43,8 @@ A swimlane diagram in FLO must satisfy the following characteristics:
 2. Lane-based grouping
    - Nodes with lane assignments must be organized by lane so responsibility
      boundaries are visible.
+   - Labels use declared lane names where supplied. Work labels wrap within
+     their node shapes so a reader can follow the route between tasks.
 
 3. Usable handling of unlaned nodes
    - Nodes without lane assignments must remain renderable even when they do

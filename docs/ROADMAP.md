@@ -358,14 +358,16 @@ deferred. See [core language](specs/core_language.md) and
 ### 0.5: Yellow Belt Delivery
 
 The [book's Yellow Belt workflow contract](design/yellow_belt_workflow_contract.md)
-defines the learner artifacts and shared Riverside acceptance checks. FLO's
-[Riverside request-review example](../examples/reference/riverside/README.md)
+snapshot defines the learner artifacts and shared Riverside acceptance checks.
+The book's current full sequence numbers the former Chapters 22 and 24 as
+Chapters 24 and 26.
+FLO's [Riverside request-review example](../examples/reference/riverside/README.md)
 provides reusable modeling and diagnostic examples. The course deliverables below
 use the Riverside referral case and its staged records.
 
 #### Next sprint: Yellow Belt delivery
 
-Start with the Chapter 22 model and Chapter 24 Box 3 rerun. Schedule all work
+Start with the Chapter 24 model and Chapter 26 Box 3 rerun. Schedule all work
 below in this sprint. Estimates are hands-on effort. Course, book, and lss4py
 ownership and availability need confirmation with those teams. The estimates
 exclude curriculum review, creation of staged evidence, and release scheduling.
@@ -377,13 +379,18 @@ Track those dependencies with the course team alongside the runnable artifacts.
 
 **Riverside Box 3 milestone — 6–11 person-days across teams**
 
-- [ ] **Chapter 22 model and repair exercise — FLO and course, 2–3 days.**
+- [ ] **Chapter 24 model and repair exercise — FLO and course, 2–3 days.**
   Deliver a versioned referral current-state `.flo` model, a partial learner
   starter, and a repair exercise with actionable, source-located diagnostics.
   Verify the roles, handoffs, decision branches, parallel work, and clarification
   loop against a known referral history. Produce a readable single-page print
   SPPM SVG and canonical JSON with a stable administrative-completion step ID.
-- [ ] **Chapter 24 observation table and A3 handoff — course, FLO, and lss4py,
+- [ ] **Chapter 23 responsibility view — FLO and course.** Verify a swimlane
+  SVG from the same Riverside intake source in the released learner environment.
+  Check the declared lane names, the document-request handoff, the expected
+  AP17 response, and the return to central intake review at the intended print
+  size. Use the swimlane to discuss ownership and the SPPM for Chapter 24.
+- [ ] **Chapter 26 observation table and A3 handoff — course, FLO, and lss4py,
   2–4 days.** Deliver a runnable marimo notebook using the staged initial
   Riverside extract. Use Polars to preserve one row per referral, the first
   recorded administrative completion's event ID, and the explicit mapping
@@ -399,42 +406,67 @@ Track those dependencies with the course team alongside the runnable artifacts.
   and rework metadata. Use the display-only timing fix already on `master` as
   the FLO patch baseline and coordinate adapter support for the patch version.
   Record the released summary API and its percentile convention if used.
-- [ ] **Clean learner setup and end-to-end check — course and FLO, 1–2 days.**
-  Document the Node.js prerequisite and add a real SPPM render to the learner
-  setup check. From a clean environment, prepare the pinned learner archive
-  and rerun validation, repair, rendering, export, and the Box 3 notebook.
-  Record the input release, exact commands and package versions, artifact
-  paths, expected outputs, acceptance owner, and verification date.
+- [ ] **Riverside Yellow Belt smoke test (YBW-01–05) — course and FLO,
+  1–2 days.** Provide one entry point in the student repo. Document the Node.js
+  prerequisite, prepare the pinned learner archive in a clean environment,
+  and run the checks offline. Validate and repair the model, regenerate
+  swimlane and single-page SPPM SVGs, and verify the export and portable
+  projection retain the `admin_complete` → `administrative_completion`
+  mapping and rework edge. Rerun Box 3, confirm one row per referral, and
+  reproduce the three AP17 cases at zero days, six days, and unresolved
+  at cutoff. Record the input release, commands and package versions,
+  artifact paths, expected outputs, acceptance owner, and verification date.
+  This is the first Yellow Belt smoke-test release gate.
 
 **Later course artifacts — 3–6 person-days across teams**
 
-- [ ] **Chapter 30 current/proposed comparison — course and FLO.** Deliver a
+- [ ] **Chapter 32 current/proposed comparison — course and FLO.** Deliver a
   separately revisioned proposed `.flo` model and comparable SVGs for the A3.
   Preserve IDs for corresponding steps, label proposed assumptions, and retain
   the observed baseline and evidence references. Use the course observation
   packet for any measured touch time or process-cycle efficiency and use
   supplied coordinates and route observations for any spaghetti exercise.
-- [ ] **Chapter 34 regeneration and Chapter 35 capstone — course and FLO.**
+- [ ] **Chapter 36 regeneration and Chapter 37 capstone — course and FLO.**
   Deliver a script that rebuilds the Riverside model and evidence artifacts
   from pinned inputs, preserving source and step IDs, definitions, exclusions,
   and expected results. Once the course defines the inventory/ordering case,
   deliver and rehearse its FLO starter, validation, SPPM SVG, and JSON handoff.
 
-**FLO publication and renderer acceptance — 3–6 engineering weeks**
+**Yellow Belt smoke-test extensions**
 
-- [ ] **Multi-page SPPM publication.** Deliver Typst source and page SVGs for
-  accepted linear and nonlinear fixtures. Verify stable step references,
-  continuation anchors, child maps, deterministic warnings, and strict-mode
-  failures for unsupported splits. Record which graph shapes can paginate.
+Add these checks to the same student-repo entry point as the course reviews
+the fixtures and their expected outputs. Learner interpretation and judgment
+are assessed through the chapter exercises and A3.
+
+- [ ] **Quality tools, probability, and inference (YBW-06–08) — course and
+  lss4py.** Generate one representative quality chart from checked inputs,
+  reproduce the exact Lady Tasting Tea enumeration result, and verify the
+  effect estimate and interval against a reviewed study fixture.
+- [ ] **Countermeasures, reproducibility, and capstone (YBW-09–10) — course and
+  FLO.** Reproduce one pilot calculation and rerun the current/proposed artifact
+  build, verifying model revisions, proposed-state labels, and evidence links.
+  Run a minimal capstone example once the case inputs and expected outputs
+  are reviewed.
+
+**FLO publication and renderer acceptance**
+
+- [ ] **Swimlane graphical improvements.** Use the Chapter 23 Riverside SVG
+  as the acceptance fixture. Keep authored lane names visible, size and wrap
+  work labels within their shapes, and keep decision and return labels clear
+  of the canvas edge. Review the direction of the two cross-lane handoffs,
+  the distinction between forward and rework routes in monochrome, and the
+  readability of the final SVG at its intended print size. Verify repeatable
+  SVG output with the released learner package.
 - [ ] **Spatial source and renderer acceptance.** Verify authored locations
   and optional geometry through source validation, canonical IR, JSON, and the
   Python API. Check printed swimlane output and material, people, aggregate,
   and worker-level spaghetti views. Verify deterministic partial output and
   strict rejection when required coordinates are missing.
 - [ ] **Deterministic multi-view review bundle.** Deliver a supported command
-  or API that writes the selected views, canonical JSON, and a manifest with
-  model identity, provenance, and structured warnings. Verify that repeat runs
-  on identical inputs produce identical artifacts and manifest entries.
+  or API that writes the selected standalone views, canonical JSON, and a
+  manifest with model identity, provenance, and structured warnings. Verify
+  that repeat runs on identical inputs produce identical artifacts and
+  manifest entries.
 - [ ] **Measurement publication.** Verify the existing measurement profiles
   through compact diagram labels and canonical JSON. Deliver a detailed view
   that preserves basis, statistic and unit, sample count and unit, evidence
@@ -462,6 +494,11 @@ without promotion through the normative requirements process.
 
 ### 0.6: Green Belt Delivery
 
+- [ ] **Multi-page SPPM publication.** Deliver Typst source and page SVGs for
+  accepted linear and nonlinear fixtures. Verify stable step references,
+  continuation anchors, child-map publication, deterministic warnings,
+  strict-mode failures for unsupported splits, and review-bundle provenance.
+  Record which graph shapes can paginate.
 - Ratify the Green Belt language and book specification before adding new
   release-blocking scope.
 - Complete formal Green Belt acceptance for the maintained value-stream-map

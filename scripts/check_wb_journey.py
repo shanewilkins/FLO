@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Rehearse FLO's first-run White Belt authoring journey.
-
-The established script name is retained for release-automation compatibility.
-"""
+"""Rehearse FLO's first-run White Belt authoring journey."""
 
 from __future__ import annotations
 
@@ -39,7 +36,7 @@ def _run(
 
 def rehearse(flo_command: str) -> dict[str, object]:
     """Run the scaffold, validate, render, and export journey in isolation."""
-    with tempfile.TemporaryDirectory(prefix="flo-yb-journey-") as raw_directory:
+    with tempfile.TemporaryDirectory(prefix="flo-wb-journey-") as raw_directory:
         workspace = Path(raw_directory)
         resolved_flo = shutil.which(flo_command) or flo_command
         sibling_python = Path(resolved_flo).with_name("python")

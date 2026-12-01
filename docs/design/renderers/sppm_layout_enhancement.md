@@ -3,9 +3,9 @@
 Status: accepted
 
 Release ownership: 0.2 owns publication prerequisites and standalone SPPM
-hardening. 0.4 owns stable sized single-page SPPM for White Belt. 0.5 owns the
-complete multi-page and child-map publication acceptance boundary for Yellow
-Belt.
+hardening. 0.4 owns stable sized single-page SPPM for White Belt. 0.6 owns
+multi-page publication acceptance, including continuation and child-map
+references across the publication series.
 
 ## 0) Locked Decisions (May 2026)
 

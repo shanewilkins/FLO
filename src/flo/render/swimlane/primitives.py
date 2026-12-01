@@ -8,6 +8,7 @@ from typing import Any
 from .._diagnostics import RenderDiagnostic
 from ..layout_core.models import LayoutBounds
 from ..options import RenderOptions
+from .labels import NODE_FONT_PX, NODE_LINE_PX, node_label_lines
 
 
 def svg_defs(options: RenderOptions) -> list[str]:
@@ -30,11 +31,25 @@ def lane_svg(lane: Any, options: RenderOptions) -> list[str]:
     """Render one responsibility lane frame."""
     role = options.resolved_theme.role("lane")
     return [
-        f'<g data-lane-id="{escape(str(lane.id), quote=True)}">',
+        (
+            f'<g data-lane-id="{escape(str(lane.id), quote=True)}" '
+            f'aria-label="{escape(str(lane.label), quote=True)}">'
+        ),
         f'<rect x="{lane.bounds.x_px:.1f}" y="{lane.bounds.y_px:.1f}" width="{lane.bounds.width_px:.1f}" height="{lane.bounds.height_px:.1f}" rx="18" fill="{role.fill}" stroke="{role.border}" stroke-width="1.5" />',
-        f'<text x="{lane.bounds.x_px + 8.0:.1f}" y="{lane.bounds.y_px - 6.0:.1f}" font-family="Helvetica" font-size="12" font-weight="700" fill="{role.title_text}">{escape(str(lane.label))}</text>',
         "</g>",
     ]
+
+
+def lane_label_svg(lane: Any, options: RenderOptions) -> str:
+    """Draw the lane title over routes with a canvas-colored outline."""
+    theme = options.resolved_theme
+    role = theme.role("lane")
+    return (
+        f'<text x="{lane.bounds.x_px + 8.0:.1f}" y="{lane.bounds.y_px - 6.0:.1f}" '
+        f'font-family="Helvetica" font-size="12" font-weight="700" '
+        f'fill="{role.title_text}" stroke="{theme.canvas_background}" stroke-width="3" '
+        f'paint-order="stroke">{escape(str(lane.label))}</text>'
+    )
 
 
 def node_svg(
@@ -51,8 +66,15 @@ def node_svg(
     kind = str(node.kind or "task").lower()
     label = str(node.label or node.id)
     role = _node_role(kind, raw_node=raw_node, options=options)
+    lines = node_label_lines(label, kind)
+    line_height = NODE_LINE_PX * options.resolved_theme.typography_scale
+    baseline = y + height / 2.0 + 4.0 * options.resolved_theme.typography_scale
+    baseline -= (len(lines) - 1) * line_height / 2.0
     parts = [
-        f'<g data-node-id="{escape(str(node.id), quote=True)}" data-node-kind="{escape(kind, quote=True)}">',
+        (
+            f'<g data-node-id="{escape(str(node.id), quote=True)}" '
+            f'data-node-kind="{escape(kind, quote=True)}" aria-label="{escape(label, quote=True)}">'
+        ),
         *_node_shape(
             kind=kind,
             x=x,
@@ -62,7 +84,12 @@ def node_svg(
             fill=role.fill,
             border=role.border,
         ),
-        f'<text x="{x + width / 2.0:.1f}" y="{y + height / 2.0 + 5.0:.1f}" text-anchor="middle" font-family="Helvetica" font-size="12" font-weight="600" fill="{role.title_text}">{escape(label)}</text>',
+        *(
+            f'<text x="{x + width / 2.0:.1f}" y="{baseline + i * line_height:.1f}" '
+            f'text-anchor="middle" font-family="Helvetica" font-size="{NODE_FONT_PX}" '
+            f'font-weight="600" fill="{role.title_text}">{escape(line)}</text>'
+            for i, line in enumerate(lines)
+        ),
         "</g>",
     ]
     return parts
@@ -72,6 +99,7 @@ def edge_svg(
     *,
     edge_path: Any,
     options: RenderOptions,
+    canvas_bounds: LayoutBounds | None = None,
     diagnostics: list[RenderDiagnostic] | None = None,
     **_unused: Any,
 ) -> tuple[list[str], tuple[LayoutBounds, ...]]:
@@ -91,8 +119,15 @@ def edge_svg(
     ]
     if edge_path.label:
         label_x, label_y = _edge_label_point(edge_path, points=points)
+        label = str(edge_path.label)
+        half_width = len(label) * 11 * options.resolved_theme.typography_scale / 2.0
+        if canvas_bounds is not None:
+            half_width = min(half_width, canvas_bounds.width_px / 2.0)
+            left = canvas_bounds.x_px + half_width
+            right = canvas_bounds.x_px + canvas_bounds.width_px - half_width
+            label_x = max(left, min(label_x, right))
         parts.append(
-            f'<text x="{label_x:.1f}" y="{label_y - 5.0:.1f}" text-anchor="middle" font-family="Helvetica" font-size="11" fill="{role.detail_text}">{escape(str(edge_path.label))}</text>'
+            f'<text x="{label_x:.1f}" y="{label_y - 5.0:.1f}" text-anchor="middle" font-family="Helvetica" font-size="11" fill="{role.detail_text}">{escape(label)}</text>'
         )
     parts.append("</g>")
     return parts, ()

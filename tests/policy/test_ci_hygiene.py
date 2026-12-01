@@ -202,4 +202,4 @@ def test_publish_checks_tag_and_sdist_before_upload():
     assert "uv build dist/*.tar.gz --wheel" in steps[build_index]["run"]
     assert "twine check --strict" in steps[build_index]["run"]
     assert "scripts/check_release_artifacts.py" in steps[build_index]["run"]
-    assert "scripts/check_yb_journey.py" in steps[smoke_index]["run"]
+    assert "scripts/check_wb_journey.py" in steps[smoke_index]["run"]

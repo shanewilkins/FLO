@@ -7,6 +7,8 @@
 - Treat omitted or null `analysis_input` on display-only timing profiles as
   intentionally unselected, without invalid-duration warnings. Keep those values
   out of modeled totals and retain incomplete-timing diagnostics.
+- Preserve declared lane names in swimlane SVGs, fit long task labels within
+  their nodes, and keep transition labels away from the canvas edges.
 
 ## 0.5.0
 

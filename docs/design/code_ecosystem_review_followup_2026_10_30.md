@@ -41,7 +41,8 @@ were modified, and this closure does not certify migrated book/lss4py consumers.
   checks pass. The release-tag validator was exercised with `v0.5.0`; no tag was
   created and nothing was published.
 - A temporary clean installed wheel imports all **169** modules and completes
-  `scripts/check_yb_journey.py`. Archived review probes produce identical
+  the White Belt journey script, now `scripts/check_wb_journey.py`. Archived
+  review probes produce identical
   corrected FLO-owned results from source and the installed wheel: nested NaN
   and sets fail E0222 at the supplied result field, and Unicode references pass.
   The clean cache-selected install uses Pydantic 2.14.1/core 2.50.1; the source

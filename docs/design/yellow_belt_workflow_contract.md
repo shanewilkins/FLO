@@ -3,6 +3,10 @@
 Planning snapshot from the [book-owned workflow contract](https://github.com/shanewilkins/modern-process-improvement/blob/master/docs/specifications/yellow_belt_workflow_contract.md), copied 2026-11-28.
 Use the book copy for revisions to chapter scope and the shared walkthrough.
 
+The chapter numbers below reflect the snapshot. The current full book numbers
+“Building a Process Model in FLO” as Chapter 24 and “Transforming and Summarizing
+Data” as Chapter 26, formerly Chapters 22 and 24 respectively.
+
 Status: Proposed; draft 1, 2026-11-06, under [ADR-0015](https://github.com/shanewilkins/modern-process-improvement/blob/master/docs/adr/0015-yellow-belt-workflow-contract.md).
 Owner: book/curriculum team.
 External FLO and lss4py delivery commitments: not yet confirmed by this document.

@@ -1,8 +1,7 @@
 # White Belt First-Run Observation
 
 This protocol evaluates the 0.4 White Belt MVP authoring journey without
-coaching the participant through individual commands. The established `yb_`
-file and script names are retained only for release-automation compatibility.
+coaching the participant through individual commands.
 
 The automated clean-install journey is the 0.4 release gate. On September 9,
 2026, the maintainer approved the representative-user observation as follow-up
@@ -39,6 +38,6 @@ explanation.
 ## Acceptance
 
 The observation passes only when all artifacts are produced in ten minutes or
-less without contributor intervention. `scripts/check_yb_journey.py` is the
+less without contributor intervention. `scripts/check_wb_journey.py` is the
 0.4 automated packaging and command rehearsal; it does not substitute for the
 representative-user observation required before 1.0 stable promotion.

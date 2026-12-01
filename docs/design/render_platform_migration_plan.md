@@ -173,8 +173,8 @@ Accepted release ownership:
 
 - 0.2 owns prerequisites and standalone SPPM hardening.
 - 0.4 owns stable sized single-page SPPM for White Belt.
-- 0.5 owns the complete multi-page and child-map SPPM publication acceptance
-  boundary for Yellow Belt.
+- 0.6 owns multi-page SPPM publication acceptance, including continuation and
+  child-map references across the publication series.
 
 The normative requirement catalogs and roadmap ratify this assignment.
 

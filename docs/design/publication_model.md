@@ -61,9 +61,9 @@ The first live adopter is SPPM.
 
 The 0.2 standalone SPPM path renders enabled header and footer bands from this
 model without changing the process layout.
-Full pagination and hierarchical child-map output belong to the 0.5 Yellow
-Belt milestone. White Belt 0.4 requires deterministic sized single-page SPPM
-output but does not require multi-page composition.
+Full pagination and child-map composition across a publication series belong
+to 0.6. White Belt 0.4 requires deterministic sized single-page SPPM output.
+The Yellow Belt Riverside workflow uses a single-page SPPM SVG and canonical JSON.
 
 Those later slices should build on this model rather than adding new renderer-specific layout structures.
 

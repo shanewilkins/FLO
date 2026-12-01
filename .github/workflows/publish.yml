@@ -69,7 +69,7 @@ jobs:
           python -m venv .tmp/publish-sdist-smoke
           .tmp/publish-sdist-smoke/bin/python -m pip install .tmp/sdist-wheel/*.whl
           .tmp/publish-sdist-smoke/bin/python scripts/smoke_installed_imports.py
-          .tmp/publish-sdist-smoke/bin/python scripts/check_yb_journey.py --flo "$PWD/.tmp/publish-sdist-smoke/bin/flo"
+          .tmp/publish-sdist-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/publish-sdist-smoke/bin/flo"
 
       - name: Smoke-test wheel install
         run: |
@@ -83,7 +83,7 @@ jobs:
           publish-smoke/bin/flo validate publish-smoke.flo
           publish-smoke/bin/flo render publish-smoke.flo --diagram sppm --render-to publish-smoke.svg
           test -s publish-smoke.svg
-          publish-smoke/bin/python ../scripts/check_yb_journey.py --flo "$(pwd)/publish-smoke/bin/flo"
+          publish-smoke/bin/python ../scripts/check_wb_journey.py --flo "$(pwd)/publish-smoke/bin/flo"
 
       - name: Check candidate architecture before publication
         run: >-

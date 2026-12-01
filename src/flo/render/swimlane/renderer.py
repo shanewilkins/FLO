@@ -18,7 +18,14 @@ from ..options import RenderOptions
 from ..shared.evidence import evidence_lines, evidence_svg
 from ..shared.svg import SVG_ACCESSIBILITY_ATTRIBUTES, svg_accessibility_elements
 from .layout import build_swimlane_elk_layout_request
-from .primitives import edge_svg, lane_svg, node_svg, raw_node_lookup, svg_defs
+from .primitives import (
+    edge_svg,
+    lane_label_svg,
+    lane_svg,
+    node_svg,
+    raw_node_lookup,
+    svg_defs,
+)
 
 _PADDING = 24.0
 
@@ -92,6 +99,8 @@ def render_swimlane_svg_artifact(
             options=options,
         )
         parts.extend(edge_parts)
+
+    parts.extend(lane_label_svg(lane, options) for lane in result.lanes)
 
     for node_id in [node.id for node in request.nodes]:
         bounds = result.bounds_for(node_id)
