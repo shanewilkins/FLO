@@ -17,6 +17,7 @@ from .._publication import (
     materialize_publication_series,
 )
 from ..options import RenderOptions
+from ..shared.process_map_text import normalize_space
 from .projection import SppmProjectionContext
 from .publication_support import (
     _build_sppm_child_slots,
@@ -27,7 +28,6 @@ from .publication_support import (
     _raise_for_publication_errors,
     _serialize_diagnostics,
 )
-from .text import normalize_space
 
 
 def build_sppm_publication_plan(

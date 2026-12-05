@@ -1,0 +1,89 @@
+# Riverside course model revision 1.1, retained as a standalone visual regression fixture.
+spec_version: '0.1'
+process:
+  id: riverside_ap17_neurology_intake
+  name: Riverside AP17 neurology intake
+  version: '1.1'
+  resources:
+  - id: ap17
+    name: AP17 referring practice
+    kind: person
+  - id: central_intake
+    name: Central intake
+    kind: person
+lanes:
+- id: central_intake
+  name: Central intake
+- id: ap17
+  name: AP17 referring practice
+steps:
+- id: referral_order
+  kind: start
+  name: Referral ordered
+  lane: ap17
+  description: Start at the AP17 order date in the referral record.
+- id: receive_order
+  kind: task
+  name: Receive referral
+  lane: central_intake
+  performed_by: [central_intake]
+- id: review_packet
+  kind: task
+  name: Check packet
+  description: Check required fields and attachments.
+  lane: central_intake
+  performed_by: [central_intake]
+- id: packet_complete
+  kind: decision
+  name: Packet complete?
+  lane: central_intake
+  outcomes:
+    'yes': administrative_completion
+    'no': request_documents
+- id: request_documents
+  kind: task
+  name: Request documents
+  description: Request missing documents.
+  lane: central_intake
+  performed_by: [central_intake]
+- id: supply_documents
+  kind: task
+  name: Send docs (expected)
+  lane: ap17
+  description: AP17 sends the requested documents. Confirm AP17 acceptance and assignment.
+  performed_by: [ap17]
+- id: administrative_completion
+  kind: task
+  name: Record completion
+  description: Record administrative completion.
+  lane: central_intake
+  performed_by: [central_intake]
+- id: intake_scope_end
+  kind: end
+  name: Intake scope ends
+  lane: central_intake
+transitions:
+- source: referral_order
+  target: receive_order
+  handoff:
+    type: information
+- source: receive_order
+  target: review_packet
+- source: review_packet
+  target: packet_complete
+- source: packet_complete
+  target: administrative_completion
+  outcome: 'yes'
+- source: packet_complete
+  target: request_documents
+  outcome: 'no'
+- source: request_documents
+  target: supply_documents
+  handoff:
+    type: information
+- source: supply_documents
+  target: review_packet
+  label: Return to review
+  rework: {}
+- source: administrative_completion
+  target: intake_scope_end

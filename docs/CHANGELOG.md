@@ -2,6 +2,7 @@
 
 ## Unreleased (0.5.1)
 
+- Use `mpi-theme>=0.2` for the `mpi-lms` palette and Linux Libertine font stack.
 - Align the book Wash n' Fold reference fixture's readiness notification step
   with the book's value-added (`VA`) classification.
 - Treat omitted or null `analysis_input` on display-only timing profiles as

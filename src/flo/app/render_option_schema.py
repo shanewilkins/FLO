@@ -22,6 +22,7 @@ class RenderOptionSpec:
 
 
 _RENDER_OPTION_SPECS: tuple[RenderOptionSpec, ...] = (
+    RenderOptionSpec("view", "--view", "Named render view declared in the FLO model"),
     RenderOptionSpec(
         "diagram",
         "--diagram",

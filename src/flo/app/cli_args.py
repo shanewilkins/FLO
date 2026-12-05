@@ -45,12 +45,12 @@ def parse_args(
     )
     parser.add_argument(
         "--export",
-        choices=["svg", "typst", "json", "items", "movement"],
+        choices=["svg", "typst", "json", "items", "movement", "measurements"],
         help="Export format (svg for diagrams, json for machine-readable output)",
     )
     parser.add_argument(
         "--format",
-        choices=["svg", "typst", "json", "items", "movement"],
+        choices=["svg", "typst", "json", "items", "movement", "measurements"],
         help=argparse.SUPPRESS,
     )
     parser.add_argument(

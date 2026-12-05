@@ -2,7 +2,10 @@
 
 Status: accepted
 
-Implementation scope (2026-10-29): Primary display selection, explicit analytical selection and lossless machine/inspection evidence are implemented. Richer detailed publication and interactive projections remain planned; this ADR does not claim those surfaces are complete.
+Primary display selection, explicit analytical selection, and lossless
+machine/inspection evidence are implemented. A standalone print-ready HTML
+report provides the detailed projection through `flo export --export measurements`
+and in review bundles. Diagram-embedded and interactive detail remain planned.
 
 ## Context
 

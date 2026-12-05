@@ -355,7 +355,7 @@ warning-only success remain unchanged. Parallel elapsed-time semantics remain
 deferred. See [core language](specs/core_language.md) and
 [static analysis](specs/static_analysis.md) for the accepted contracts.
 
-### 0.5: Yellow Belt Delivery
+### 0.5.x: Yellow Belt Delivery
 
 The [book's Yellow Belt workflow contract](design/yellow_belt_workflow_contract.md)
 snapshot defines the learner artifacts and shared Riverside acceptance checks.
@@ -365,10 +365,18 @@ FLO's [Riverside request-review example](../examples/reference/riverside/README.
 provides reusable modeling and diagnostic examples. The course deliverables below
 use the Riverside referral case and its staged records.
 
+Deliver Yellow Belt incrementally across 0.5.x. The planned 0.5.1 release
+includes the timing diagnostics and swimlane fixes. Verify its actual package
+version with a compatible released lss4py adapter and rerun the Riverside smoke
+test before updating the learner pins. The standalone review bundle and
+detailed measurement views are required before closing 0.5.x. They can ship in
+later 0.5.x releases as their acceptance checks pass.
+
 #### Next sprint: Yellow Belt delivery
 
-Start with the Chapter 24 model and Chapter 26 Box 3 rerun. Schedule all work
-below in this sprint. Estimates are hands-on effort. Course, book, and lss4py
+Start FLO work with shared process-map nodes. Start the course work with the
+Chapter 24 model and Chapter 26 Box 3 rerun. Schedule all work below in this
+sprint. Estimates are hands-on effort. Course, book, and lss4py
 ownership and availability need confirmation with those teams. The estimates
 exclude curriculum review, creation of staged evidence, and release scheduling.
 
@@ -376,6 +384,25 @@ Confirm the course inputs at sprint kickoff. The learner run needs the pinned
 initial archive. The later exercises need the structured observation packet,
 layout and routes where applicable, and the capstone case brief and inputs.
 Track those dependencies with the course team alongside the runnable artifacts.
+
+##### Shared process-map nodes
+
+This is the top FLO implementation priority on the path to 0.6. Target
+0.5.x and budget 2–3 engineering days for implementation and local regression checks.
+
+- [x] **Consolidate SPPM node measurement and drawing.** Resolve node content,
+  line breaks, dimensions, text positions, and the shape outline before layout.
+  Pass that definition through to SVG emission. All 13 SPPM cases must match
+  the existing SVG and layout goldens byte for byte.
+- [x] **Use the same node definition in swimlane.** Preserve the swimlane
+  placement of process order and responsibility on separate axes. Use
+  the shared node dimensions and text positions and attach connectors to the
+  shared shape outlines after placement.
+- [x] **Review the updated swimlane SVGs.** Render AP17 as SPPM and in both
+  swimlane orientations at comparable theme and scale. Check decision
+  proportions, task label alignment, handoffs, and the rework loop. Use the
+  SPPM showcase fixture to check queues and the cookie process to check
+  subprocesses. Approve the candidate swimlane goldens after visual review.
 
 **Riverside Box 3 milestone — 6–11 person-days across teams**
 
@@ -450,29 +477,32 @@ are assessed through the chapter exercises and A3.
 
 **FLO publication and renderer acceptance**
 
-- [ ] **Swimlane graphical improvements.** Use the Chapter 23 Riverside SVG
+- [ ] **Swimlane graphical improvements.** After the
+  [shared process-map node work](#shared-process-map-nodes), use the Chapter 23 Riverside SVG
   as the acceptance fixture. Keep authored lane names visible, size and wrap
   work labels within their shapes, and keep decision and return labels clear
   of the canvas edge. Review the direction of the two cross-lane handoffs,
   the distinction between forward and rework routes in monochrome, and the
-  readability of the final SVG at its intended print size. Verify repeatable
-  SVG output with the released learner package.
+  readability of the final SVG at its intended print size. The AP17
+  left-to-right and print goldens check for SVG drift. Verify repeatable output
+  with the released learner package.
 - [ ] **Spatial source and renderer acceptance.** Verify authored locations
   and optional geometry through source validation, canonical IR, JSON, and the
   Python API. Check printed swimlane output and material, people, aggregate,
-  and worker-level spaghetti views. Verify deterministic partial output and
-  strict rejection when required coordinates are missing.
-- [ ] **Deterministic multi-view review bundle.** Deliver a supported command
-  or API that writes the selected standalone views, canonical JSON, and a
-  manifest with model identity, provenance, and structured warnings. Verify
-  that repeat runs on identical inputs produce identical artifacts and
-  manifest entries.
+  and worker-level spaghetti views. The cookie kitchen goldens cover material
+  and worker-level people routes separately and together. Verify deterministic
+  partial output and strict rejection when required coordinates are missing.
+- [ ] **Deterministic multi-view review bundle.** `flo bundle` writes selected
+  standalone views, canonical JSON, the detailed measurement report, and a
+  manifest with model identity, provenance, and structured warnings. The
+  installed release still needs its repeatability check.
 - [ ] **Measurement publication.** Verify the existing measurement profiles
-  through compact diagram labels and canonical JSON. Deliver a detailed view
-  that preserves basis, statistic and unit, sample count and unit, evidence
-  reference, and missingness. Test observed, simulated, and estimated profiles,
-  including explicit zero and display-only measurements. Telemetry and
-  value-stream-map acceptance remain outside the 0.5 release gate.
+  through compact diagram labels, canonical JSON, and the printable HTML report
+  available through `flo export --export measurements`. The report preserves
+  basis, statistics and units, sample context, evidence references, and
+  missingness. Release acceptance covers observed, simulated, and estimated
+  profiles, including explicit zero and display-only measurements. Telemetry and
+  value-stream-map acceptance remain outside the 0.5.x release gate.
 
 #### 0.5 Deferred Backlog
 
@@ -494,6 +524,9 @@ without promotion through the normative requirements process.
 
 ### 0.6: Green Belt Delivery
 
+Start the path to 0.6 with the [shared process-map node work](#shared-process-map-nodes)
+scheduled in 0.5.x.
+
 - [ ] **Multi-page SPPM publication.** Deliver Typst source and page SVGs for
   accepted linear and nonlinear fixtures. Verify stable step references,
   continuation anchors, child-map publication, deterministic warnings,
@@ -506,6 +539,8 @@ without promotion through the normative requirements process.
   partial-data behavior.
 - Add Green Belt book fixtures, documentation, and deterministic render checks
   without promoting value stream to the stable SPPM tier.
+- Add reviewed value-stream and multi-page Typst goldens with their 0.6
+  acceptance fixtures.
 - Preserve the 0.3 value-stream implementation as early groundwork rather than
   rewriting its implementation history.
 

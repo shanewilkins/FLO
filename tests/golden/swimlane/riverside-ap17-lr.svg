@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1932" height="756" viewBox="0 0 1932 756" data-flo-artifact-kind="svg" data-flo-backend="svg" data-flo-diagram="swimlane" data-flo-layout-engine="elk" role="img" aria-labelledby="flo-svg-title flo-svg-description">
+<defs>
+<marker id="flo-swimlane-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L8,3 L0,6 z" fill="#475569" />
+</marker>
+<marker id="flo-swimlane-rework-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L8,3 L0,6 z" fill="#8B0000" />
+</marker>
+</defs>
+<title id="flo-svg-title">Riverside AP17 neurology intake — swimlane</title>
+<desc id="flo-svg-description">swimlane diagram for Riverside AP17 neurology intake. Read node and transition labels for process details.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF" />
+<g transform="translate(24.0,24.0)">
+<g data-lane-id="central_intake" aria-label="Central intake">
+<rect x="0.0" y="0.0" width="1884.0" height="390.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+</g>
+<g data-lane-id="ap17" aria-label="AP17 referring practice">
+<rect x="0.0" y="390.0" width="1884.0" height="246.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+</g>
+<g data-edge-source="administrative_completion" data-edge-target="intake_scope_end" data-edge-kind="direct">
+<polyline points="1337.0,107.0 1361.0,107.0 1361.0,195.0 1385.0,195.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+</g>
+<g data-edge-source="packet_complete" data-edge-target="administrative_completion" data-edge-kind="direct">
+<polyline points="1004.0,195.0 1028.0,195.0 1028.0,107.0 1052.0,107.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+<text x="1040.0" y="102.0" text-anchor="middle" font-family="Helvetica" font-size="11" fill="#475569" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">yes</text>
+</g>
+<g data-edge-source="packet_complete" data-edge-target="request_documents" data-edge-kind="direct">
+<polyline points="1004.0,195.0 1028.0,195.0 1028.0,283.0 1069.5,283.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+<text x="1048.8" y="278.0" text-anchor="middle" font-family="Helvetica" font-size="11" fill="#475569" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">no</text>
+</g>
+<g data-edge-source="receive_order" data-edge-target="review_packet" data-edge-kind="direct">
+<polyline points="439.0,195.0 463.0,195.0 463.0,195.0 487.0,195.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+</g>
+<g data-edge-source="referral_order" data-edge-target="receive_order" data-edge-kind="direct">
+<polyline points="156.0,513.0 180.0,513.0 180.0,195.0 204.0,195.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+</g>
+<g data-edge-source="request_documents" data-edge-target="supply_documents" data-edge-kind="direct">
+<polyline points="1319.5,283.0 1373.0,283.0 1373.0,374.0 1529.0,374.0 1529.0,513.0 1565.0,513.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+</g>
+<g data-edge-source="review_packet" data-edge-target="packet_complete" data-edge-kind="direct">
+<polyline points="732.0,195.0 756.0,195.0 756.0,195.0 780.0,195.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-arrow)" />
+</g>
+<g data-edge-source="supply_documents" data-edge-target="review_packet" data-edge-kind="rework">
+<polyline points="1712.5,604.0 1712.5,617.0 1553.0,617.0 748.0,617.0 748.0,291.0 609.5,291.0 609.5,278.0" fill="none" stroke="#8B0000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flo-swimlane-rework-arrow)" stroke-dasharray="7 5" />
+<text x="1150.5" y="612.0" text-anchor="middle" font-family="Helvetica" font-size="11" fill="#8B0000" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Return to review</text>
+</g>
+<text x="8.0" y="16.0" font-family="Helvetica" font-size="12" font-weight="700" fill="#334155" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Central intake</text>
+<text x="8.0" y="406.0" font-family="Helvetica" font-size="12" font-weight="700" fill="#334155" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">AP17 referring practice</text>
+<g data-node-id="referral_order" data-node-kind="start" aria-label="Referral ordered">
+<rect x="24.0" y="487.0" width="132.0" height="52.0" rx="18" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+<text x="90.0" y="518.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Referral ordered</text>
+</g>
+<g data-node-id="receive_order" data-node-kind="task" aria-label="Receive referral">
+<rect x="204.0" y="128.0" width="235.0" height="134.0" rx="12" fill="white" stroke="#555555" stroke-width="2" />
+<path data-node-header="top-rounded" d="M 216.0 128.0 L 427.0 128.0 Q 439.0 128.0 439.0 140.0 L 439.0 162.0 L 204.0 162.0 L 204.0 140.0 Q 204.0 128.0 216.0 128.0 Z" fill="#FFFFFF" stroke="none" />
+<line x1="204.0" y1="162.0" x2="439.0" y2="162.0" stroke="#555555" stroke-width="1" opacity="0.35" />
+<text x="321.5" y="146.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Receive referral</text>
+<text x="222.0" y="180.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Workers: Central intake</text>
+<text x="222.0" y="194.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">P/T: ?</text>
+<text x="222.0" y="208.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">W/T: ?</text>
+<text x="222.0" y="222.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">S/T: ?</text>
+</g>
+<g data-node-id="review_packet" data-node-kind="task" aria-label="Check packet">
+<rect x="487.0" y="112.0" width="245.0" height="166.0" rx="12" fill="white" stroke="#555555" stroke-width="2" />
+<path data-node-header="top-rounded" d="M 499.0 112.0 L 720.0 112.0 Q 732.0 112.0 732.0 124.0 L 732.0 146.0 L 487.0 146.0 L 487.0 124.0 Q 487.0 112.0 499.0 112.0 Z" fill="#FFFFFF" stroke="none" />
+<line x1="487.0" y1="146.0" x2="732.0" y2="146.0" stroke="#555555" stroke-width="1" opacity="0.35" />
+<text x="609.5" y="130.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Check packet</text>
+<text x="505.0" y="164.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Check required fields and</text>
+<text x="505.0" y="178.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">attachments.</text>
+<text x="505.0" y="192.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Workers: Central intake</text>
+<text x="505.0" y="206.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">P/T: ?</text>
+<text x="505.0" y="220.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">W/T: ?</text>
+<text x="505.0" y="234.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">S/T: ?</text>
+</g>
+<g data-node-id="packet_complete" data-node-kind="decision" aria-label="Packet complete?">
+<polygon points="892.0,131.0 1004.0,195.0 892.0,259.0 780.0,195.0" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+<text x="892.0" y="200.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Packet complete?</text>
+</g>
+<g data-node-id="request_documents" data-node-kind="task" aria-label="Request documents">
+<rect x="1069.5" y="208.0" width="250.0" height="150.0" rx="12" fill="white" stroke="#555555" stroke-width="2" />
+<path data-node-header="top-rounded" d="M 1081.5 208.0 L 1307.5 208.0 Q 1319.5 208.0 1319.5 220.0 L 1319.5 242.0 L 1069.5 242.0 L 1069.5 220.0 Q 1069.5 208.0 1081.5 208.0 Z" fill="#FFFFFF" stroke="none" />
+<line x1="1069.5" y1="242.0" x2="1319.5" y2="242.0" stroke="#555555" stroke-width="1" opacity="0.35" />
+<text x="1194.5" y="226.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Request documents</text>
+<text x="1087.5" y="260.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Request missing documents.</text>
+<text x="1087.5" y="274.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Workers: Central intake</text>
+<text x="1087.5" y="288.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">P/T: ?</text>
+<text x="1087.5" y="302.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">W/T: ?</text>
+<text x="1087.5" y="316.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">S/T: ?</text>
+</g>
+<g data-node-id="supply_documents" data-node-kind="task" aria-label="Send docs (expected)">
+<rect x="1565.0" y="422.0" width="295.0" height="182.0" rx="12" fill="white" stroke="#555555" stroke-width="2" />
+<path data-node-header="top-rounded" d="M 1577.0 422.0 L 1848.0 422.0 Q 1860.0 422.0 1860.0 434.0 L 1860.0 456.0 L 1565.0 456.0 L 1565.0 434.0 Q 1565.0 422.0 1577.0 422.0 Z" fill="#FFFFFF" stroke="none" />
+<line x1="1565.0" y1="456.0" x2="1860.0" y2="456.0" stroke="#555555" stroke-width="1" opacity="0.35" />
+<text x="1712.5" y="440.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Send docs (expected)</text>
+<text x="1583.0" y="474.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">AP17 sends the requested documents.</text>
+<text x="1583.0" y="488.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Confirm AP17 acceptance and</text>
+<text x="1583.0" y="502.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">assignment.</text>
+<text x="1583.0" y="516.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Workers: AP17 referring practice</text>
+<text x="1583.0" y="530.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">P/T: ?</text>
+<text x="1583.0" y="544.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">W/T: ?</text>
+<text x="1583.0" y="558.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">S/T: ?</text>
+</g>
+<g data-node-id="administrative_completion" data-node-kind="task" aria-label="Record completion">
+<rect x="1052.0" y="32.0" width="285.0" height="150.0" rx="12" fill="white" stroke="#555555" stroke-width="2" />
+<path data-node-header="top-rounded" d="M 1064.0 32.0 L 1325.0 32.0 Q 1337.0 32.0 1337.0 44.0 L 1337.0 66.0 L 1052.0 66.0 L 1052.0 44.0 Q 1052.0 32.0 1064.0 32.0 Z" fill="#FFFFFF" stroke="none" />
+<line x1="1052.0" y1="66.0" x2="1337.0" y2="66.0" stroke="#555555" stroke-width="1" opacity="0.35" />
+<text x="1194.5" y="50.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Record completion</text>
+<text x="1070.0" y="84.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Record administrative completion.</text>
+<text x="1070.0" y="98.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">Workers: Central intake</text>
+<text x="1070.0" y="112.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">P/T: ?</text>
+<text x="1070.0" y="126.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">W/T: ?</text>
+<text x="1070.0" y="140.0" text-anchor="start" font-family="Helvetica" font-size="12" font-weight="400" fill="#475569">S/T: ?</text>
+</g>
+<g data-node-id="intake_scope_end" data-node-kind="end" aria-label="Intake scope ends">
+<rect x="1385.0" y="169.0" width="132.0" height="52.0" rx="18" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+<text x="1451.0" y="200.0" text-anchor="middle" font-family="Helvetica" font-size="14" font-weight="600" fill="#0f172a">Intake scope ends</text>
+</g>
+</g>
+<text data-process-evidence="true" x="24" y="702" font-family="Helvetica" font-size="12" fill="#0f172a">Handoff referral_order → receive_order: information</text>
+<text data-process-evidence="true" x="24" y="718" font-family="Helvetica" font-size="12" fill="#0f172a">Handoff request_documents → supply_documents: information</text>
+<text data-process-evidence="true" x="24" y="734" font-family="Helvetica" font-size="12" fill="#0f172a">Rework supply_documents → review_packet: unspecified</text>
+</svg>

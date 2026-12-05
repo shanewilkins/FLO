@@ -8,6 +8,7 @@ multiple public builder functions.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from statistics import fmean
 from typing import Any, Literal
@@ -15,8 +16,8 @@ from typing import Any, Literal
 from ..layout_core.models import NodeMeasure, PlacementConstraints, PlacementPlan
 from ..layout_core.placement import build_placement_plan
 from ..options import RenderOptions
-from .content import measure_sppm_node
-from .text import (
+from ..shared.node_content import measure_sppm_node
+from ..shared.process_map_text import (
     normalize_space,
 )
 
@@ -66,6 +67,7 @@ def build_wrap_plan(
     options: RenderOptions,
     *,
     planner: WrapPlannerKind,
+    node_widths: Mapping[str, int] | None = None,
 ) -> WrapPlan:
     """Build wrap planning data for renderers.
 
@@ -74,6 +76,7 @@ def build_wrap_plan(
         options: Resolved rendering options.
         planner: Wrap planning strategy. Use "chunked" for classic chunk sizing
             and "placement" for placement-core line packing.
+        node_widths: Widths already prepared for layout by the process-map renderer.
     """
     overflow_policy = _resolve_overflow_policy(
         nodes=nodes, options=options, planner=planner
@@ -82,7 +85,10 @@ def build_wrap_plan(
     # Canonical dispatch point for all renderer wrap planning.
     if planner == "placement":
         return _build_placement_wrap_plan(
-            nodes=nodes, options=options, overflow_policy=overflow_policy
+            nodes=nodes,
+            options=options,
+            overflow_policy=overflow_policy,
+            node_widths=node_widths,
         )
     return _build_chunked_wrap_plan(
         nodes=nodes, options=options, overflow_policy=overflow_policy
@@ -94,6 +100,7 @@ def _build_placement_wrap_plan(
     options: RenderOptions,
     *,
     overflow_policy: OverflowPolicy,
+    node_widths: Mapping[str, int] | None,
 ) -> WrapPlan:
     """Build wrap plan using the shared placement core strategy.
 
@@ -108,7 +115,11 @@ def _build_placement_wrap_plan(
     if len(sequence_ids) < 2:
         return _inactive_wrap_plan(overflow_policy=overflow_policy)
 
-    measures = _sppm_node_measures(nodes=nodes, options=options)
+    measures = _sppm_node_measures(
+        nodes=nodes,
+        options=options,
+        node_widths=node_widths or {},
+    )
     max_major_px = overflow_policy.max_major_px
     if max_major_px is None:
         return _inactive_wrap_plan(overflow_policy=overflow_policy)
@@ -139,6 +150,7 @@ def _sppm_node_measures(
     *,
     nodes: list[dict[str, Any]],
     options: RenderOptions,
+    node_widths: Mapping[str, int],
 ) -> list[NodeMeasure]:
     measures: list[NodeMeasure] = []
     for node in nodes:
@@ -146,7 +158,11 @@ def _sppm_node_measures(
         if not node_id:
             continue
         kind = str(node.get("kind") or node.get("type") or "task").strip().lower()
-        width_px = _estimate_sppm_node_width_px(node=node, kind=kind, options=options)
+        width_px = node_widths.get(node_id)
+        if width_px is None:
+            width_px = _estimate_sppm_node_width_px(
+                node=node, kind=kind, options=options
+            )
         measures.append(
             NodeMeasure(
                 id=node_id,

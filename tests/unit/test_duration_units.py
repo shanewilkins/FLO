@@ -9,7 +9,7 @@ import pytest
 from flo.app.inspect import _format_duration
 from flo.process.durations import duration_seconds
 from flo.process.units import DURATION_UNITS, convert_duration, length_in_metres
-from flo.render.sppm.metadata import get_metadata_wait_time_minutes
+from flo.render.shared.node_metadata import get_metadata_wait_time_minutes
 from flo.render.sppm.publication_support import _format_timing_seconds
 from flo.render.value_stream.renderer import _format_seconds
 

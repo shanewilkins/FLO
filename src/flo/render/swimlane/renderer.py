@@ -16,14 +16,13 @@ from ..layout_core.elk_runtime import run_elkjs_layout
 from ..layout_core.trace import LayoutObserver
 from ..options import RenderOptions
 from ..shared.evidence import evidence_lines, evidence_svg
+from ..shared.process_map_nodes import ProcessMapNode, emit_process_node
 from ..shared.svg import SVG_ACCESSIBILITY_ATTRIBUTES, svg_accessibility_elements
 from .layout import build_swimlane_elk_layout_request
 from .primitives import (
     edge_svg,
     lane_label_svg,
     lane_svg,
-    node_svg,
-    raw_node_lookup,
     svg_defs,
 )
 
@@ -52,9 +51,6 @@ def render_swimlane_svg_artifact(
         artifact_kind="svg",
         strict=options.layout_fit == "fit-strict",
     )
-    node_by_id = {node.id: node for node in request.nodes}
-    raw_node_by_id = raw_node_lookup(process, options=options)
-
     width = max(1.0, result.canvas_bounds.width_px + (_PADDING * 2.0))
     height = max(1.0, result.canvas_bounds.height_px + (_PADDING * 2.0))
 
@@ -81,37 +77,29 @@ def render_swimlane_svg_artifact(
         parts.extend(lane_svg(lane, options))
 
     for edge_key in sorted(result.edge_paths.keys()):
-        source_id, target_id = edge_key
         edge_parts, _annotation_bounds = edge_svg(
             edge_path=result.edge_paths[edge_key],
-            source_bounds=result.node_bounds.get(source_id),
-            target_bounds=result.node_bounds.get(target_id),
-            source_kind=str(
-                getattr(node_by_id.get(source_id), "kind", "task") or "task"
-            ).lower(),
-            target_kind=str(
-                getattr(node_by_id.get(target_id), "kind", "task") or "task"
-            ).lower(),
-            avoid_bounds=tuple(result.node_bounds.values()),
             canvas_bounds=result.canvas_bounds,
-            diagnostics=[],
-            render_as_rework_style=False,
             options=options,
         )
         parts.extend(edge_parts)
 
     parts.extend(lane_label_svg(lane, options) for lane in result.lanes)
 
-    for node_id in [node.id for node in request.nodes]:
-        bounds = result.bounds_for(node_id)
-        node = node_by_id.get(node_id)
-        if bounds is None or node is None:
+    for node in request.nodes:
+        bounds = result.bounds_for(node.id)
+        if bounds is None:
             continue
+        if not isinstance(node, ProcessMapNode):
+            raise TypeError(
+                f"Swimlane node {node.id!r} requires a measured presentation."
+            )
         parts.extend(
-            node_svg(
-                node=node,
-                raw_node=raw_node_by_id.get(node.id, {}),
-                options=options,
+            emit_process_node(
+                node_id=node.id,
+                kind=str(node.kind or "task").lower(),
+                face=node.face,
+                accessible_label=node.label,
                 x=bounds.x_px,
                 y=bounds.y_px,
                 width=bounds.width_px,

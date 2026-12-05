@@ -1,6 +1,6 @@
 import pytest
 
-from flo.render.sppm.metadata import (
+from flo.render.shared.node_metadata import (
     SppmMetadataValue,
     get_metadata_changeover_time,
     get_metadata_cycle_time,

@@ -33,7 +33,10 @@ def test_mpi_lms_reference_specimen_renders_complete_theme_contract():
 
     assert 'data-flo-theme="mpi-lms"' in artifact.content
     assert '"background":"#F6F7F5"' in artifact.content
-    assert 'font-family="Source Sans 3, system-ui, sans-serif"' in artifact.content
+    assert (
+        'font-family="Linux Libertine, Linux Libertine O, Georgia, serif"'
+        in artifact.content
+    )
     assert 'fill="#0B5D5A"' in artifact.content
     assert 'fill="#8A5A00"' in artifact.content
     assert 'fill="#A43232"' in artifact.content

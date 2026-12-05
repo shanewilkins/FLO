@@ -41,7 +41,11 @@ def normalize_elk_layout_result(
         height_px=_float_value(payload.get("height")),
     )
     node_ids = {node.id for node in request.nodes}
-    lane_order = [lane.id for lane in request.lanes]
+    lane_order = (
+        [lane.id for lane in request.lanes]
+        if request.serialization.compound_lanes
+        else []
+    )
     lane_labels = {lane.id: lane.label for lane in request.lanes}
     lane_members = {lane.id: lane.node_ids for lane in request.lanes}
     strict = request.strict_diagnostics
@@ -73,7 +77,11 @@ def normalize_elk_layout_result(
     edge_labels, edge_callouts, edge_rework, edge_tokens, edge_ports = (
         _edge_metadata_maps(request=request)
     )
-    allowed_edges = {(edge.source_id, edge.target_id) for edge in request.edges}
+    allowed_edges = {
+        (edge.source_id, edge.target_id)
+        for edge in request.edges
+        if edge.id not in request.serialization.excluded_edge_ids
+    }
     port_owner = _port_owner_map(request=request)
     _collect_edge_geometry(
         ignored_edge_ids={

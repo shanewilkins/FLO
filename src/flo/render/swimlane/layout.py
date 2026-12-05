@@ -12,10 +12,7 @@ from ..layout_core.elk import execute_elk_layout
 from ..layout_core.elk_contracts import ElkDirection, ElkLayoutRequest, ElkSerialization
 from ..layout_core.elk_runtime import run_elkjs_layout
 from ..layout_core.elk_support import (
-    extract_nodes_and_edges,
     ordered_edges,
-    ordered_nodes,
-    project_parent_only_subprocess_view,
 )
 from ..layout_core.elk_validation import validate_elk_request_namespaces
 from ..layout_core.lane_support import (
@@ -25,7 +22,11 @@ from ..layout_core.lane_support import (
 )
 from ..layout_core.models import LayoutResult
 from ..options import RenderOptions
-from .labels import NODE_FONT_PX, NODE_LINE_PX, node_label_lines
+from ..shared.process_map_nodes import (
+    measure_process_map_nodes,
+    project_process_map_graph,
+)
+from .bands import arrange_swimlane_bands
 
 
 def build_swimlane_elk_layout_request(
@@ -36,34 +37,32 @@ def build_swimlane_elk_layout_request(
     if render_options.diagram != "swimlane":
         raise ValueError("Swimlane ELK request builder requires diagram='swimlane'.")
 
-    if isinstance(process, IR):
-        process = ir_to_schema_dict(process)
-    nodes, edges = extract_nodes_and_edges(process)
-    if render_options.subprocess_view == "parent_only":
-        nodes, edges = project_parent_only_subprocess_view(nodes, edges)
+    nodes, edges = project_process_map_graph(process, render_options)
 
     direction = _elk_direction(render_options)
+    layout_edges = ordered_edges(edges, node_kinds=_node_kind_map(nodes))
     request = ElkLayoutRequest(
         diagram="swimlane",
         direction=direction,
-        lanes=lane_specs(process=process, nodes=nodes),
-        nodes=ordered_nodes(
-            nodes, options=render_options, size_resolver=_swimlane_node_size
+        lanes=lane_specs(
+            process=ir_to_schema_dict(process) if isinstance(process, IR) else process,
+            nodes=nodes,
         ),
-        edges=ordered_edges(
-            edges,
-            node_kinds=_node_kind_map(nodes),
-        ),
+        nodes=measure_process_map_nodes(nodes, render_options),
+        edges=layout_edges,
         strict_diagnostics=render_options.layout_fit == "fit-strict",
         serialization=ElkSerialization(
             root_options={
                 "elk.algorithm": "layered",
                 "elk.direction": direction,
                 "elk.edgeRouting": "ORTHOGONAL",
-                "elk.partitioning.activate": "true",
-                "elk.hierarchyHandling": "INCLUDE_CHILDREN",
-            }
+            },
+            compound_lanes=False,
+            excluded_edge_ids=frozenset(
+                edge.id for edge in layout_edges if edge.rework_variant == "return"
+            ),
         ),
+        result_transform=arrange_swimlane_bands,
     )
     validate_elk_request_namespaces(
         request,
@@ -99,19 +98,6 @@ def _node_kind_map(nodes: list[dict[str, Any]]) -> dict[str, str]:
         for node in nodes
         if str(node.get("id") or "")
     }
-
-
-def _swimlane_node_size(
-    node: dict[str, Any], options: RenderOptions
-) -> tuple[int, int]:
-    kind = str(node.get("kind") or "task").lower()
-    lines = node_label_lines(str(node.get("name") or node.get("id") or ""), kind)
-    scale = options.resolved_theme.typography_scale
-    label_width = max(map(len, lines)) * NODE_FONT_PX
-    # At mid-height a triangular queue has half of its top-edge width.
-    width = max(140, 24 + label_width * (2 if kind == "queue" else 1))
-    height = max(52, 20 + len(lines) * NODE_LINE_PX)
-    return round(width * scale), round(height * scale)
 
 
 def _elk_direction(options: RenderOptions) -> ElkDirection:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .content import SppmNodeContent
+from .node_content import SppmNodeContent
 
 _SPPM_TASK_MAX_WIDTH = 220
 _SPPM_TASK_MIN_WIDTH = 80

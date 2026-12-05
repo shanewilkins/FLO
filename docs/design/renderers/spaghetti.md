@@ -32,6 +32,8 @@ The renderer supports:
 
 Movement inference and aggregation remain analysis concerns. SVG emission
 consumes their results and does not recalculate process semantics.
+When routes share a location pair, the renderer separates their strokes while
+retaining the same endpoints. Arrowheads show the direction of movement.
 
 ## Spatial contract
 

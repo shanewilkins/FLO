@@ -45,6 +45,10 @@ A swimlane diagram in FLO must satisfy the following characteristics:
      boundaries are visible.
    - Labels use declared lane names where supplied. Work labels wrap within
      their node shapes so a reader can follow the route between tasks.
+   - Process sequence runs along the lanes. In left-to-right orientation,
+     ownership is shown in stacked rows. In top-to-bottom orientation,
+     ownership is shown in side-by-side columns. A handoff crosses the
+     boundary between the responsible lanes.
 
 3. Usable handling of unlaned nodes
    - Nodes without lane assignments must remain renderable even when they do

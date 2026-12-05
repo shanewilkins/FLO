@@ -1,4 +1,4 @@
-from flo.render.sppm.text import (
+from flo.render.shared.process_map_text import (
     _enforce_max_length,
     _initials,
     _wrap_text,

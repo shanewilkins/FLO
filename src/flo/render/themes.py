@@ -175,6 +175,17 @@ BUILTIN_THEMES: Mapping[str, RenderTheme] = MappingProxyType(
             callout=_mpi_role(),
             token=_mpi_role(border="muted"),
             boundary=_mpi_role(border="muted", title="muted"),
+            material_route=_mpi_role(
+                border="primary", title="primary", detail="primary"
+            ),
+            information_route=_mpi_role(border="info", title="info", detail="info"),
+            people_route=_mpi_role(border="warning", title="warning", detail="warning"),
+            location_storage=_mpi_role("table-stripe", "warning"),
+            location_transit=_mpi_role(border="muted"),
+            location_processing=_mpi_role(border="info"),
+            location_staging=_mpi_role(border="success"),
+            location_support=_mpi_role(border="primary"),
+            location_unknown=_mpi_role(),
         ),
         "flatly": _with_roles(
             DEFAULT_THEME,

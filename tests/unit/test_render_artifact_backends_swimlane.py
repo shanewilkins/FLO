@@ -71,11 +71,16 @@ def test_compiled_swimlane_preserves_lane_names_and_fits_long_labels():
 
     assert lane.get("aria-label") == "AP17 referring practice"
     assert any(element.text == "AP17 referring practice" for element in root.iter())
-    shape, *labels = node
+    shape = node[0]
+    labels = [
+        element
+        for element in node
+        if element.tag.endswith("}text") and element.get("font-weight") == "600"
+    ]
     lines = [label.text or "" for label in labels]
     assert " ".join(lines) == "Record administrative completion"
-    assert len(labels) > 2
-    assert max(map(len, lines)) * 12 < float(shape.attrib["width"])
+    assert len(labels) > 1
+    assert max(map(len, lines)) * 7 < float(shape.attrib["width"])
     top = float(shape.attrib["y"])
     bottom = top + float(shape.attrib["height"])
     assert all(top < float(label.attrib["y"]) < bottom for label in labels)

@@ -15,12 +15,11 @@ from .._execution import FinalScene, PositionedBand
 from .._svg_theme import apply_svg_typography, svg_theme_metadata
 from ..layout_core.elk_contracts import ElkLayoutRequest
 from ..options import RenderOptions
+from ..shared.process_map_nodes import ProcessMapNode, emit_process_node
 from .edge_svg import emit_edge
 from .primitives import (
     SVG_ACCESSIBILITY_ATTRIBUTES,
-    raw_node_lookup,
     standard_lane_svg,
-    standard_node_svg,
     standard_svg_defs,
     svg_accessibility_elements,
 )
@@ -36,7 +35,6 @@ def emit_sppm_svg_artifact(
     """Serialize supplied final geometry; no attachment, placement, or avoidance."""
     display_node_bounds = scene.routed.node_bounds
     width, height = scene.width, scene.height
-    raw_node_by_id = raw_node_lookup(process, options=options)
     parts = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" '
@@ -73,12 +71,13 @@ def emit_sppm_svg_artifact(
         bounds = display_node_bounds.get(node.id)
         if bounds is None:
             continue
-        raw_node = raw_node_by_id.get(node.id, {})
+        if not isinstance(node, ProcessMapNode):
+            raise TypeError(f"SPPM node {node.id!r} requires a measured presentation.")
         parts.extend(
-            standard_node_svg(
-                node=node,
-                raw_node=raw_node,
-                options=options,
+            emit_process_node(
+                node_id=node.id,
+                kind=str(node.kind or "task").lower(),
+                face=node.face,
                 x=bounds.x_px,
                 y=bounds.y_px,
                 width=bounds.width_px,

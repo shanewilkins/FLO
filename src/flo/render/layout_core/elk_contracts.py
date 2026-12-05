@@ -61,9 +61,11 @@ class ElkSerialization:
     node_overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
     edge_overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
     unlabeled_edge_ids: frozenset[str] = frozenset()
+    excluded_edge_ids: frozenset[str] = frozenset()
     auxiliary_nodes: tuple[dict[str, Any], ...] = ()
     auxiliary_edges: tuple[dict[str, Any], ...] = ()
     constrain_terminal_layers: bool = True
+    compound_lanes: bool = True
 
 
 @dataclass(frozen=True)

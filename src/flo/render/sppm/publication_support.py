@@ -21,8 +21,8 @@ from .._publication import (
     evaluate_publication_fallback,
 )
 from ..options import RenderOptions
+from ..shared.process_map_text import format_text_field, normalize_space
 from .projection import SppmProjectionContext
-from .text import format_text_field, normalize_space
 
 _DEFAULT_SPPM_PUBLICATION_WIDTH_PX = 1200
 _DEFAULT_SPPM_PUBLICATION_MARGINS = PublicationMargins(

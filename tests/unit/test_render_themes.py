@@ -190,7 +190,12 @@ def test_mpi_lms_theme_uses_approved_publication_tokens() -> None:
     theme = BUILTIN_THEMES["mpi-lms"]
 
     assert theme.canvas_background == "#F6F7F5"
-    assert theme.font_family == ("Source Sans 3", "system-ui", "sans-serif")
+    assert theme.font_family == (
+        "Linux Libertine",
+        "Linux Libertine O",
+        "Georgia",
+        "serif",
+    )
     assert theme.role("surface").fill == "#FFFFFF"
     assert theme.role("surface").title_text == "#1F2933"
     assert theme.role("connector").border == "#5B6870"
@@ -211,7 +216,10 @@ def test_mpi_lms_resolved_tokens_are_published_as_svg_metadata() -> None:
 
     assert 'id="flo-theme-tokens" data-flo-theme="mpi-lms"' in metadata
     assert '"background":"#F6F7F5"' in metadata
-    assert '"font_family":["Source Sans 3","system-ui","sans-serif"]' in metadata
+    assert (
+        '"font_family":["Linux Libertine","Linux Libertine O","Georgia","serif"]'
+        in metadata
+    )
     assert '"fill":"#0B5D5A"' in metadata
 
 

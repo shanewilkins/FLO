@@ -8,7 +8,7 @@ from flo.render.layout_core import (
     serialize_elk_layout_request,
 )
 from flo.render.options import RenderOptions
-from flo.render.sppm.content import build_sppm_node_content
+from flo.render.shared.node_content import build_sppm_node_content
 from flo.render.sppm.layout import build_sppm_elk_layout_request
 from flo.render.swimlane.layout import build_swimlane_elk_layout_request
 from flo.source import compile_adapter, parse_adapter

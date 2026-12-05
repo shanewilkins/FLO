@@ -587,16 +587,47 @@ Entry filenames and includes are portable rather than absolute checkout paths.
 
 ## 5.4 Export
 
-Export as JSON by default, or choose SVG, Typst publication source, item/resource text, or movement text.
+Export as JSON by default, or choose SVG, Typst publication source, item/resource
+text, movement text, or a print-ready HTML measurement report.
 
 ```bash
 uv run flo export path/to/model.flo
 uv run flo export path/to/model.flo --export items
 uv run flo export path/to/model.flo --export movement
+uv run flo export path/to/model.flo --export measurements -o measurements.html
 uv run flo export path/to/model.flo --export svg
 ```
 
 SVG is typically requested from `render` when diagram options or `--render-to` are needed.
+
+The measurement report lists the complete authored timing profiles, including
+secondary results, method parameters, units, basis, sample context, and evidence
+references. It identifies the primary display result and the analytical selector
+separately. Missing measurements are marked unknown, explicit zero stays visible,
+and a shared waiting reference identifies the step that owns the evidence.
+Open the HTML locally to read or print it. Python callers can use
+`flo.export(source, export_format="measurements")`.
+
+## 5.5 Review bundles
+
+```bash
+uv run flo bundle path/to/model.flo -o review.zip
+uv run flo bundle path/to/model.flo --view overview --view responsibility -o review.zip
+```
+
+With no `--view`, FLO renders the authored named views in declaration order, or
+the default view for a model without named views. Explicit selections use the
+order of the flags. `--view default` uses the model's default render settings
+and its `default` view if one is declared. Each selected view uses the same
+options and diagnostics as a standalone SVG render. The output must be a new
+`.zip` file in an existing directory.
+
+The ZIP contains `model.json`, `measurements.html`, the standalone SVGs, and
+`manifest.json`. The manifest records FLO's version, the model identity and
+revision, the entry source text's SHA-256, portable include paths, view-to-file
+mappings, structured diagnostics, and SHA-256 hashes of every other file in the
+ZIP. With identical inputs, resolved render options, and renderer versions on
+the same platform, repeated runs produce the same ZIP bytes.
 
 ## 6) Options
 
@@ -604,7 +635,7 @@ Common options:
 
 - `-o, --output <file>`: write text or JSON output to file
 - `-v, --verbose`: verbose logging
-- `--export {svg,typst,json,items,movement}`: choose output format
+- `--export {svg,typst,json,items,movement,measurements}`: choose output format
 
 Inspect options:
 
@@ -613,6 +644,7 @@ Inspect options:
 
 Diagram render options:
 
+- `--view <name>`: select a named view from the model's render intent
 - `--diagram {swimlane,spaghetti,sppm,value_stream}`
 - `--render-backend {svg}`
 - `--spaghetti-channel {both,material,people}`

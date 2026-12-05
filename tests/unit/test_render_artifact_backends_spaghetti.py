@@ -69,6 +69,19 @@ def test_reference_spaghetti_svg_artifact_is_deterministic():
     }
 
 
+def test_combined_spaghetti_separates_material_and_worker_routes_on_a_shared_leg():
+    root = ET.fromstring(_render_reference_spaghetti().content)  # noqa: S314
+    leg = {
+        group.attrib["data-route-channel"]: group
+        for group in root.iter()
+        if group.get("data-from") == "pantry" and group.get("data-to") == "prep_bench"
+    }
+    assert set(leg) == {"material", "people"}
+    material_path, people_path = (leg[channel][0] for channel in ("material", "people"))
+    assert material_path.attrib["d"] != people_path.attrib["d"]
+    assert people_path.get("stroke-dasharray")
+
+
 def _render_reference_spaghetti():
     path = Path("examples/reference/chocolate_chip_cookies.flo")
     adapter_model = parse_adapter(

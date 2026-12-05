@@ -39,13 +39,14 @@ reintroduced as layout or publication fallbacks.
 - `src/flo/render/sppm/renderer.py`
   Production orchestration, explicit precomputed-engine adapter, and stage observation.
 - `src/flo/render/sppm/layout.py`
-  SPPM-owned ELK request construction, node measurement, continuation-token
+  SPPM-owned ELK request construction, continuation-token
   decoration, rework callouts, wrapping, and layout adapter.
 - `src/flo/render/layout_core/`
   ELK contracts, execution, normalized layout results, ports, corridors,
   routing, and geometry strategies.
-- `src/flo/render/sppm/nodes.py`
-  SPPM node presentation.
+- `src/flo/render/shared/process_map_nodes.py`
+  Shared measured nodes for SPPM and swimlane. Layout receives their dimensions,
+  and SVG emission receives the same outlines and text positions.
 - `src/flo/render/sppm/scene.py`, `geometry.py`, `edge_geometry.py`,
   `edge_layout.py`, and `attachments.py`
   Finalize node/routes, shape attachments, labels/callouts/tokens, occupied bounds,
@@ -62,9 +63,9 @@ reintroduced as layout or publication fallbacks.
 - `src/flo/render/sppm/publication.py` and
   `src/flo/render/sppm/publication_support.py`
   SPPM publication-plan integration.
-- `src/flo/render/sppm/content.py` and `src/flo/render/sppm/text.py`
-  SPPM content and text policy. Shared resolved themes remain outside the
-  renderer package; the legacy SPPM theme model is compatibility input only.
+- `src/flo/render/shared/node_content.py` and
+  `src/flo/render/shared/process_map_text.py`
+  Shared process-map content, measurement, and text policy.
 
 ## Ownership rules
 

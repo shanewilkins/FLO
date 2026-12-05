@@ -101,7 +101,7 @@ def test_diagram_builders_supply_independent_policy(monkeypatch):
     sppm = build_sppm_elk_layout_request(process)
     assert sppm.result_transform.__module__ == "flo.render.sppm.layout_spacing"
     assert sppm.serialization.root_options["elk.spacing.nodeNode"] == "200"
-    assert swimlane.result_transform is None
+    assert swimlane.result_transform.__module__ == "flo.render.swimlane.bands"
     assert (
         serialize_elk_layout_request(build_swimlane_elk_layout_request(process))
         == before

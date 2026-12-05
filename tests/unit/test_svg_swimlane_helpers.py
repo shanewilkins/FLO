@@ -3,35 +3,11 @@ from types import SimpleNamespace
 from flo.render.layout_core.models import LayoutBounds
 from flo.render.options import RenderOptions
 from flo.render.sppm.edge_layout import _label_placement
-from flo.render.swimlane.primitives import edge_svg, node_svg, svg_defs
+from flo.render.swimlane.primitives import edge_svg, svg_defs
 
 
 def _p(x: float, y: float) -> SimpleNamespace:
     return SimpleNamespace(x_px=x, y_px=y)
-
-
-def test_node_svg_renders_decision_and_endpoint_shapes():
-    decision = node_svg(
-        node=SimpleNamespace(id="d", kind="decision", label="Decide"),
-        raw_node={},
-        options=RenderOptions(diagram="swimlane"),
-        x=0,
-        y=0,
-        width=100,
-        height=60,
-    )
-    assert any("<polygon" in line for line in decision)
-
-    endpoint = node_svg(
-        node=SimpleNamespace(id="e", kind="end", label="Done"),
-        raw_node={},
-        options=RenderOptions(diagram="swimlane"),
-        x=0,
-        y=0,
-        width=100,
-        height=60,
-    )
-    assert any("<rect" in line for line in endpoint)
 
 
 def test_edge_svg_without_label_emits_polyline_only():

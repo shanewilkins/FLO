@@ -7,9 +7,6 @@ from typing import Any
 
 from .._process_header import extract_process_header_context
 from ..options import RenderOptions
-from ..shared.entities import project_entity_names
-from .nodes import _node_svg
-from .waiting import project_waiting_evidence
 
 SVG_ACCESSIBILITY_ATTRIBUTES = (
     'role="img" aria-labelledby="flo-svg-title flo-svg-description"'
@@ -57,43 +54,3 @@ def standard_lane_svg(lane: Any, options: RenderOptions | None = None) -> list[s
         f'<text x="{lane.bounds.x_px + 8.0:.1f}" y="{lane.bounds.y_px - 6.0:.1f}" font-family="Helvetica" font-size="12" font-weight="700" fill="{role.title_text}">{escape(str(lane.label))}</text>',
         "</g>",
     ]
-
-
-def standard_node_svg(
-    *,
-    node: Any,
-    raw_node: dict[str, Any],
-    options: RenderOptions,
-    x: float,
-    y: float,
-    width: float,
-    height: float,
-) -> list[str]:
-    """Render one node using the shared SPPM-developed node primitive."""
-    return _node_svg(
-        node=node,
-        raw_node=raw_node,
-        options=options,
-        x=x,
-        y=y,
-        width=width,
-        height=height,
-    )
-
-
-def raw_node_lookup(
-    process: dict[str, Any] | Any, *, options: RenderOptions
-) -> dict[str, dict[str, Any]]:
-    """Return raw node payloads keyed by node id for direct SVG rendering."""
-    from ..layout_core.elk_support import (
-        extract_nodes_and_edges,
-        project_parent_only_subprocess_view,
-    )
-
-    nodes, edges = extract_nodes_and_edges(process)
-    nodes = project_entity_names(project_waiting_evidence(nodes), process)
-    if options.subprocess_view == "parent_only":
-        nodes, edges = project_parent_only_subprocess_view(nodes, edges)
-    return {
-        str(node.get("id") or ""): node for node in nodes if str(node.get("id") or "")
-    }

@@ -32,6 +32,9 @@ A spaghetti map in FLO must satisfy the following characteristics:
 
 2. Channel-aware rendering
    - FLO must support movement views for material, people, or both.
+   - Shared routes may be drawn with separate strokes to distinguish their
+     channels. Stroke offsets leave the underlying locations and inferred
+     distances unchanged.
    - These views are derived from canonical `consumes` and `produces`,
      `performed_by`, and location semantics without reading retired relation aliases.
 

@@ -235,6 +235,7 @@ def _build_render_opts(
     sppm_max_label_workers: int | None,
     sppm_max_label_ctwt: int | None,
     diagnostics_format: str = "text",
+    view: str | None = None,
 ) -> dict:  # pragma: no cover - thin helper
     """Build a normalized options dict from Click-parsed render parameters."""
     opts: dict = {"verbose": verbose, "output": output}
@@ -243,6 +244,7 @@ def _build_render_opts(
     if export_fmt:
         opts["export"] = export_fmt
     for key, value in (
+        ("view", view),
         ("diagram", diagram),
         ("render_backend", render_backend),
         ("profile", profile),
@@ -333,6 +335,35 @@ from flo.app.scaffold_cli import new_cmd  # noqa: E402
 cli.add_command(new_cmd)
 
 
+@cli.command("bundle")
+@click.argument("path")
+@click.option("-o", "--output", required=True, help="Write a new review ZIP file.")
+@click.option(
+    "--view",
+    "views",
+    multiple=True,
+    help="Include a named view. Repeat to select multiple views.",
+)
+@click.option(
+    "--diagnostics-format", type=click.Choice(["text", "json"]), default="text"
+)
+def bundle_cmd(
+    path: str, output: str, views: tuple[str, ...], diagnostics_format: str
+) -> None:
+    """Bundle standalone diagrams, canonical JSON, and measurement evidence."""
+    raise SystemExit(
+        _execute(
+            path,
+            "bundle",
+            {
+                "output": output,
+                "bundle_views": views,
+                "diagnostics_format": diagnostics_format,
+            },
+        )
+    )
+
+
 @cli.command("render")
 @click.argument("path", required=False)
 @click.option("--validate", is_flag=True, help="Only validate file")
@@ -347,7 +378,7 @@ cli.add_command(new_cmd)
 @click.option(
     "--export",
     "export_fmt",
-    type=click.Choice(["svg", "typst", "json", "items", "movement"]),
+    type=click.Choice(["svg", "typst", "json", "items", "movement", "measurements"]),
     help="Export format (svg for diagrams, json for machine-readable output)",
 )
 @_apply_render_click_options(include_render_to=True)
@@ -358,6 +389,7 @@ def render_cmd(
     output: str | None,
     export_fmt: str | None,
     diagnostics_format: str,
+    view: str | None,
     diagram: str | None,
     render_backend: str | None,
     profile: str | None,
@@ -405,6 +437,7 @@ def render_cmd(
         output=output,
         export_fmt=export_fmt,
         diagnostics_format=diagnostics_format,
+        view=view,
         diagram=diagram,
         render_backend=render_backend,
         profile=profile,
@@ -457,7 +490,7 @@ validate_cmd, inspect_cmd = register_model_commands(cli, _execute_request)
 @click.option(
     "--export",
     "export_fmt",
-    type=click.Choice(["svg", "typst", "json", "items", "movement"]),
+    type=click.Choice(["svg", "typst", "json", "items", "movement", "measurements"]),
     default="json",
     show_default=True,
     help="Export format (svg for diagrams, json for machine-readable output)",
@@ -477,6 +510,7 @@ def export_cmd(
     diagnostics_format: str,
     verbose: bool,
     output: str | None,
+    view: str | None,
     diagram: str | None,
     render_backend: str | None,
     profile: str | None,
@@ -522,6 +556,7 @@ def export_cmd(
         output=output,
         export_fmt=export_fmt,
         diagnostics_format=diagnostics_format,
+        view=view,
         diagram=diagram,
         render_backend=render_backend,
         profile=profile,
@@ -585,7 +620,7 @@ def console_main(argv: list | None = None) -> int:
 def main(argv: list | None = None) -> int:
     """Run the programmatic CLI entrypoint and return its exit code."""
     args = list(sys.argv[1:] if argv is None else argv)
-    explicit_commands = {"new", "render", "validate", "inspect", "export"}
+    explicit_commands = {"new", "render", "validate", "inspect", "export", "bundle"}
     use_click = (
         not args
         or args[0] in explicit_commands

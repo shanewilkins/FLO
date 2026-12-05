@@ -16,17 +16,21 @@ def serialize_elk_layout_request(request: ElkLayoutRequest) -> dict[str, Any]:
     helper_edges = request.serialization.auxiliary_edges
     constrain_terminal_layers = request.serialization.constrain_terminal_layers
 
-    children = _serialize_lane_children(
-        request=request,
-        node_by_id=node_by_id,
-        constrain_terminal_layers=constrain_terminal_layers,
+    children = (
+        _serialize_lane_children(
+            request=request,
+            node_by_id=node_by_id,
+            constrain_terminal_layers=constrain_terminal_layers,
+        )
+        if request.serialization.compound_lanes
+        else []
     )
 
     assigned_node_ids = {
         node_id
         for lane in request.lanes
         for node_id in lane.node_ids
-        if node_id in node_by_id
+        if request.serialization.compound_lanes and node_id in node_by_id
     }
     children.extend(
         _serialize_unassigned_nodes(
@@ -108,7 +112,9 @@ def _serialize_request_edges(
     helper_edges: tuple[dict[str, Any], ...],
 ) -> list[dict[str, Any]]:
     serialized_edges = [
-        serialize_edge(edge, settings=request.serialization) for edge in request.edges
+        serialize_edge(edge, settings=request.serialization)
+        for edge in request.edges
+        if edge.id not in request.serialization.excluded_edge_ids
     ]
     if helper_edges:
         serialized_edges.extend(helper_edges)

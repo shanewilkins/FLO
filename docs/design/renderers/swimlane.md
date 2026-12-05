@@ -22,23 +22,24 @@ Current implementation status:
 
 Swimlanes group nodes by the `lane` field in the process model:
 
-- Each lane becomes an ELK grouping container and an SVG lane frame.
+- ELK lays out the process as a flat graph. The swimlane renderer uses its
+  flow layers to place nodes inside continuous SVG lane bands.
 - Declared lanes keep declaration order when present.
 - Lane IDs discovered from node assignments are appended by first node
    occurrence.
 - Unlaned work nodes are assigned to a synthetic `unassigned` lane so they
    remain visible in the responsibility view. When responsibility lanes exist,
    unlaned start and end events use boundary surfaces before and after those
-   lanes so the process does not visually begin at the far end of the map.
+   lanes. Process position still follows the flow layers.
 - Cross-lane edges remain explicit SVG edges between the laid-out nodes.
 
 ### Node Rendering
 
 Swimlane is an SPPM projection organized into responsibility lanes.
-It inherits SPPM node shapes, typography, themes, standard-detail labels, and
-edge and rework conventions.
-Queue nodes are theme-colored triangles with a visible queue name and wait time.
-Decision nodes retain the shared pale-primary diamond treatment.
+It uses the same measured nodes, display content, typography, and semantic
+theme roles as SPPM. This
+includes task-card headers, decision diamonds, queue color bands, and dashed
+subprocess ellipses. Swimlane labels wrap within the responsibility bands.
 
 Subprocess nodes that are collapsed (`parent_only` view) show a composite label
 indicating detail-map availability.
@@ -48,7 +49,10 @@ indicating detail-map availability.
 Swimlane routes edges through ELK geometry normalized into FLO's
 backend-neutral `LayoutResult` contract:
 
-- Normal edges use ELK edge sections rendered by shared SVG edge primitives.
+- Normal edges are routed between their final positions inside the bands.
+- ELK orders the flow layers using forward transitions. The band layout then
+  routes explicit rework returns with dashed connectors.
+- Connector endpoints meet the same shape outlines used by SPPM.
 - Edge labels come from outcome or label metadata on the canonical edge.
 - Rework and richer process-map affordances should use the same shared SVG edge
    primitives as other maintained diagram families.
@@ -63,10 +67,8 @@ collapsed-parent references.
 
 ## Layout Behavior
 
-- Default rankdir: `TB` (top-to-bottom, swimlanes vertical)
-- With `--orientation lr`: `LR` (left-to-right, swimlanes horizontal)
-- Wrapping: supported via `layout_wrap` options (chunked planner)
-- When wrapping is active, splines use orthogonal routing for deterministic boundary behavior
+- Left to right (`lr`) uses horizontal lanes stacked top to bottom.
+- Top to bottom (`tb`) uses vertical lanes arranged left to right.
 
 ## Renderer Boundary Model
 
@@ -76,12 +78,12 @@ Swimlane rendering follows the shared renderer architecture:
    Extract nodes, edges, and lane assignments from canonical IR or dict input.
 
 2. **ELK request assembly**
-   Build ordered lane, node, and edge contracts, apply subprocess projection,
-   and validate renderer-visible namespaces.
+   Apply subprocess projection, measure nodes with the shared process-map
+   rules, and build ordered lane and edge contracts.
 
 3. **Layout normalization**
-   Execute the ELK adapter and normalize response geometry into lane frames,
-   node bounds, and routed edge paths.
+   Execute the ELK adapter, then use its flow layers to place nodes and route
+   their transitions inside the ordered lane frames.
 
 4. **SVG presentation**
    Render lane frames, kind-based node shapes, edge paths, and labels with
@@ -97,8 +99,12 @@ placement, lane layout takes precedence without changing transition semantics.
    Direct-SVG swimlane artifact entrypoint.
 - `src/flo/render/swimlane/layout.py`
    Swimlane-owned ELK request construction and layout adapter.
+- `src/flo/render/swimlane/bands.py`
+   Responsibility band placement and edge routing.
 - `src/flo/render/swimlane/primitives.py`
-   Swimlane-owned lanes, nodes, edges, markers, and definitions.
+   Swimlane-owned lanes, edges, markers, and definitions.
+- `src/flo/render/shared/process_map_nodes.py`
+   Shared node measurement, text positions, and SVG emission.
 - `src/flo/render/layout_core/elk.py`
    Shared request serialization, execution, and result normalization.
 - `src/flo/render/layout_core/elk_support.py`

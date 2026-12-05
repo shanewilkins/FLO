@@ -23,6 +23,7 @@ from flo.app.inspect import (
 )
 from flo.app.io import write_output
 from flo.app.render_intent import RenderIntentResolver
+from flo.app.review_bundle import write_review_bundle
 from flo.app.runtime_services import Services as Services
 from flo.app.runtime_services import get_services as get_services
 from flo.diagnostics import DiagnosticReport, adapt_diagnostic, diagnostic_report
@@ -84,9 +85,28 @@ def run_operation(
         result = CommandResult(EXIT_SUCCESS, "")
     elif command == "inspect":
         result = _run_inspect_output(ir=ir, options=options, composition=composition)
+    elif command == "bundle":
+        output = (options or {}).get("output")
+        if not output:
+            raise CLIError(
+                "Review bundles require an output .zip path.", code=EXIT_USAGE
+            )
+        result = write_review_bundle(
+            ir,
+            destination=Path(output),
+            views=(options or {}).get("bundle_views", ()),
+            source=content,
+            composition=composition,
+            report=common,
+            render_view=lambda view: _run_render_output(
+                ir=ir,
+                options={"source_path": source_path, "view": view},
+                output_format="svg",
+            ),
+        )
     else:
         output_format = _resolve_output_format(command=command, options=options)
-        if output_format in {"json", "items", "movement"}:
+        if output_format in {"json", "items", "movement", "measurements"}:
             result = CommandResult.from_legacy(
                 *_run_export_output(ir=ir, options=options, output_format=output_format)
             )
@@ -442,6 +462,7 @@ def _resolve_output_format(command: str, options: dict | None) -> str:
         "json",
         "items",
         "movement",
+        "measurements",
         "svg",
         "typst",
     }:

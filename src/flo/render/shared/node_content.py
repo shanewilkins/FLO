@@ -1,4 +1,4 @@
-"""Backend-neutral SPPM node content and measurement helpers."""
+"""Display content and measurement for rich process-map nodes."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ from flo.process.durations import duration_number
 from flo.process.schema.subprocess_refs import resolve_subprocess_detail_map_reference
 
 from ..options import RenderOptions
-from .metadata import (
+from .node_metadata import (
     get_metadata_changeover_time,
     get_metadata_cycle_time,
     get_metadata_description,
     get_metadata_wait_time_minutes,
 )
-from .text import (
+from .process_map_text import (
     abbreviate_workers,
     apply_density_filter,
     format_text_field,
@@ -108,16 +108,23 @@ def measure_sppm_node(
     options: RenderOptions,
 ) -> SppmNodeMeasure:
     """Estimate ELK node bounds from SPPM display content."""
-    normalized_kind = str(kind or "task").lower()
     content = build_sppm_node_content(
         node_id=node_id,
-        kind=normalized_kind,
+        kind=kind,
         name=name,
         metadata=metadata,
         workers=workers,
         note=note,
         options=options,
     )
+    return measure_node_content(kind=kind, content=content, options=options)
+
+
+def measure_node_content(
+    *, kind: str, content: SppmNodeContent, options: RenderOptions
+) -> SppmNodeMeasure:
+    """Measure the same wrapped content used for drawing."""
+    normalized_kind = str(kind or "task").lower()
 
     def scaled(measure: SppmNodeMeasure) -> SppmNodeMeasure:
         scale = options.resolved_theme.typography_scale

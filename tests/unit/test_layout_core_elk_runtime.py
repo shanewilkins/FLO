@@ -1,5 +1,6 @@
 import itertools
 import logging
+from dataclasses import replace
 from typing import Literal, cast
 
 import pytest
@@ -513,17 +514,22 @@ def test_serialize_elk_layout_request_builds_swimlane_payload_shape():
     assert payload["id"] == "flo:swimlane"
     assert payload["layoutOptions"]["elk.algorithm"] == "layered"
     assert payload["layoutOptions"]["elk.direction"] == "DOWN"
-    assert payload["layoutOptions"]["elk.hierarchyHandling"] == "INCLUDE_CHILDREN"
     assert [child["id"] for child in payload["children"]] == [
-        "sales",
-        "ops",
-        "unassigned_end",
+        "start",
+        "review",
+        "finish",
     ]
-    assert payload["children"][0]["labels"][0]["text"] == "Sales"
-    assert [child["id"] for child in payload["children"][0]["children"]] == ["start"]
-    assert [child["id"] for child in payload["children"][1]["children"]] == ["review"]
-    assert payload["children"][2]["labels"][0]["text"] == "Process end"
-    assert [child["id"] for child in payload["children"][2]["children"]] == ["finish"]
+    assert [lane.id for lane in request.lanes] == ["sales", "ops", "unassigned_end"]
+    assert [lane.label for lane in request.lanes] == [
+        "Sales",
+        "Operations",
+        "Process end",
+    ]
+    assert [lane.node_ids for lane in request.lanes] == [
+        ("start",),
+        ("review",),
+        ("finish",),
+    ]
     assert payload["edges"][0]["labels"][0]["text"] == "handoff"
     assert payload["edges"][1]["targets"] == ["finish"]
 
@@ -863,26 +869,8 @@ def test_layout_swimlane_with_elk_runs_full_adapter_slice():
             "width": 320,
             "height": 280,
             "children": [
-                {
-                    "id": "sales",
-                    "x": 20,
-                    "y": 20,
-                    "width": 280,
-                    "height": 100,
-                    "children": [
-                        {"id": "start", "x": 16, "y": 24, "width": 120, "height": 52}
-                    ],
-                },
-                {
-                    "id": "ops",
-                    "x": 20,
-                    "y": 150,
-                    "width": 280,
-                    "height": 100,
-                    "children": [
-                        {"id": "review", "x": 16, "y": 24, "width": 140, "height": 52}
-                    ],
-                },
+                {"id": "start", "x": 20, "y": 20, "width": 132, "height": 52},
+                {"id": "review", "x": 20, "y": 150, "width": 160, "height": 118},
             ],
             "edges": [
                 {
@@ -910,8 +898,10 @@ def test_layout_swimlane_with_elk_runs_full_adapter_slice():
     assert isinstance(payload, dict)
     assert payload["id"] == "flo:swimlane"
     assert payload["layoutOptions"]["elk.direction"] == "DOWN"
-    assert [child["id"] for child in payload["children"]] == ["sales", "ops"]
+    assert [child["id"] for child in payload["children"]] == ["start", "review"]
     assert [lane.id for lane in result.lanes] == ["sales", "ops"]
+    assert result.lanes[0].bounds.y_px == result.lanes[1].bounds.y_px
+    assert result.lanes[0].bounds.x_px < result.lanes[1].bounds.x_px
     edge_path = result.path_for("start", "review")
     assert edge_path is not None
     assert edge_path.label == "handoff"
@@ -1271,7 +1261,7 @@ def test_normalize_elk_layout_result_captures_edge_label_point_from_elk_geometry
     assert edge_path.label_point.y_px == 69.0
 
 
-def test_normalize_elk_layout_result_preserves_swimlane_frames_and_nested_offsets():
+def test_normalize_elk_layout_result_preserves_compound_lane_frames_and_nested_offsets():
     request = build_swimlane_elk_layout_request(
         {
             "lanes": [
@@ -1285,6 +1275,11 @@ def test_normalize_elk_layout_result_preserves_swimlane_frames_and_nested_offset
             "edges": [{"source": "start", "target": "review", "outcome": "handoff"}],
         },
         options=RenderOptions(diagram="swimlane", orientation="tb"),
+    )
+    request = replace(
+        request,
+        serialization=replace(request.serialization, compound_lanes=True),
+        result_transform=None,
     )
 
     result = normalize_elk_layout_result(

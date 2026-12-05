@@ -17,16 +17,15 @@ from ..layout_core.elk_contracts import (
 )
 from ..layout_core.elk_runtime import run_elkjs_layout
 from ..layout_core.elk_support import (
-    extract_nodes_and_edges,
     ordered_edges,
-    ordered_nodes,
-    project_parent_only_subprocess_view,
 )
 from ..layout_core.lane_support import lane_specs
 from ..layout_core.models import LayoutResult
 from ..options import RenderOptions
-from ..shared.entities import project_entity_names
-from .content import measure_sppm_node
+from ..shared.process_map_nodes import (
+    measure_process_map_nodes,
+    project_process_map_graph,
+)
 from .continuation_tokens import resolve_explicit_sppm_continuation_tokens
 from .elk_helpers import (
     _node_kind_map,
@@ -37,7 +36,6 @@ from .elk_helpers import (
 from .elk_serialization import prepare_sppm_request
 from .namespace import validate_sppm_namespaces
 from .rework_content import build_sppm_rework_metadata_lines
-from .waiting import project_waiting_evidence
 from .wrap import build_wrap_plan
 
 
@@ -49,10 +47,7 @@ def build_sppm_elk_layout_request(
     if render_options.diagram != "sppm":
         raise ValueError("SPPM ELK request builder requires diagram='sppm'.")
 
-    nodes, edges = extract_nodes_and_edges(process)
-    nodes = project_entity_names(project_waiting_evidence(nodes), process)
-    if render_options.subprocess_view == "parent_only":
-        nodes, edges = project_parent_only_subprocess_view(nodes, edges)
+    nodes, edges = project_process_map_graph(process, render_options)
 
     direction = _elk_direction(render_options)
     edge_specs = ordered_edges(
@@ -65,11 +60,7 @@ def build_sppm_elk_layout_request(
         edges=edge_specs,
         node_kinds=_node_kind_map(nodes),
     )
-    sppm_nodes = ordered_nodes(
-        nodes,
-        options=render_options,
-        size_resolver=_sppm_node_size,
-    )
+    sppm_nodes = measure_process_map_nodes(nodes, render_options)
     lanes, partition_overrides, edge_specs = _resolve_sppm_lanes(
         process=process,
         nodes=nodes,
@@ -113,10 +104,12 @@ def _resolve_sppm_lanes(
         if direction == "RIGHT"
         else ()
     )
+    node_widths = {node.id: node.width_px for node in sppm_nodes}
     branched_wrap = _explicit_branched_wrap_lanes(
         nodes=nodes,
         options=options,
         synthetic_rows=synthetic_rows,
+        node_widths=node_widths,
     )
     if branched_wrap is not None:
         lanes, boundary_edges = branched_wrap
@@ -131,7 +124,9 @@ def _resolve_sppm_lanes(
             _apply_wrap_boundary_ports(edges=edges, boundary_edges=boundary_edges),
         )
 
-    wrap_plan = build_wrap_plan(nodes, options, planner="placement")
+    wrap_plan = build_wrap_plan(
+        nodes, options, planner="placement", node_widths=node_widths
+    )
     if (
         direction == "RIGHT"
         and wrap_plan.chunks
@@ -192,6 +187,7 @@ def _explicit_branched_wrap_lanes(
     nodes: list[dict[str, Any]],
     options: RenderOptions,
     synthetic_rows: tuple[ElkLayoutLane, ...],
+    node_widths: dict[str, int],
 ) -> tuple[tuple[ElkLayoutLane, ...], set[tuple[str, str]]] | None:
     """Wrap a rework graph only when the caller requested an exact width."""
     if options.layout_width_px is None or len(synthetic_rows) < 2:
@@ -211,7 +207,9 @@ def _explicit_branched_wrap_lanes(
     mainline_nodes = [
         node for node in nodes if str(node.get("id") or "") in mainline_ids
     ]
-    plan = build_wrap_plan(mainline_nodes, options, planner="placement")
+    plan = build_wrap_plan(
+        mainline_nodes, options, planner="placement", node_widths=node_widths
+    )
     if not plan.chunks:
         return None
 
@@ -258,20 +256,6 @@ def layout_sppm_with_elk(
     request = build_sppm_elk_layout_request(process, options=render_options)
     result = execute_elk_layout(request, engine=engine or run_elkjs_layout)
     return result
-
-
-def _sppm_node_size(node: dict[str, Any], options: RenderOptions) -> tuple[int, int]:
-    node_id = str(node.get("id") or "")
-    measure = measure_sppm_node(
-        node_id=node_id,
-        kind=str(node.get("kind") or ""),
-        name=str(node.get("name") or node_id),
-        metadata=node,
-        workers=node.get("performed_by") or [],
-        note="",
-        options=options,
-    )
-    return measure.width_px, measure.height_px
 
 
 def _decorate_sppm_edge(edge: ElkLayoutEdge, raw_edge: dict[str, Any]) -> ElkLayoutEdge:

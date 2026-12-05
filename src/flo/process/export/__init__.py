@@ -7,6 +7,7 @@ from typing import Any
 
 from .items_export import ir_to_items_text
 from .json_export import ir_to_schema_json
+from .measurement_export import ir_to_measurement_html
 from .movement_export import ir_to_movement_text
 from .options import ExportOptions
 
@@ -25,10 +26,15 @@ def _movement_exporter(ir: Any, options: ExportOptions) -> str:
     return ir_to_movement_text(ir)
 
 
+def _measurements_exporter(ir: Any, options: ExportOptions) -> str:
+    return ir_to_measurement_html(ir)
+
+
 _EXPORTERS: dict[str, _Exporter] = {
     "json": _json_exporter,
     "items": _items_exporter,
     "movement": _movement_exporter,
+    "measurements": _measurements_exporter,
 }
 
 

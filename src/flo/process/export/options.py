@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Any, Literal, cast, get_args
 
-ExportFormat = Literal["json", "items", "movement"]
+ExportFormat = Literal["json", "items", "movement", "measurements"]
+EXPORT_FORMATS = get_args(ExportFormat)
 ExportProfile = Literal["default"]
 
 
@@ -31,16 +32,11 @@ class ExportOptions:
         export_format_raw = str(options.get("export") or "json").strip().lower()
         indent_raw = options.get("json_indent", 2)
 
-        if export_format_raw == "items":
-            export_format: ExportFormat = "items"
-        elif export_format_raw == "movement":
-            export_format = "movement"
-        elif export_format_raw == "json":
-            export_format = "json"
-        else:
+        if export_format_raw not in EXPORT_FORMATS:
             raise ValueError(
-                f"unsupported export format: {export_format_raw}; expected json, items or movement"
+                f"unsupported export format: {export_format_raw}; expected {', '.join(EXPORT_FORMATS)}"
             )
+        export_format = cast(ExportFormat, export_format_raw)
         profile: ExportProfile = "default"
 
         try:

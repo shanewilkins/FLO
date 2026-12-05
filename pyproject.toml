@@ -18,6 +18,7 @@ dependencies = [
     "jsonschema>=4.26.0",
     "pint>=0.25,<1",
     "networkx>=3.7",
+    "mpi-theme>=0.2",
 ]
 
 [project.urls]
@@ -194,10 +195,8 @@ depth = 3
 # Every SPPM module is an emitter, emission support, or forbidden policy/dispatch.
 # Emitters and forbidden modules are taken from the import contract above.
 sppm_emission_support = [
-    "flo.render.sppm", "flo.render.sppm.appearance", "flo.render.sppm.content",
-    "flo.render.sppm.metadata", "flo.render.sppm.namespace", "flo.render.sppm.nodes",
-    "flo.render.sppm.primitives", "flo.render.sppm.task_card", "flo.render.sppm.text",
-    "flo.render.sppm.themes", "flo.render.sppm.waiting",
+    "flo.render.sppm", "flo.render.sppm.namespace", "flo.render.sppm.nodes",
+    "flo.render.sppm.primitives", "flo.render.sppm.themes",
 ]
 
 [tool.flo_architecture.interfaces]

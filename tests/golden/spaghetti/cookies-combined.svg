@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" data-flo-artifact-kind="svg" data-flo-backend="svg" data-flo-diagram="spaghetti" role="img" aria-labelledby="flo-svg-title flo-svg-description">
+<title id="flo-svg-title">Chocolate Chip Cookie Process — spaghetti map</title>
+<desc id="flo-svg-description">spaghetti map diagram for Chocolate Chip Cookie Process. Read node and transition labels for process details.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF" />
+<text x="80.0" y="54.0" font-family="Helvetica" font-size="13" font-weight="600" xml:space="preserve" fill="#0f172a">M  Material     P  Worker</text>
+<polygon points="80.0,360.0 840.0,360.0 840.0,80.0 80.0,80.0" fill="none" stroke="gray" stroke-width="1.5" stroke-dasharray="6 4" />
+<text x="460.0" y="220.0" text-anchor="middle" font-family="Helvetica" font-size="11" fill="gray">Kitchen floor</text>
+<g data-route-channel="material" data-from="pantry" data-to="prep_bench">
+<path d="M 160.0,160.0 Q 280.0,136.0 400.0,160.0" fill="none" stroke="tomato" stroke-width="1.7" stroke-linecap="round" />
+<polygon points="328.2,149.9 317.9,153.2 318.5,145.2" fill="tomato" />
+<text x="280.0" y="142.0" text-anchor="middle" font-family="Helvetica" font-size="12" fill="tomato" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M 1x</text>
+</g>
+<g data-route-channel="people" data-from="pantry" data-to="prep_bench">
+<path d="M 160.0,160.0 Q 280.0,184.0 400.0,160.0" fill="none" stroke="purple" stroke-width="1.7" stroke-dasharray="8 6" stroke-linecap="round" />
+<polygon points="328.2,170.1 318.5,174.8 317.9,166.8" fill="purple" />
+<text x="280.0" y="166.0" text-anchor="middle" font-family="Helvetica" font-size="12" fill="purple" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">P assistant_baker 1x</text>
+<title>workers: assistant_baker</title>
+</g>
+<g data-route-channel="material" data-from="prep_bench" data-to="oven_station">
+<path d="M 400.0,160.0 Q 520.0,160.0 640.0,160.0" fill="none" stroke="tomato" stroke-width="1.7" stroke-linecap="round" />
+<polygon points="568.2,160.0 558.2,164.0 558.2,156.0" fill="tomato" />
+<text x="520.0" y="154.0" text-anchor="middle" font-family="Helvetica" font-size="12" fill="tomato" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">M 1x</text>
+</g>
+<g data-location-id="cooling_rack" data-location-shape="rect">
+<rect x="700.0" y="216.0" width="120.0" height="48.0" rx="10" fill="honeydew" stroke="seagreen" stroke-width="2" />
+<text x="760.0" y="244.0" text-anchor="middle" font-family="Helvetica" font-size="14">Cooling Rack</text>
+</g>
+<g data-location-id="dishwasher" data-location-shape="rect">
+<rect x="180.0" y="256.0" width="120.0" height="48.0" rx="10" fill="azure" stroke="deepskyblue" stroke-width="2" />
+<text x="240.0" y="284.0" text-anchor="middle" font-family="Helvetica" font-size="14">Dishwasher</text>
+</g>
+<g data-location-id="oven_station" data-location-shape="ellipse">
+<ellipse cx="640.0" cy="160.0" rx="60" ry="24" fill="mistyrose" stroke="firebrick" stroke-width="2" />
+<text x="640.0" y="164.0" text-anchor="middle" font-family="Helvetica" font-size="14">Oven Station</text>
+</g>
+<g data-location-id="pantry" data-location-shape="rect">
+<rect x="100.0" y="136.0" width="120.0" height="48.0" rx="10" fill="lemonchiffon" stroke="goldenrod" stroke-width="2" />
+<text x="160.0" y="164.0" text-anchor="middle" font-family="Helvetica" font-size="14">Pantry</text>
+</g>
+<g data-location-id="prep_bench" data-location-shape="ellipse">
+<ellipse cx="400.0" cy="160.0" rx="60" ry="24" fill="aliceblue" stroke="steelblue" stroke-width="2" />
+<text x="400.0" y="164.0" text-anchor="middle" font-family="Helvetica" font-size="14">Prep Bench</text>
+</g>
+<g data-location-id="service_corridor" data-location-shape="diamond">
+<polygon points="520.0,228.0 576.0,256.0 520.0,284.0 464.0,256.0" fill="mintcream" stroke="slategray" stroke-width="2" />
+<text x="520.0" y="260.0" text-anchor="middle" font-family="Helvetica" font-size="14">Service Corridor</text>
+</g>
+</svg>

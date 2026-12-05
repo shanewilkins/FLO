@@ -42,34 +42,20 @@ views, and an explicit CLI override. The CLI remains the highest-precedence
 session override.
 
 `mpi-lms` is the built-in MPI publication and LMS color theme.
-It uses Source Sans 3 with system fallbacks, a neutral canvas and white process
+It uses Linux Libertine with system fallbacks, a neutral canvas and white process
 surface, narrow teal/ochre/red task accents for VA/RNVA/NVA, an information-blue
 decision role, neutral queues, and explicit muted-red rework connectors.
 
 ### MPI palette ownership
 
-FLO owns its diagram-role mapping and the small existing palette snapshot in
-`src/flo/render/mpi_palette.py`. Its comparison baseline is mpi-theme **0.1.5**,
-revision `6d47087da8ffdd83c0252e7410155cc7ced4962d`, specifically
-`mpi_theme/assets/tokens.json`. The snapshot centralizes values already shipped
-by FLO; it does not vendor producer assets or grant rights to restricted assets.
-The legacy SPPM adapter takes its MPI roles from the central FLO theme.
+FLO reads the color tokens and configured serif family from the installed
+`mpi-theme>=0.2` package. FLO maps them to process-map and movement-map roles,
+and the legacy SPPM adapter uses the same resolved roles. When upgrading the
+locked version, review the theme and diagram goldens for visual changes.
 
-To check a producer checkout without importing its code or requiring it in
-ordinary FLO installs, run:
-
-```bash
-uv run --locked python scripts/check_mpi_palette.py --producer-root /path/to/mpi-theme
-```
-
-The check requires the pinned package version, ten shared colors and the heading
-font fallback list. A producer update must be reviewed by FLO's presentation
-maintainers: compare those tokens, record the new version/revision, update the
-snapshot deliberately, and run theme, golden and geometry checks. Missing or
-changed shared tokens fail the check. FLO's mapping of those tokens to diagram
-roles is intentional and remains separate from producer-owned token values.
-Broader adapter integration or asset redistribution needs its own ownership and
-license decision; this snapshot adds no dependency, fonts or other assets.
+SVGs declare the family and fallback stack. The viewer uses Linux Libertine
+when the font is available locally. The installed `mpi-theme` package includes
+the OpenType fonts under `mpi_theme/assets/vendor/fonts/linux-libertine`.
 
 ```bash
 uv run flo render process.flo --diagram sppm --theme mpi-lms --export svg
