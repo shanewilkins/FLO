@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased (0.5.1)
+## 0.5.1
 
+- Support validation on Pydantic 2.12 and lower the NetworkX minimum to 3.6
+  for Pyodide consumers such as `mpi-lms`. Source and canonical JSON payloads
+  retain their entity group fields. Consumers that reference group or collection
+  `$defs` directly in the generated schemas must use the new names
+  (`ItemGroup`, `ResourceGroup`, `LocationGroup`, `ItemCollection`,
+  `ResourceCollection`, and `LocationCollection`).
+- Add `flo bundle` for review artifacts and `flo export --export measurements`
+  for a printable HTML measurement report.
 - Use `mpi-theme>=0.2` for the `mpi-lms` palette and Linux Libertine font stack.
 - Align the book Wash n' Fold reference fixture's readiness notification step
   with the book's value-added (`VA`) classification.
