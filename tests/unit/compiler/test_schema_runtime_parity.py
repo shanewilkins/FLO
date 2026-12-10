@@ -53,7 +53,14 @@ def test_authored_schema_and_compiler_reject_malformed_entities(
     assert result.diagnostics[0].field_path.startswith(f"process.{collection}")
     assert not any(
         token in result.diagnostics[0].field_path
-        for token in ("function-", "EntityGroup", "list[", "ItemContract")
+        for token in (
+            "function-",
+            "ItemGroup",
+            "ResourceGroup",
+            "LocationGroup",
+            "list[",
+            "ItemContract",
+        )
     )
     assert data == before
 

@@ -514,7 +514,7 @@
         "items": {
           "anyOf": [
             {
-              "$ref": "#/$defs/EntityCollection_ItemContract_"
+              "$ref": "#/$defs/ItemCollection"
             },
             {
               "type": "null"
@@ -525,7 +525,7 @@
         "resources": {
           "anyOf": [
             {
-              "$ref": "#/$defs/EntityCollection_ResourceContract_"
+              "$ref": "#/$defs/ResourceCollection"
             },
             {
               "type": "null"
@@ -536,7 +536,7 @@
         "locations": {
           "anyOf": [
             {
-              "$ref": "#/$defs/EntityCollection_LocationContract_"
+              "$ref": "#/$defs/LocationCollection"
             },
             {
               "type": "null"
@@ -623,141 +623,6 @@
       "title": "CountQuantity",
       "type": "object"
     },
-    "EntityCollection_ItemContract_": {
-      "anyOf": [
-        {
-          "items": {
-            "$ref": "#/$defs/ItemContract"
-          },
-          "type": "array"
-        },
-        {
-          "$ref": "#/$defs/EntityGroup_ItemContract_"
-        }
-      ]
-    },
-    "EntityCollection_LocationContract_": {
-      "anyOf": [
-        {
-          "items": {
-            "$ref": "#/$defs/LocationContract"
-          },
-          "type": "array"
-        },
-        {
-          "$ref": "#/$defs/EntityGroup_LocationContract_"
-        }
-      ]
-    },
-    "EntityCollection_ResourceContract_": {
-      "anyOf": [
-        {
-          "items": {
-            "$ref": "#/$defs/ResourceContract"
-          },
-          "type": "array"
-        },
-        {
-          "$ref": "#/$defs/EntityGroup_ResourceContract_"
-        }
-      ]
-    },
-    "EntityGroup_ItemContract_": {
-      "additionalProperties": {
-        "anyOf": [
-          {
-            "items": {
-              "$ref": "#/$defs/ItemContract"
-            },
-            "type": "array"
-          },
-          {
-            "$ref": "#/$defs/EntityGroup_ItemContract_"
-          }
-        ]
-      },
-      "properties": {
-        "name": {
-          "anyOf": [
-            {
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Name"
-        }
-      },
-      "title": "EntityGroup[ItemContract]",
-      "type": "object"
-    },
-    "EntityGroup_LocationContract_": {
-      "additionalProperties": {
-        "anyOf": [
-          {
-            "items": {
-              "$ref": "#/$defs/LocationContract"
-            },
-            "type": "array"
-          },
-          {
-            "$ref": "#/$defs/EntityGroup_LocationContract_"
-          }
-        ]
-      },
-      "properties": {
-        "name": {
-          "anyOf": [
-            {
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Name"
-        }
-      },
-      "title": "EntityGroup[LocationContract]",
-      "type": "object"
-    },
-    "EntityGroup_ResourceContract_": {
-      "additionalProperties": {
-        "anyOf": [
-          {
-            "items": {
-              "$ref": "#/$defs/ResourceContract"
-            },
-            "type": "array"
-          },
-          {
-            "$ref": "#/$defs/EntityGroup_ResourceContract_"
-          }
-        ]
-      },
-      "properties": {
-        "name": {
-          "anyOf": [
-            {
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Name"
-        }
-      },
-      "title": "EntityGroup[ResourceContract]",
-      "type": "object"
-    },
     "Extensions": {
       "additionalProperties": {
         "$ref": "#/$defs/JsonValue"
@@ -802,6 +667,19 @@
       },
       "title": "HandoffRelation",
       "type": "object"
+    },
+    "ItemCollection": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ItemContract"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/ItemGroup"
+        }
+      ]
     },
     "ItemContract": {
       "additionalProperties": false,
@@ -856,7 +734,53 @@
       "title": "ItemContract",
       "type": "object"
     },
+    "ItemGroup": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/$defs/ItemContract"
+            },
+            "type": "array"
+          },
+          {
+            "$ref": "#/$defs/ItemGroup"
+          }
+        ]
+      },
+      "description": "A labeled group containing nested item groups or item lists.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "title": "ItemGroup",
+      "type": "object"
+    },
     "JsonValue": {},
+    "LocationCollection": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LocationContract"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/LocationGroup"
+        }
+      ]
+    },
     "LocationContract": {
       "additionalProperties": false,
       "description": "A named operational place with optional spatial evidence.",
@@ -923,6 +847,39 @@
         "name"
       ],
       "title": "LocationContract",
+      "type": "object"
+    },
+    "LocationGroup": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/$defs/LocationContract"
+            },
+            "type": "array"
+          },
+          {
+            "$ref": "#/$defs/LocationGroup"
+          }
+        ]
+      },
+      "description": "A labeled group containing nested location groups or location lists.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "title": "LocationGroup",
       "type": "object"
     },
     "MeasureQuantity": {
@@ -1259,6 +1216,19 @@
         }
       ]
     },
+    "ResourceCollection": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ResourceContract"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/ResourceGroup"
+        }
+      ]
+    },
     "ResourceContract": {
       "additionalProperties": false,
       "description": "A person or equipment resource used by work.",
@@ -1310,6 +1280,39 @@
         "kind"
       ],
       "title": "ResourceContract",
+      "type": "object"
+    },
+    "ResourceGroup": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/$defs/ResourceContract"
+            },
+            "type": "array"
+          },
+          {
+            "$ref": "#/$defs/ResourceGroup"
+          }
+        ]
+      },
+      "description": "A labeled group containing nested resource groups or resource lists.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        }
+      },
+      "title": "ResourceGroup",
       "type": "object"
     },
     "ReworkFrequency": {

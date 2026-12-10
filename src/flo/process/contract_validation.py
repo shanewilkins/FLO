@@ -6,20 +6,16 @@ from pydantic import TypeAdapter
 from pydantic import ValidationError as ContractError
 
 from .contracts import (
-    EntityCollection,
-    ItemContract,
-    LocationContract,
-    ResourceContract,
+    ItemCollection,
+    LocationCollection,
+    ResourceCollection,
 )
 from .validation_errors import LocatedValidationError
 
 _COLLECTIONS = {
-    key: TypeAdapter(EntityCollection[contract])
-    for key, contract in (
-        ("items", ItemContract),
-        ("resources", ResourceContract),
-        ("locations", LocationContract),
-    )
+    "items": TypeAdapter(ItemCollection),
+    "resources": TypeAdapter(ResourceCollection),
+    "locations": TypeAdapter(LocationCollection),
 }
 
 
@@ -45,7 +41,7 @@ def validate_collection_shape(key: str, value: Any) -> None:
                 path.append(part)
                 cursor = cursor[part]
             elif isinstance(part, str) and (
-                part.startswith(("list[", "function-after[", "EntityGroup["))
+                part.startswith(("list[", "function-after["))
                 or part
                 in {"count", "measure", "int", "float", "str", "constrained-str"}
             ):

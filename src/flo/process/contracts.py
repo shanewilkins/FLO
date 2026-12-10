@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import functools
 import json
 import math
-from typing import Annotated, Any, Generic, Literal, TypeGuard, TypeVar
+from typing import Annotated, Any, Literal, Self, TypeGuard
 
 from pydantic import (
     BaseModel,
@@ -17,7 +16,6 @@ from pydantic import (
     StringConstraints,
     Tag,
     TypeAdapter,
-    ValidationError,
     field_validator,
     model_validator,
 )
@@ -27,7 +25,6 @@ from .field_applicability import inapplicable_fields
 NonBlank = Annotated[str, StringConstraints(pattern=r"\S")]
 NonNegativeNumber = Annotated[int | float, Field(ge=0)]
 PositiveInteger = Annotated[int, Field(gt=0)]
-T = TypeVar("T")
 
 MeasurementBasis = Literal["observed", "simulated", "estimated", "planned", "target"]
 CoreMeasurementMethod = Literal[
@@ -389,17 +386,14 @@ class LocationContract(EntityContract):
     spatial: SpatialContract | None = None
 
 
-# Generic[T] instead of PEP 695 syntax: pydantic 2.12 cannot resolve the PEP 695 form.
-class EntityGroup(BaseModel, Generic[T]):  # noqa: UP046
-    """A labeled group containing nested groups or entity lists."""
+class _EntityGroupBase(BaseModel):
+    """Shared labeled-group behavior; each concrete group types its own entries."""
 
     model_config = ConfigDict(strict=True, extra="allow")
-    # Pydantic's documented typed-extra hook narrows BaseModel's writable Any slot.
-    __pydantic_extra__: dict[str, list[T] | EntityGroup[T]] = Field(init=False)  # ty: ignore[incompatible-mutable-override]
     name: NonBlank | None = None
 
     @model_validator(mode="after")
-    def validate_children(self) -> EntityGroup[T]:
+    def validate_children(self) -> Self:
         """Require actual collections and nonblank group keys."""
         if not self.__pydantic_extra__ or any(
             not key.strip() for key in self.__pydantic_extra__
@@ -409,52 +403,30 @@ class EntityGroup(BaseModel, Generic[T]):  # noqa: UP046
             )
         return self
 
-    @model_validator(mode="after")
-    def validate_entries(self) -> EntityGroup[T]:
-        """Enforce the parametrized entry type on every collection in this group.
 
-        Pydantic 2.12 does not substitute ``T`` into the typed extras annotation, so
-        the check runs here per parametrization. Nested groups are validated by their
-        own parametrized validator.
-        """
-        args = type(self).__pydantic_generic_metadata__["args"]
-        if not args or not self.__pydantic_extra__:
-            return self
-        item = args[0]
-        # Pydantic 2.12 can surface its own ``__pydantic_extra__`` slot as an extra key.
-        for key, value in list(self.__pydantic_extra__.items()):
-            if key.startswith("__") or isinstance(value, type(self)):
-                continue
-            try:
-                if isinstance(value, list):
-                    self.__pydantic_extra__[key] = _entry_list_adapter(
-                        item
-                    ).validate_python(value)
-                else:
-                    self.__pydantic_extra__[key] = type(self).model_validate(value)
-            except ValidationError as error:
-                raise ValidationError.from_exception_data(
-                    title=type(self).__name__,
-                    line_errors=[
-                        {
-                            "type": line["type"],
-                            "loc": (key, *line["loc"]),
-                            "input": line["input"],
-                            "ctx": line.get("ctx", {}),
-                        }
-                        for line in error.errors()
-                    ],
-                ) from None
-        return self
+# Concrete extras annotations: pydantic 2.12 does not substitute type parameters into
+# typed extras, so each group names its entry type directly.
+class ItemGroup(_EntityGroupBase):
+    """A labeled group containing nested item groups or item lists."""
+
+    __pydantic_extra__: dict[str, list[ItemContract] | ItemGroup]  # ty: ignore[incompatible-mutable-override]
 
 
-type EntityCollection[T] = list[T] | EntityGroup[T]
+class ResourceGroup(_EntityGroupBase):
+    """A labeled group containing nested resource groups or resource lists."""
+
+    __pydantic_extra__: dict[str, list[ResourceContract] | ResourceGroup]  # ty: ignore[incompatible-mutable-override]
 
 
-@functools.cache
-def _entry_list_adapter(item: Any) -> TypeAdapter[list[Any]]:
-    """Validate a group's entry list as ``list[item]``, cached per parametrization."""
-    return TypeAdapter(list[item])
+class LocationGroup(_EntityGroupBase):
+    """A labeled group containing nested location groups or location lists."""
+
+    __pydantic_extra__: dict[str, list[LocationContract] | LocationGroup]  # ty: ignore[incompatible-mutable-override]
+
+
+type ItemCollection = list[ItemContract] | ItemGroup
+type ResourceCollection = list[ResourceContract] | ResourceGroup
+type LocationCollection = list[LocationContract] | LocationGroup
 
 
 class CanonicalProcessContract(ContractModel):
@@ -466,9 +438,9 @@ class CanonicalProcessContract(ContractModel):
     owner: CanonicalNamedIdentityContract | None = None
     business_units: list[CanonicalNamedIdentityContract] | None = None
     lead_time: MeasurementProfile | None = None
-    items: EntityCollection[ItemContract] | None = None
-    resources: EntityCollection[ResourceContract] | None = None
-    locations: EntityCollection[LocationContract] | None = None
+    items: ItemCollection | None = None
+    resources: ResourceCollection | None = None
+    locations: LocationCollection | None = None
     render: dict[str, Any] | None = None
     extensions: Extensions | None = None
 
