@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import math
-from typing import Annotated, Any, Literal, TypeGuard
+from typing import Annotated, Any, Literal, Self, TypeGuard
 
 from pydantic import (
     BaseModel,
@@ -386,16 +386,14 @@ class LocationContract(EntityContract):
     spatial: SpatialContract | None = None
 
 
-class EntityGroup[T](BaseModel):
-    """A labeled group containing nested groups or entity lists."""
+class _EntityGroupBase(BaseModel):
+    """Shared labeled-group behavior; each concrete group types its own entries."""
 
     model_config = ConfigDict(strict=True, extra="allow")
-    # Pydantic's documented typed-extra hook narrows BaseModel's writable Any slot.
-    __pydantic_extra__: dict[str, list[T] | EntityGroup[T]] = Field(init=False)  # ty: ignore[incompatible-mutable-override]
     name: NonBlank | None = None
 
     @model_validator(mode="after")
-    def validate_children(self) -> EntityGroup[T]:
+    def validate_children(self) -> Self:
         """Require actual collections and nonblank group keys."""
         if not self.__pydantic_extra__ or any(
             not key.strip() for key in self.__pydantic_extra__
@@ -406,7 +404,29 @@ class EntityGroup[T](BaseModel):
         return self
 
 
-type EntityCollection[T] = list[T] | EntityGroup[T]
+# Concrete extras annotations: pydantic 2.12 does not substitute type parameters into
+# typed extras, so each group names its entry type directly.
+class ItemGroup(_EntityGroupBase):
+    """A labeled group containing nested item groups or item lists."""
+
+    __pydantic_extra__: dict[str, list[ItemContract] | ItemGroup]  # ty: ignore[incompatible-mutable-override]
+
+
+class ResourceGroup(_EntityGroupBase):
+    """A labeled group containing nested resource groups or resource lists."""
+
+    __pydantic_extra__: dict[str, list[ResourceContract] | ResourceGroup]  # ty: ignore[incompatible-mutable-override]
+
+
+class LocationGroup(_EntityGroupBase):
+    """A labeled group containing nested location groups or location lists."""
+
+    __pydantic_extra__: dict[str, list[LocationContract] | LocationGroup]  # ty: ignore[incompatible-mutable-override]
+
+
+type ItemCollection = list[ItemContract] | ItemGroup
+type ResourceCollection = list[ResourceContract] | ResourceGroup
+type LocationCollection = list[LocationContract] | LocationGroup
 
 
 class CanonicalProcessContract(ContractModel):
@@ -418,9 +438,9 @@ class CanonicalProcessContract(ContractModel):
     owner: CanonicalNamedIdentityContract | None = None
     business_units: list[CanonicalNamedIdentityContract] | None = None
     lead_time: MeasurementProfile | None = None
-    items: EntityCollection[ItemContract] | None = None
-    resources: EntityCollection[ResourceContract] | None = None
-    locations: EntityCollection[LocationContract] | None = None
+    items: ItemCollection | None = None
+    resources: ResourceCollection | None = None
+    locations: LocationCollection | None = None
     render: dict[str, Any] | None = None
     extensions: Extensions | None = None
 

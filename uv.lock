@@ -405,7 +405,7 @@ requires-dist = [
     { name = "click", specifier = ">=8.1" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "mpi-theme", specifier = ">=0.2" },
-    { name = "networkx", specifier = ">=3.7" },
+    { name = "networkx", specifier = ">=3.6" },
     { name = "opentelemetry-api", specifier = ">=1.20.0" },
     { name = "opentelemetry-sdk", specifier = ">=1.20.0" },
     { name = "pint", specifier = ">=0.25,<1" },

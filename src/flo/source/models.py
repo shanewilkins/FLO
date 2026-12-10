@@ -23,15 +23,14 @@ from flo.process.contracts import (
 )
 from flo.process.contracts import (
     CanonicalNamedIdentityContract,
-    EntityCollection,
     Extensions,
     HandoffRelation,
-    ItemContract,
-    LocationContract,
+    ItemCollection,
+    LocationCollection,
     Measurement,
     MeasurementProfile,
     NonBlank,
-    ResourceContract,
+    ResourceCollection,
     ReworkRelation,
     ValueClass,
 )
@@ -77,9 +76,9 @@ class ProcessFields(SourceModel):
     extensions: Authored[Extensions] = None
     owner: NamedIdentity | None = None
     business_units: list[BusinessUnit] | None = None
-    items: Authored[EntityCollection[ItemContract]] = None
-    resources: Authored[EntityCollection[ResourceContract]] = None
-    locations: Authored[EntityCollection[LocationContract]] = None
+    items: Authored[ItemCollection] = None
+    resources: Authored[ResourceCollection] = None
+    locations: Authored[LocationCollection] = None
 
 
 class SourceProcess(NamedIdentity, ProcessFields):
