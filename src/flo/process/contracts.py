@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import math
-from typing import Annotated, Any, Literal, TypeGuard
+from typing import Annotated, Any, Generic, Literal, TypeGuard, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -16,6 +17,7 @@ from pydantic import (
     StringConstraints,
     Tag,
     TypeAdapter,
+    ValidationError,
     field_validator,
     model_validator,
 )
@@ -25,6 +27,7 @@ from .field_applicability import inapplicable_fields
 NonBlank = Annotated[str, StringConstraints(pattern=r"\S")]
 NonNegativeNumber = Annotated[int | float, Field(ge=0)]
 PositiveInteger = Annotated[int, Field(gt=0)]
+T = TypeVar("T")
 
 MeasurementBasis = Literal["observed", "simulated", "estimated", "planned", "target"]
 CoreMeasurementMethod = Literal[
@@ -386,7 +389,8 @@ class LocationContract(EntityContract):
     spatial: SpatialContract | None = None
 
 
-class EntityGroup[T](BaseModel):
+# Generic[T] instead of PEP 695 syntax: pydantic 2.12 cannot resolve the PEP 695 form.
+class EntityGroup(BaseModel, Generic[T]):  # noqa: UP046
     """A labeled group containing nested groups or entity lists."""
 
     model_config = ConfigDict(strict=True, extra="allow")
@@ -405,8 +409,52 @@ class EntityGroup[T](BaseModel):
             )
         return self
 
+    @model_validator(mode="after")
+    def validate_entries(self) -> EntityGroup[T]:
+        """Enforce the parametrized entry type on every collection in this group.
+
+        Pydantic 2.12 does not substitute ``T`` into the typed extras annotation, so
+        the check runs here per parametrization. Nested groups are validated by their
+        own parametrized validator.
+        """
+        args = type(self).__pydantic_generic_metadata__["args"]
+        if not args or not self.__pydantic_extra__:
+            return self
+        item = args[0]
+        # Pydantic 2.12 can surface its own ``__pydantic_extra__`` slot as an extra key.
+        for key, value in list(self.__pydantic_extra__.items()):
+            if key.startswith("__") or isinstance(value, type(self)):
+                continue
+            try:
+                if isinstance(value, list):
+                    self.__pydantic_extra__[key] = _entry_list_adapter(
+                        item
+                    ).validate_python(value)
+                else:
+                    self.__pydantic_extra__[key] = type(self).model_validate(value)
+            except ValidationError as error:
+                raise ValidationError.from_exception_data(
+                    title=type(self).__name__,
+                    line_errors=[
+                        {
+                            "type": line["type"],
+                            "loc": (key, *line["loc"]),
+                            "input": line["input"],
+                            "ctx": line.get("ctx", {}),
+                        }
+                        for line in error.errors()
+                    ],
+                ) from None
+        return self
+
 
 type EntityCollection[T] = list[T] | EntityGroup[T]
+
+
+@functools.cache
+def _entry_list_adapter(item: Any) -> TypeAdapter[list[Any]]:
+    """Validate a group's entry list as ``list[item]``, cached per parametrization."""
+    return TypeAdapter(list[item])
 
 
 class CanonicalProcessContract(ContractModel):
