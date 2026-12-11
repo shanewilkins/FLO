@@ -53,7 +53,6 @@ class RenderIntent:
     # SPPM config
     sppm_label_density: str | None = None
     sppm_node_numbering: str | None = None
-    sppm_edge_numbering: str | None = None
 
     # Spaghetti config
     spaghetti_channel: str | None = None
@@ -349,7 +348,8 @@ class RenderIntentResolver:
         if "node_numbering" in sppm:
             intent["sppm_node_numbering"] = sppm.get("node_numbering")
         if "edge_numbering" in sppm:
-            intent["sppm_edge_numbering"] = sppm.get("edge_numbering")
+            # Step numbering is one renderer mode, so edge_numbering feeds the same field.
+            intent["sppm_node_numbering"] = sppm.get("edge_numbering")
 
         return intent
 
@@ -393,7 +393,6 @@ class RenderIntentResolver:
             layout_overflow=resolved.get("layout_overflow"),
             sppm_label_density=resolved.get("sppm_label_density"),
             sppm_node_numbering=resolved.get("sppm_node_numbering"),
-            sppm_edge_numbering=resolved.get("sppm_edge_numbering"),
             spaghetti_channel=resolved.get("spaghetti_channel"),
             spaghetti_people_mode=resolved.get("spaghetti_people_mode"),
             spaghetti_strict_spatial=resolved.get("spaghetti_strict_spatial"),

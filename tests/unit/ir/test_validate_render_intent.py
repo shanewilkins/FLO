@@ -148,7 +148,7 @@ def test_validate_render_intent_accepts_valid_defaults_and_views() -> None:
                     "max_width": 1200,
                     "target_columns": 4,
                 },
-                "sppm": {"label_density": "compact", "node_numbering": "visible"},
+                "sppm": {"label_density": "compact", "node_numbering": "node"},
                 "spaghetti": {
                     "channel": "people",
                     "people_mode": "aggregate",
@@ -158,7 +158,7 @@ def test_validate_render_intent_accepts_valid_defaults_and_views() -> None:
             "views": {
                 "overview": {
                     "diagram": "swimlane",
-                    "layout": {"wrap": "none"},
+                    "layout": {"wrap": "off"},
                 }
             },
         }
@@ -205,7 +205,7 @@ def test_validate_ir_accepts_valid_render_intent_metadata() -> None:
                 "diagram": "sppm",
                 "publication": {"page_format": "a4"},
                 "layout": {"wrap": "manual", "max_width": 900, "target_columns": 3},
-                "sppm": {"label_density": "full", "edge_numbering": "hidden"},
+                "sppm": {"label_density": "full", "edge_numbering": "edge"},
             }
         }
     )

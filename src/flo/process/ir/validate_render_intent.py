@@ -12,6 +12,32 @@ from .models import IR
 
 _DIMENSION_RE = re.compile(r"^(?:\d+(?:\.\d+)?|\.\d+)\s*(?:px|in|cm|mm)?$")
 
+# Mirrors the render option Literals and aliases in flo.render.options. process/
+# cannot import render/, so tests/unit/test_render_intent.py checks the parity.
+_WRAP_VALUES = frozenset({"auto", "off", "on", "true", "1"})
+_LABEL_DENSITY_VALUES = frozenset({"full", "compact", "teaching", "teach"})
+_NUMBERING_VALUES = frozenset({"off", "node", "edge", "nodes", "edges"})
+_CHANNEL_VALUES = frozenset(
+    {
+        "both",
+        "material",
+        "people",
+        "materials",
+        "item",
+        "items",
+        "person",
+        "worker",
+        "workers",
+    }
+)
+_PEOPLE_MODE_VALUES = frozenset(
+    {"aggregate", "worker", "workers", "per-worker", "per_worker", "trace", "traces"}
+)
+
+
+def _is_accepted(value: Any, accepted: frozenset[str]) -> bool:
+    return isinstance(value, str) and value.strip().lower() in accepted
+
 
 def _raise_render_intent_error(message: str) -> None:
     raise ValidationError(message, error_stage="validate_render_intent")
@@ -137,12 +163,10 @@ def _validate_render_layout(view: dict[str, Any], path: str) -> None:
 
 def _validate_layout_wrap(layout: dict[str, Any], path: str) -> None:
     wrap = layout.get("wrap")
-    if wrap is not None:
-        valid_wraps = {"none", "auto", "manual"}
-        if wrap not in valid_wraps:
-            _raise_render_intent_error(
-                f"{path}.layout.wrap='{wrap}' not supported; must be one of {sorted(valid_wraps)}"
-            )
+    if wrap is not None and not _is_accepted(wrap, _WRAP_VALUES):
+        _raise_render_intent_error(
+            f"{path}.layout.wrap='{wrap}' not supported; must be one of ['auto', 'off']"
+        )
 
 
 def _validate_layout_integers(layout: dict[str, Any], path: str) -> None:
@@ -193,19 +217,24 @@ def _validate_render_sppm_config(view: dict[str, Any], path: str) -> None:
     if not isinstance(sppm, dict):
         _raise_render_intent_error(f"{path}.sppm must be object")
 
-    _VALID_DENSITIES = {"full", "compact", "teaching"}
-    _VALID_NUMBERING = {"none", "visible", "hidden"}
-
     density = sppm.get("label_density")
-    if density is not None and density not in _VALID_DENSITIES:
+    if density is not None and not _is_accepted(density, _LABEL_DENSITY_VALUES):
         _raise_render_intent_error(
             f"{path}.sppm.label_density='{density}' not supported"
         )
 
-    for key in {"node_numbering", "edge_numbering"}:
-        numbering = sppm.get(key)
-        if numbering is not None and numbering not in _VALID_NUMBERING:
+    node_numbering = sppm.get("node_numbering")
+    edge_numbering = sppm.get("edge_numbering")
+    for key, numbering in (
+        ("node_numbering", node_numbering),
+        ("edge_numbering", edge_numbering),
+    ):
+        if numbering is not None and not _is_accepted(numbering, _NUMBERING_VALUES):
             _raise_render_intent_error(f"{path}.sppm.{key}='{numbering}' not supported")
+    if node_numbering is not None and edge_numbering is not None:
+        _raise_render_intent_error(
+            f"{path}.sppm sets both node_numbering and edge_numbering; step numbering is one mode"
+        )
 
 
 def _validate_render_spaghetti_config(view: dict[str, Any], path: str) -> None:
@@ -218,20 +247,16 @@ def _validate_render_spaghetti_config(view: dict[str, Any], path: str) -> None:
         _raise_render_intent_error(f"{path}.spaghetti must be object")
 
     channel = spaghetti.get("channel")
-    if channel is not None:
-        _VALID_CHANNELS = {"material", "people", "equipment"}
-        if channel not in _VALID_CHANNELS:
-            _raise_render_intent_error(
-                f"{path}.spaghetti.channel='{channel}' not supported"
-            )
+    if channel is not None and not _is_accepted(channel, _CHANNEL_VALUES):
+        _raise_render_intent_error(
+            f"{path}.spaghetti.channel='{channel}' not supported"
+        )
 
     mode = spaghetti.get("people_mode")
-    if mode is not None:
-        _VALID_MODES = {"aggregate", "individual"}
-        if mode not in _VALID_MODES:
-            _raise_render_intent_error(
-                f"{path}.spaghetti.people_mode='{mode}' not supported"
-            )
+    if mode is not None and not _is_accepted(mode, _PEOPLE_MODE_VALUES):
+        _raise_render_intent_error(
+            f"{path}.spaghetti.people_mode='{mode}' not supported"
+        )
 
     strict_spatial = spaghetti.get("strict_spatial")
     if strict_spatial is not None and not isinstance(strict_spatial, bool):
