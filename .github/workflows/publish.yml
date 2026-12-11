@@ -41,7 +41,7 @@ jobs:
         run: node --input-type=module -e "await import('elkjs/lib/elk.bundled.js'); console.log('elkjs import ok')"
 
       - name: Vendor pinned elkjs runtime
-        run: python scripts/vendor_elkjs.py
+        run: python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
 
       - name: Sync project dependencies
         run: uv sync --locked
@@ -96,6 +96,12 @@ jobs:
         with:
           name: dist
           path: dist/
+
+      - name: Retain matching browser assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: flo-browser-assets
+          path: .tmp/browser-assets/
 
   publish:
     needs: build

@@ -32,7 +32,7 @@ jobs:
       - name: Install and vendor ELK runtime
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          python scripts/vendor_elkjs.py
+          python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
 
       - name: Sync locked development dependencies
         run: uv sync --locked
@@ -67,6 +67,7 @@ jobs:
           name: linux-candidate-evidence
           path: |
             dist/
+            .tmp/browser-assets/
             .tmp/sdist-wheel/
             .tmp/ci-wheel-smoke-architecture.json
 

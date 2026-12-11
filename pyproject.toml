@@ -156,6 +156,7 @@ name = "Neutral render infrastructure cannot depend on dispatch or diagram imple
 type = "forbidden"
 source_modules = [
     "flo.render.layout_core", "flo.render.shared",
+    "flo.render.browser",
     "flo.render._artifact", "flo.render._diagnostics", "flo.render.diagnostics", "flo.render._geometry",
     "flo.render._execution",
     "flo.render._process_header", "flo.render._publication", "flo.render._svg_theme",

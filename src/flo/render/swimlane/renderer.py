@@ -12,7 +12,9 @@ from .._diagnostics import (
 from .._execution import GeometryObserver, SceneObserver
 from .._svg_theme import apply_svg_typography
 from ..layout_core.elk import execute_elk_layout
+from ..layout_core.elk_contracts import ElkLayoutRequest
 from ..layout_core.elk_runtime import run_elkjs_layout
+from ..layout_core.models import LayoutResult
 from ..layout_core.trace import LayoutObserver
 from ..options import RenderOptions
 from ..shared.evidence import evidence_lines, evidence_svg
@@ -45,6 +47,19 @@ def render_swimlane_svg_artifact(
         result = execute_elk_layout(
             request, engine=run_elkjs_layout, observer=layout_observer
         )
+    return render_swimlane_svg_artifact_from_layout(
+        process=process, options=options, request=request, result=result
+    )
+
+
+def render_swimlane_svg_artifact_from_layout(
+    *,
+    process: Any,
+    options: RenderOptions,
+    request: ElkLayoutRequest,
+    result: LayoutResult,
+) -> tuple[RenderArtifact, None]:
+    """Emit swimlane SVG from normalized layout geometry."""
     diagnostics_report = result.diagnostics_report(
         diagram="swimlane",
         backend="svg",

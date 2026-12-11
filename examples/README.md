@@ -40,3 +40,23 @@ Current canonical highlights:
 	parallel coordination.
 - `conformance/` fixtures are expected to stay narrow and rule-specific even as
 	canonical semantics evolve.
+
+## Browser rendering in marimo
+
+[flo_browser.py](marimo/flo_browser.py) is a small WASM notebook source example.
+Install the matching FLO wheel in the notebook environment and serve the
+versioned worker directory at the `/flo-assets/` path on the notebook origin.
+Adjust the asset path in the setup cell to match your deployment.
+
+Acquire the matching static files from the FLO build's `flo-browser-assets`
+artifact, or generate them in a FLO checkout with the locked npm dependencies
+installed:
+
+```bash
+python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
+```
+
+The directory contains `elk-worker.min.js`, the ELK license, and a manifest
+with versions and SHA-256 hashes. The browser loads the worker on first render.
+Allow the worker URL under the notebook origin's `worker-src` policy.
+Use `BrowserElkLayout` with `render_artifact_async` for SPPM or swimlane SVG.
