@@ -434,8 +434,8 @@ This is the top FLO implementation priority on the path to 0.6. Target
   the FLO patch baseline and coordinate adapter support for the patch version.
   Record the released summary API and its percentile convention if used.
 - [ ] **Riverside Yellow Belt smoke test (YBW-01–05) — course and FLO,
-  1–2 days.** Provide one entry point in the student repo. Document the Node.js
-  prerequisite, prepare the pinned learner archive in a clean environment,
+  1–2 days.** Provide one entry point in the student repo. Document the Python
+  prerequisites, prepare the pinned learner archive in a clean environment,
   and run the checks offline. Validate and repair the model, regenerate
   swimlane and single-page SPPM SVGs, and verify the export and portable
   projection retain the `admin_complete` → `administrative_completion`

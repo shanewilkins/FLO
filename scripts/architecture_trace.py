@@ -316,7 +316,6 @@ def build_report(installed_python: Path | None = None) -> dict:
             for name in (
                 "pyproject.toml",
                 "uv.lock",
-                "package-lock.json",
                 ".github/workflows/ci.yml",
                 ".github/workflows/publish.yml",
                 ".pre-commit-config.yaml",

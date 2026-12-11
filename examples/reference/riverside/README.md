@@ -1,5 +1,75 @@
 # Riverside teaching journey
 
+## Yellow Belt referral intake
+
+### Chapter 23 · Read the responsibility map
+
+Render the [AP17 intake model](ap17-intake.flo) as a swimlane using the
+commands below. Follow the referral from AP17 to Central intake. On the
+incomplete-packet branch, follow the request back to AP17 and the return to
+Central intake review. The model marks the AP17 response as expected. The
+practice worklist would establish who accepted the request.
+
+Print the maps at 100% on US Letter with half-inch margins. The 7.5 × 10 inch
+canvas is shared by both views. Run these commands from the repository root
+with the FLO checkout environment active.
+
+```sh
+model=examples/reference/riverside/ap17-intake.flo
+flo render "$model" --diagram swimlane --theme print --orientation tb \
+  --layout-width 7.5in --layout-height 10in --layout-fit fit-strict \
+  --typography-scale 0.75 --render-to riverside-intake-swimlane.svg
+flo render "$model" --diagram sppm --theme print --orientation tb \
+  --no-header --no-footer --layout-width 7.5in --layout-height 10in \
+  --layout-fit fit-strict --layout-spacing compact --sppm-label-density compact \
+  --render-to riverside-intake.svg
+flo export "$model" -o riverside-intake.json
+```
+
+### Chapter 24 · Validate and repair a model
+
+1. Copy the [first-trace starter](riverside-first-trace.flo) into your
+   workspace. Run `flo validate riverside-first-trace.flo`, then render it
+   with `flo render riverside-first-trace.flo --render-to riverside-first-trace.svg`.
+2. In your copy, change the packet check ID from `packet_check` to
+   `referral_order`. Run validation with `--diagnostics-format json` and
+   use the reported source location to find the duplicate. Give the packet
+   check a distinct ID and validate again.
+3. Use the AP17 history for `RV2-0085607` to add a decision, a document
+   request, and a return to the packet check. Mark the return transition
+   with `rework: {}`. Render and export your repaired model. Compare both
+   routes with the worked AP17 model.
+4. Find `administrative_completion` in the exported JSON. Match it to
+   `admin_complete` event `EV00563340` for `RV2-0085607`, which occurred
+   November 11, 2025. Retain both IDs in your Box 3 evidence note.
+
+For the timing exercise, observation `TM-01` for packet `OBS-01` records a
+six-minute packet check. Use the observed basis, minutes, and the source
+observation ID. Waiting before that check remains unknown. The elapsed time
+for an entire referral and the observed duration of one check have different
+start and end points.
+
+### Chapter 26 · Carry the evidence into A3 Box 3
+
+Use `notebooks/riverside/box3_summaries_and_displays.py` in the
+[Yellow Belt course repository](https://github.com/shanewilkins/mpi-yellow-belt-data)
+with the prepared Riverside 2.0.0 initial workspace. Its observation table
+keeps one row per eligible referral and retains the earliest completion's
+event ID, occurrence date, and recorded date. The cohort includes new
+referrals across all specialties ordered January through November 2025 and
+visible at the December 31 cutoff. Unresolved referrals stay in the
+denominator with a blank elapsed interval. The AP17 model supplies the
+illustrated endpoint `administrative_completion` for `admin_complete`.
+
+Check that `RV2-0002006` has an interval of two calendar days. Keep the
+observation table and specialty summary with the input manifest, FLO source,
+JSON and maps so a teammate can trace the Box 3 result back to its records.
+
+See the [course evidence](https://github.com/shanewilkins/mpi-yellow-belt-data/tree/master/docs/riverside/intake_packet)
+for the procedure, event excerpts and timed task observations.
+
+## Synthetic current/proposed comparison
+
 Riverside is a fictional request-review service. A coordinator checks incoming
 requests, asks the requester to clarify incomplete requests, and repeats review.
 Complete requests need both technical and finance checks in parallel before the

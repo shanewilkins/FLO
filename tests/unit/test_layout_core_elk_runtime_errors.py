@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -14,20 +15,22 @@ from flo.render.layout_core.elk_errors import (
 )
 
 
-def test_run_elkjs_layout_raises_when_node_binary_missing(
-    monkeypatch: pytest.MonkeyPatch,
-):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: None)
+@pytest.fixture(autouse=True)
+def available_quickjs_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(elk_runtime, "find_spec", lambda _module: object())
 
-    with pytest.raises(ElkRuntimeUnavailableError, match="not found"):
+
+def test_quickjs_runtime_reports_missing_dependency(monkeypatch):
+    monkeypatch.setattr(elk_runtime, "find_spec", lambda _module: None)
+
+    with pytest.raises(ElkRuntimeUnavailableError, match="Reinstall flo-lang"):
         elk_runtime.run_elkjs_layout({"id": "root"})
 
 
 def test_run_elkjs_layout_raises_when_runtime_script_missing(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: False)
+    monkeypatch.setattr(elk_runtime, "_QUICKJS_SCRIPT", Path("/nonexistent/elk.py"))
 
     with pytest.raises(ElkRuntimeUnavailableError, match="runtime script not found"):
         elk_runtime.run_elkjs_layout({"id": "root"})
@@ -36,11 +39,8 @@ def test_run_elkjs_layout_raises_when_runtime_script_missing(
 def test_run_elkjs_layout_raises_when_subprocess_times_out(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
-
     def _timeout(*_args, **_kwargs):
-        raise subprocess.TimeoutExpired(cmd="node elk_runtime.mjs", timeout=1)
+        raise subprocess.TimeoutExpired(cmd="quickjs elk_quickjs.py", timeout=1)
 
     monkeypatch.setattr(elk_runtime.subprocess, "run", _timeout)
 
@@ -51,9 +51,6 @@ def test_run_elkjs_layout_raises_when_subprocess_times_out(
 def test_run_elkjs_layout_raises_when_subprocess_invocation_fails(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
-
     def _oserror(*_args, **_kwargs):
         raise OSError("boom")
 
@@ -66,8 +63,6 @@ def test_run_elkjs_layout_raises_when_subprocess_invocation_fails(
 def test_run_elkjs_layout_raises_when_subprocess_returns_nonzero(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
     monkeypatch.setattr(
         elk_runtime.subprocess,
         "run",
@@ -83,8 +78,6 @@ def test_run_elkjs_layout_raises_when_subprocess_returns_nonzero(
 def test_run_elkjs_layout_raises_on_invalid_json_response(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
     monkeypatch.setattr(
         elk_runtime.subprocess,
         "run",
@@ -100,8 +93,6 @@ def test_run_elkjs_layout_raises_on_invalid_json_response(
 def test_run_elkjs_layout_raises_on_non_object_json_response(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
     monkeypatch.setattr(
         elk_runtime.subprocess,
         "run",
@@ -115,8 +106,6 @@ def test_run_elkjs_layout_raises_on_non_object_json_response(
 def test_run_elkjs_layout_returns_decoded_object_on_success(
     monkeypatch: pytest.MonkeyPatch,
 ):
-    monkeypatch.setattr(elk_runtime.shutil, "which", lambda _cmd: "/usr/bin/node")
-    monkeypatch.setattr(elk_runtime.Path, "exists", lambda _self: True)
     monkeypatch.setattr(
         elk_runtime.subprocess,
         "run",

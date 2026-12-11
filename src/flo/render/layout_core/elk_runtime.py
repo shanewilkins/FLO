@@ -1,10 +1,11 @@
-"""Concrete ELK runtime wrapper backed by Node and elkjs."""
+"""Run the bundled ELK engine in a bounded QuickJS-NG subprocess."""
 
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
@@ -16,29 +17,20 @@ from .elk_errors import (
 )
 
 _DEFAULT_TIMEOUT_SECONDS = 10.0
+_QUICKJS_SCRIPT = Path(__file__).with_name("elk_quickjs.py")
 
 
 def run_elkjs_layout(
     payload: dict[str, Any],
     *,
-    node_command: str = "node",
     timeout_seconds: float = _DEFAULT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """Execute ELK with a trusted Node executable and the bundled runtime script."""
-    if not shutil.which(node_command):
-        raise ElkRuntimeUnavailableError(
-            f"Node.js executable '{node_command}' not found on PATH."
-        )
-
-    script_path = Path(__file__).with_name("elk_runtime.mjs")
-    if not script_path.exists():
-        raise ElkRuntimeUnavailableError(
-            f"ELK runtime script not found at '{script_path}'."
-        )
+    """Execute ELK in QuickJS-NG and enforce a wall-clock timeout."""
+    command = _layout_command()
 
     try:
-        result = subprocess.run(  # noqa: S603 - Trusted Node command; fixed script, no shell.
-            [node_command, str(script_path)],
+        result = subprocess.run(  # noqa: S603 - Trusted executable and fixed script, no shell.
+            command,
             input=json.dumps(payload),
             text=True,
             capture_output=True,
@@ -51,7 +43,7 @@ def run_elkjs_layout(
         ) from exc
     except OSError as exc:
         raise ElkRuntimeUnavailableError(
-            f"Failed to invoke Node.js runtime '{node_command}': {exc}"
+            f"Failed to invoke QuickJS-NG runtime '{command[0]}': {exc}"
         ) from exc
 
     if result.returncode != 0:
@@ -73,3 +65,15 @@ def run_elkjs_layout(
     if not isinstance(response, dict):
         raise ElkEngineProtocolError("ELK runtime returned a non-object JSON payload.")
     return response
+
+
+def _layout_command() -> list[str]:
+    if find_spec("quickjs") is None:
+        raise ElkRuntimeUnavailableError(
+            "QuickJS-NG is unavailable. Reinstall flo-lang with its dependencies."
+        )
+    if not _QUICKJS_SCRIPT.exists():
+        raise ElkRuntimeUnavailableError(
+            f"ELK runtime script not found at '{_QUICKJS_SCRIPT}'."
+        )
+    return [sys.executable, "-P", str(_QUICKJS_SCRIPT)]

@@ -36,7 +36,6 @@ FLO does not provide:
 ## 2) Requirements
 
 - Python 3.14+
-- Node.js 26 (used by direct SVG layout)
 - `uv` (recommended installer and developer environment manager)
 
 ## 3) Install and Run
@@ -45,20 +44,16 @@ Install the released command without cloning the repository:
 
 ```bash
 python3.14 --version
-node --version
 uv --version
 uv tool install flo-lang
 flo --version
 ```
 
-The package contains the pinned ELK JavaScript bundle. Rendering invokes it
-through the local Node.js runtime; end users do not need `npm` or a separate
-JavaScript dependency installation.
-
-To contribute or run unreleased source, start from the repository root:
+The package contains the pinned ELK JavaScript bundle. The Python installer
+also installs QuickJS-NG to run ELK for local SVG rendering. Node.js and npm
+are not needed to install, render, develop, or package FLO.
 
 ```bash
-npm ci --ignore-scripts --no-audit --no-fund
 uv sync --dev
 ```
 

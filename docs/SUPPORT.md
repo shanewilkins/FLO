@@ -1,11 +1,13 @@
 # FLO Support Matrix
 
-FLO `0.4.x` supports local, trusted-source authoring with Python 3.14 and Node.js 26. The Python package is platform-neutral; direct SVG layout invokes the bundled ELK JavaScript through the local Node runtime.
+FLO supports local, trusted-source authoring with Python 3.14. Direct SVG
+layout runs the bundled ELK JavaScript through QuickJS-NG, which the Python
+installer installs as a native dependency.
 
 | Environment | Status | Evidence |
 | --- | --- | --- |
-| Ubuntu latest, Python 3.14, Node 26 | Supported target; hosted gate configured | full gate, clean-wheel import/help smoke, deterministic artifacts, and headless Chrome SVG consumption; the current change still requires its first hosted pass |
-| macOS latest, Python 3.14, Node 26 | Supported target; hosted gate configured | clean-wheel import/help and scaffold→validate→render smoke; the current change still requires its first hosted pass |
+| Ubuntu latest, Python 3.14 | Supported target | Full test suite, clean-wheel authoring journey without Node on `PATH`, layout parity checks, and headless Chrome SVG consumption |
+| macOS latest on Apple Silicon, Python 3.14 | Supported target | Clean-wheel authoring journey without Node on `PATH`, layout parity checks, and headless Chrome SVG consumption |
 | Windows | Not currently supported | no CI or maintainer validation; contributions require equivalent clean-wheel and render evidence |
 
 Supported artifacts are the combinations listed by the renderer capability matrix. Chrome consumption proves that the maintained white-belt SVG opens and rasterizes in one browser engine; it is not a claim of complete browser, print, or assistive-technology coverage.

@@ -9,28 +9,25 @@ and canonical JSON. For the complete language and CLI reference, use
 Install the released FLO package without cloning the repository:
 
 - Python 3.14+
-- Node.js 26
 - `uv`
 
 ```bash
 python3.14 --version
-node --version
 uv --version
 uv tool install flo-lang
 flo --version
 ```
 
-FLO ships its pinned ELK JavaScript bundle in the Python package and executes
-that bundle with the local Node.js runtime. End users do not need `npm`, an
-`npm install`, or a repository checkout.
+FLO ships the pinned ELK layout engine and installs QuickJS-NG as a Python
+dependency for local SVG rendering. Installing and rendering need no Node.js or
+npm.
 
 The following commands use the installed `flo` tool and work from any directory.
 
 To contribute to FLO or run unreleased source, use the repository development
-environment instead:
+environment. The ELK runtime is committed, so no Node.js or npm is needed:
 
 ```bash
-npm ci --ignore-scripts --no-audit --no-fund
 uv sync --dev
 ```
 
@@ -173,10 +170,10 @@ from flo import export, validate
 source = open("onboarding.flo", encoding="utf-8").read()
 result = validate(source, source_path="onboarding.flo")
 if result.ok:
-  payload = export(source, source_path="onboarding.flo")
+    payload = export(source, source_path="onboarding.flo")
 else:
-  for diagnostic in result.diagnostics:
-    print(diagnostic.message)
+    for diagnostic in result.diagnostics:
+        print(diagnostic.message)
 ```
 
 The facade provides `parse`, `compile`, `validate`, `inspect`, and `export`.

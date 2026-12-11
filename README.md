@@ -58,7 +58,6 @@ dependency sync, running commands, and builds.
 From the repository root:
 
 ```bash
-npm ci --ignore-scripts --no-audit --no-fund
 uv sync --dev
 ```
 
@@ -77,7 +76,6 @@ uv run pre-commit run --all-files
 Build distributions:
 
 ```bash
-uv run python scripts/vendor_elkjs.py
 uv build
 ```
 

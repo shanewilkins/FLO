@@ -49,8 +49,7 @@ versioned worker directory at the `/flo-assets/` path on the notebook origin.
 Adjust the asset path in the setup cell to match your deployment.
 
 Acquire the matching static files from the FLO build's `flo-browser-assets`
-artifact, or generate them in a FLO checkout with the locked npm dependencies
-installed:
+artifact, or generate them in a FLO checkout by running the vendoring script:
 
 ```bash
 python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets

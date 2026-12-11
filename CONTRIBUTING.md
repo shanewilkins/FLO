@@ -16,11 +16,10 @@ From the repository root:
 
 ```bash
 uv sync --dev --locked
-npm ci --ignore-scripts --no-audit --no-fund
 ```
 
 Python 3.14 or newer is required.
-CI's Python, Node.js, and pinned uv setup is centralized in
+CI's Python and pinned uv setup is centralized in
 [the toolchain action](.github/actions/setup/action.yml). CI enforces `UV_LOCKED`;
 use `uv add`, `uv remove`, or an intentional lock update when changing dependencies.
 
@@ -104,20 +103,20 @@ Documentation authority order is defined in `docs/policy/authoritative_artifacts
 
 ## Dependency Updates
 
-[Dependabot](.github/dependabot.yml) checks uv-managed Python dependencies,
-GitHub Actions, and npm dependencies weekly, with at most five open version-update
-PRs per ecosystem. Python updates maintain `pyproject.toml` and `uv.lock`.
+[Dependabot](.github/dependabot.yml) checks uv-managed Python dependencies and
+GitHub Actions weekly, with at most five open version-update PRs per ecosystem. Python updates maintain `pyproject.toml` and `uv.lock`.
 Routine Python patch/minor updates are grouped; Pint and the Pydantic family
 remain individually reviewable. Major-version updates stay outside the group.
-ELK updates remain separate npm PRs.
+ELK updates are manual; see the vendored runtime README.
 
 Dependabot alerts and security-update PRs are enabled in repository settings.
 Security updates are not included in the routine version-update group.
 Automerge is disabled; dependency PRs require green CI and human review,
 especially when units, validation, or diagram geometry may change.
 
-For ELK updates, install the updated npm lockfile dependencies and regenerate the
-vendored runtime with `uv run python scripts/vendor_elkjs.py` before validation.
+For ELK updates, change `ELKJS_VERSION`, `ELKJS_INTEGRITY`, and `ELKJS_SHA256` in
+`scripts/vendor_elkjs.py`, then run `uv run python scripts/vendor_elkjs.py --fetch`
+and commit the regenerated files before validation.
 Review golden-artifact differences rather than automatically accepting new
 baselines. Use the standard validation gates above for dependency changes.
 
@@ -128,10 +127,11 @@ Each archive must match the declared package identity and contain a nonempty
 vendored ELK bundle and license. Both wheel paths are installed in fresh
 environments and exercised through the installed CLI journey.
 
-To check archives locally after installing Node dependencies:
+To check archives locally:
 
 ```bash
 uv run python scripts/vendor_elkjs.py
+```
 uv build --out-dir dist --sdist
 uv build --out-dir dist --wheel
 uv run twine check --strict dist/*

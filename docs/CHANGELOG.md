@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Remove the Node.js runtime from ELK layout. Local SVG rendering now runs the
+  bundled ELK engine only through QuickJS-NG; `FLO_ELK_RUNTIME` and the
+  `node_command` option of `run_elkjs_layout` are removed. QuickJS-NG is
+  loosened to `>=0.18.0.2,<0.19`.
+- Remove Node.js and npm from builds and CI. The pinned elkjs 0.12.1 bundle,
+  worker, and license are committed under `src/flo/render/layout_core/vendor/`,
+  so sdists and wheels build from a clean checkout without network access.
+  `scripts/vendor_elkjs.py` verifies them against recorded sha256 digests, and
+  `--fetch` refreshes them for deliberate upgrades. `package.json`,
+  `package-lock.json`, and the npm Dependabot ecosystem are removed.
+
 ## 0.5.1
 
 - Support validation on Pydantic 2.12 and lower the NetworkX minimum to 3.6
