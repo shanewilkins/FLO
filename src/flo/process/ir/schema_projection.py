@@ -19,7 +19,6 @@ from .models import IR, Edge, Node
 
 type JsonValue = Any
 type JsonObject = dict[str, JsonValue]
-type JsonArray = list[JsonObject]
 
 
 def ir_to_schema_dict(ir: IR) -> JsonObject:

@@ -1,8 +1,14 @@
 """Structural baseline reporting remains useful without historical Radon scores."""
 
+import sys
 from dataclasses import asdict
+from pathlib import Path
 
-from flo.app._sppm_refactor_baseline import (
+SCRIPT_ROOT = Path(__file__).resolve().parents[2] / "scripts"
+if str(SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_ROOT))
+
+from sppm_refactor_baseline import (  # noqa: E402
     collect_sppm_refactor_baseline,
     format_sppm_refactor_baseline_report,
     main,

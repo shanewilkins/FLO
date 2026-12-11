@@ -25,7 +25,6 @@ NODE_FIELDS = {
     "decision": COMMON_FIELDS | {"outcomes"},
     "branch": COMMON_FIELDS | {"branch", "routes"},
 }
-SOURCE_ONLY_FIELDS = frozenset({"steps"})
 
 
 def inapplicable_fields(kind: str, supplied: set[str]) -> set[str]:

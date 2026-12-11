@@ -141,6 +141,30 @@ jobs:
             .tmp/macos-wheel-smoke-architecture.json
             .tmp/macos-font-metrics.json
 
+  pydantic-floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up toolchain
+        uses: ./.github/actions/setup
+
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py
+
+      - name: Sync locked development dependencies
+        run: uv sync --locked
+
+      - name: Pin pydantic to the declared floor
+        run: uv pip install "pydantic==2.12.5" "pydantic-core==2.41.5"
+
+      - name: Run test suite against pydantic floor
+        run: uv run --no-sync pytest -q
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20

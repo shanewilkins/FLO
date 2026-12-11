@@ -4,13 +4,19 @@ from enum import Enum
 
 
 class NodeKind(Enum):
-    """Kinds of nodes present in the IR."""
+    """Kinds of nodes present in the canonical IR (mirrors ``CanonicalNodeContract.kind``)."""
 
+    START = "start"
     TASK = "task"
+    SYSTEM_TASK = "system_task"
+    QUEUE = "queue"
     WAIT = "wait"
-    PROCESS = "process"
     DECISION = "decision"
     BRANCH = "branch"
+    END = "end"
+    SUBPROCESS = "subprocess"
+    PARALLEL_SPLIT = "parallel_split"
+    PARALLEL_JOIN = "parallel_join"
 
 
 class LaneType(Enum):

@@ -12,6 +12,8 @@ _HOST = """
 var global = globalThis;
 const timers = [];
 const console = {
+    // The bundled ELK constructor attaches console.err as a promise catch handler,
+    // so it must rethrow to keep registration failures visible.
     err(error) { throw error; },
     log() {},
     warn() {},

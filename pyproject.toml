@@ -12,13 +12,13 @@ dependencies = [
     "opentelemetry-api>=1.20.0",
     "opentelemetry-sdk>=1.20.0",
     "click>=8.1",
-    "rich>=13.0",
-    "pydantic>=2.0",
+    "pydantic>=2.12",
+    "pydantic-core>=2.41.4",
     "PyYAML>=6.0",
     "jsonschema>=4.26.0",
     "pint>=0.25,<1",
     "networkx>=3.6",
-    "mpi-theme>=0.2",
+    "mpi-theme>=0.2,<0.3",
     "quickjs-ng>=0.18.0.2,<0.19; sys_platform != 'emscripten'",
 ]
 
@@ -230,5 +230,4 @@ modules = ["flo.render._diagnostics", "flo.render.layout_core", "flo.render.sppm
 [tool.coverage.report]
 omit = [
     "src/flo/main.py",
-    "src/flo/app/_sppm_refactor_baseline.py",
 ]

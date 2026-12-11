@@ -67,10 +67,11 @@ def test_ci_cancels_superseded_runs_but_publication_is_not_interrupted():
 )
 def test_ci_runs_the_full_suite_once_with_coverage_instead_of_plain_pytest(path):
     workflow = _load(path)
+    # pydantic-floor reruns the suite on the declared dependency floor on purpose.
     commands = [
         step.get("run", "")
         for name, job in workflow["jobs"].items()
-        if name != "quickjs-local-smoke"
+        if name not in {"quickjs-local-smoke", "pydantic-floor"}
         for step in job["steps"]
     ]
     hooks = _load(".pre-commit-config.yaml")["repos"][-1]["hooks"]
