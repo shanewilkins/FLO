@@ -1,10 +1,23 @@
 """Keep the smallest declared platform and SVG-consumer matrix in CI."""
 
+import tomllib
 from pathlib import Path
+
+from packaging.requirements import Requirement
 
 
 def _job_section(workflow: str, job: str, next_job: str) -> str:
     return workflow.split(f"  {job}:", 1)[1].split(f"  {next_job}:", 1)[0]
+
+
+def test_native_render_runtime_is_installed_by_default_and_excluded_from_pyodide():
+    project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    requirements = map(Requirement, project["project"]["dependencies"])
+    (runtime,) = [item for item in requirements if item.name == "quickjs-ng"]
+    assert runtime.marker is not None
+    for platform in ("darwin", "linux"):
+        assert runtime.marker.evaluate({"sys_platform": platform, "extra": ""})
+    assert not runtime.marker.evaluate({"sys_platform": "emscripten", "extra": ""})
 
 
 def test_ci_has_macos_wheel_smoke_and_headless_chrome_svg_consumer() -> None:
@@ -28,10 +41,9 @@ def test_wheel_smoke_jobs_vendor_elk_before_building() -> None:
     )
 
     for section in sections:
-        npm_index = section.index("npm ci --ignore-scripts --no-audit --no-fund")
         vendor_index = section.index("python scripts/vendor_elkjs.py")
         build_index = section.index("uv build")
-        assert npm_index < vendor_index < build_index
+        assert vendor_index < build_index
         assert "scripts/check_wb_journey.py --flo" in section
         assert "scripts/architecture_trace.py --installed-python" in section
         assert "--check" in section

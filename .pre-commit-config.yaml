@@ -6,7 +6,7 @@ repos:
       - id: check-yaml
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
-        exclude: '^(tests/golden/|renders/)|\.svg$'
+        exclude: '^(tests/golden/|renders/|src/flo/render/layout_core/vendor/)|\.svg$'
   - repo: https://github.com/rhysd/actionlint
     rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
     hooks:

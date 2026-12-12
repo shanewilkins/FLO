@@ -29,7 +29,7 @@ DEFAULT_SPPM_REFACTOR_BASELINE_FILES: tuple[str, ...] = (
     "src/flo/render/sppm/elk_helpers.py",
 )
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+_REPO_ROOT = Path(__file__).resolve().parents[1]
 _SRC_ROOT = _REPO_ROOT / "src"
 _RENDER_BACKEND_NEUTRAL_SHARED_FILES: tuple[str, ...] = (
     "src/flo/render/_publication.py",

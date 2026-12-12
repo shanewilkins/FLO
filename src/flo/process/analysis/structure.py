@@ -538,11 +538,3 @@ def _optional_number(value: object) -> float | None:
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         return None
     return float(value)
-
-
-def _optional_count(value: object) -> int | float | str | None:
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return value
-    return _optional_text(value)

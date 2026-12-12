@@ -13,6 +13,28 @@ ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples/reference/riverside"
 
 
+def test_riverside_first_trace_supports_the_chapter_24_repair():
+    starter = EXAMPLE / "riverside-first-trace.flo"
+    source = starter.read_text()
+    broken = source.replace("id: packet_check", "id: referral_order")
+    result = flo.validate(broken, source_path=starter.name)
+    (error,) = result.report.as_dict()["diagnostics"]
+    assert not result.ok
+    assert "duplicate step id 'referral_order'" in error["message"]
+    assert error["source"] == starter.name
+    assert broken.splitlines()[error["line"] - 1].strip() == "- id: referral_order"
+
+    fixed = broken.replace(
+        "- id: referral_order\n    name: Check the packet",
+        "- id: packet_check\n    name: Check the packet",
+    )
+    for model in (fixed, (EXAMPLE / "ap17-intake.flo").read_text()):
+        exported = flo.export(model)
+        assert exported.ok, exported.report.as_dict()
+        ids = {node["id"] for node in json.loads(exported.value)["nodes"]}
+        assert {"referral_order", "administrative_completion"} <= ids
+
+
 def load_journey():
     spec = importlib.util.spec_from_file_location("riverside", EXAMPLE / "run.py")
     module = importlib.util.module_from_spec(spec)

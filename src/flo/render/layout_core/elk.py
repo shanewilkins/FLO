@@ -181,7 +181,19 @@ def execute_elk_layout(
     """Run the ELK request through an injected engine boundary and normalize it."""
     payload = serialize_elk_layout_request(request)
     request_snapshot = deepcopy(payload) if observer is not None else None
-    response = engine(payload)
+    return finish_elk_layout(
+        request, engine(payload), observer=observer, request_snapshot=request_snapshot
+    )
+
+
+def finish_elk_layout(
+    request: ElkLayoutRequest,
+    response: dict[str, Any],
+    *,
+    observer: LayoutObserver | None = None,
+    request_snapshot: dict[str, Any] | None = None,
+) -> LayoutResult:
+    """Check and normalize an engine reply for either render entry point."""
     if not isinstance(response, dict):
         raise ElkEngineProtocolError("ELK engine must return a dictionary payload.")
     response_snapshot = deepcopy(response) if observer is not None else None

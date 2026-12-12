@@ -58,7 +58,7 @@ human-friendly guidance and examples.
 
 ## Schema location and usage
 
-- Machine schema: `schema/flo_types.json` — consumed by validators and CI.
+- Machine schema: the historical `schema/flo_types.json` was removed; typed metadata is now specified by the book-aligned contract (see the status note above).
 - IR schema: `schema/flo_ir.json` defines structure (nodes/edges). Typed
   metadata complements the IR schema by describing common metadata keys.
 
@@ -106,7 +106,7 @@ human-friendly guidance and examples.
 
 ## Tooling notes
 
-- Validators should load both `schema/flo_ir.json` and `schema/flo_types.json`.
+- Validators should load `schema/flo_ir.json`. The historical `flo_types.json` was removed.
 - Editors/IDEs can surface `recommended_keys` and show warnings for untyped
   metadata.
 

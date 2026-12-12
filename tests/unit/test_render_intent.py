@@ -222,7 +222,7 @@ class TestRenderIntentResolverViewIntent:
             "views": {
                 "custom": {
                     "layout": {
-                        "wrap": "manual",
+                        "wrap": "auto",
                         "max_width": 1200,
                         "target_columns": 8,
                     }
@@ -235,7 +235,7 @@ class TestRenderIntentResolverViewIntent:
             profile="default",
             view_name="custom",
         )
-        assert intent.layout_wrap == "manual"
+        assert intent.layout_wrap == "auto"
         assert intent.layout_max_width == 1200
         assert intent.layout_target_columns == 8
 
@@ -265,8 +265,7 @@ class TestRenderIntentResolverViewIntent:
                 "custom": {
                     "sppm": {
                         "label_density": "compact",
-                        "node_numbering": "visible",
-                        "edge_numbering": "hidden",
+                        "node_numbering": "node",
                     }
                 }
             }
@@ -278,8 +277,17 @@ class TestRenderIntentResolverViewIntent:
             view_name="custom",
         )
         assert intent.sppm_label_density == "compact"
-        assert intent.sppm_node_numbering == "visible"
-        assert intent.sppm_edge_numbering == "hidden"
+        assert intent.sppm_node_numbering == "node"
+
+    def test_edge_numbering_folds_into_single_step_mode(self):
+        metadata = {"views": {"custom": {"sppm": {"edge_numbering": "edge"}}}}
+        intent = RenderIntentResolver.resolve(
+            render_metadata=metadata,
+            cli_overrides=None,
+            profile="default",
+            view_name="custom",
+        )
+        assert intent.sppm_node_numbering == "edge"
 
     def test_nested_spaghetti_config_flattened(self):
         """Should flatten nested spaghetti config."""

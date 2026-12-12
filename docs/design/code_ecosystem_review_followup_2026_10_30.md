@@ -36,7 +36,7 @@ were modified, and this closure does not certify migrated book/lss4py consumers.
 - All thirteen golden cases/twenty-six files match byte-for-byte; thirteen SVGs
   pass final geometry and accessible-name checks.
 - Pinned mpi-theme 0.1.5 checkout matches all ten shared colors and heading
-  font fallbacks via `scripts/check_mpi_palette.py`.
+  font fallbacks via `scripts/check_mpi_palette.py`. _Note (2026-12-11): that script was removed in `df7acf4`; shared colors are now checked against a committed snapshot in `tests/unit/test_mpi_palette_conformance.py`._
 - Wheel and sdist build as 0.5.0; strict Twine and release identity/bundled-ELK
   checks pass. The release-tag validator was exercised with `v0.5.0`; no tag was
   created and nothing was published.

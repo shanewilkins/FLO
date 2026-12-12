@@ -29,10 +29,8 @@ jobs:
       - name: Set up toolchain
         uses: ./.github/actions/setup
 
-      - name: Install and vendor ELK runtime
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          python scripts/vendor_elkjs.py
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
 
       - name: Sync locked development dependencies
         run: uv sync --locked
@@ -53,12 +51,12 @@ jobs:
           .tmp/ci-wheel-smoke/bin/python -m pip install dist/*.whl
           .tmp/ci-wheel-smoke/bin/python scripts/smoke_installed_imports.py
           .tmp/ci-wheel-smoke/bin/flo --help
-          .tmp/ci-wheel-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/ci-wheel-smoke/bin/flo"
+          PATH="$PWD/.tmp/ci-wheel-smoke/bin" .tmp/ci-wheel-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/ci-wheel-smoke/bin/flo"
           .tmp/ci-wheel-smoke/bin/python scripts/architecture_trace.py --installed-python "$PWD/.tmp/ci-wheel-smoke/bin/python" --output .tmp/ci-wheel-smoke-architecture.json --check
           python -m venv .tmp/ci-sdist-smoke
           .tmp/ci-sdist-smoke/bin/python -m pip install .tmp/sdist-wheel/*.whl
           .tmp/ci-sdist-smoke/bin/python scripts/smoke_installed_imports.py
-          .tmp/ci-sdist-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/ci-sdist-smoke/bin/flo"
+          PATH="$PWD/.tmp/ci-sdist-smoke/bin" .tmp/ci-sdist-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/ci-sdist-smoke/bin/flo"
 
       - name: Retain Linux candidate evidence
         if: always()
@@ -67,8 +65,30 @@ jobs:
           name: linux-candidate-evidence
           path: |
             dist/
+            .tmp/browser-assets/
             .tmp/sdist-wheel/
             .tmp/ci-wheel-smoke-architecture.json
+
+  quickjs-local-smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up toolchain
+        uses: ./.github/actions/setup
+
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py
+
+      - name: Check local QuickJS CLI parity and timeouts
+        run: uv run --locked pytest -q tests/integration/test_cli_quickjs.py
 
   macos-package-smoke:
     runs-on: macos-latest
@@ -82,10 +102,8 @@ jobs:
       - name: Set up toolchain
         uses: ./.github/actions/setup
 
-      - name: Install and vendor ELK runtime
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          python scripts/vendor_elkjs.py
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py
 
       - name: Build and exercise installed wheel
         run: |
@@ -94,7 +112,7 @@ jobs:
           .tmp/macos-wheel-smoke/bin/python -m pip install dist/*.whl
           .tmp/macos-wheel-smoke/bin/python scripts/smoke_installed_imports.py
           .tmp/macos-wheel-smoke/bin/flo --help
-          .tmp/macos-wheel-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/macos-wheel-smoke/bin/flo"
+          PATH="$PWD/.tmp/macos-wheel-smoke/bin" .tmp/macos-wheel-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/macos-wheel-smoke/bin/flo"
           .tmp/macos-wheel-smoke/bin/python scripts/architecture_trace.py --installed-python "$PWD/.tmp/macos-wheel-smoke/bin/python" --output .tmp/macos-wheel-smoke-architecture.json --check
 
       - name: Set up Chrome for font measurements
@@ -123,6 +141,30 @@ jobs:
             .tmp/macos-wheel-smoke-architecture.json
             .tmp/macos-font-metrics.json
 
+  pydantic-floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up toolchain
+        uses: ./.github/actions/setup
+
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py
+
+      - name: Sync locked development dependencies
+        run: uv sync --locked
+
+      - name: Pin pydantic to the declared floor
+        run: uv pip install "pydantic==2.12.5" "pydantic-core==2.41.5"
+
+      - name: Run test suite against pydantic floor
+        run: uv run --no-sync pytest -q
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -135,11 +177,8 @@ jobs:
       - name: Set up toolchain
         uses: ./.github/actions/setup
 
-      - name: Install Node runtime deps (elkjs)
-        run: npm ci --ignore-scripts --no-audit --no-fund
-
-      - name: Verify elkjs runtime import
-        run: node --input-type=module -e "await import('elkjs/lib/elk.bundled.js'); console.log('elkjs import ok')"
+      - name: Verify vendored ELK runtime
+        run: python scripts/vendor_elkjs.py
 
       - name: Sync locked development dependencies
         run: uv sync --locked

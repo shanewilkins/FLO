@@ -1,0 +1,15 @@
+# Chapter 24 starter. Keep the start and completion IDs when adding a return path.
+spec_version: '0.1'
+process:
+  id: riverside_first_trace
+  name: Riverside first trace
+steps:
+  - id: referral_order
+    name: Referral ordered
+    kind: start
+  - id: packet_check
+    name: Check the packet
+    kind: task
+  - id: administrative_completion
+    name: Administrative completion recorded
+    kind: end

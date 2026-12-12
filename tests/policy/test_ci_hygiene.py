@@ -67,9 +67,11 @@ def test_ci_cancels_superseded_runs_but_publication_is_not_interrupted():
 )
 def test_ci_runs_the_full_suite_once_with_coverage_instead_of_plain_pytest(path):
     workflow = _load(path)
+    # pydantic-floor reruns the suite on the declared dependency floor on purpose.
     commands = [
         step.get("run", "")
-        for job in workflow["jobs"].values()
+        for name, job in workflow["jobs"].items()
+        if name not in {"quickjs-local-smoke", "pydantic-floor"}
         for step in job["steps"]
     ]
     hooks = _load(".pre-commit-config.yaml")["repos"][-1]["hooks"]
@@ -92,6 +94,23 @@ def test_ci_runs_the_full_suite_once_with_coverage_instead_of_plain_pytest(path)
         "--cov-fail-under=90",
     ]
     assert "sppm-determinism" not in workflow["jobs"]
+
+
+def test_quickjs_matrix_runs_only_the_runtime_smoke_tests():
+    workflow = _load(".github/workflows/ci.yml")
+    smoke = workflow["jobs"]["quickjs-local-smoke"]
+    assert set(smoke["strategy"]["matrix"]["os"]) == {"ubuntu-latest", "macos-latest"}
+    commands = [step.get("run", "") for step in smoke["steps"]]
+    assert [shlex.split(command) for command in commands if " pytest" in command] == [
+        [
+            "uv",
+            "run",
+            "--locked",
+            "pytest",
+            "-q",
+            "tests/integration/test_cli_quickjs.py",
+        ]
+    ]
 
 
 def test_local_hooks_use_locked_tools_and_plain_pytest_without_obsolete_hooks():

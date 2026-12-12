@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Report the current SPPM refactor baseline.
 
-This wrapper keeps the reusable implementation in `src/flo/app/` while
-providing a simple script entrypoint for issue tracking and local reuse.
+This wrapper provides a script entrypoint for issue tracking and local reuse
+of the baseline reporter in `sppm_refactor_baseline.py`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ if str(SRC_ROOT) not in sys.path:
 
 def main(argv: list[str]) -> int:
     """Run the reusable SPPM baseline reporter."""
-    from flo.app._sppm_refactor_baseline import main as run_main
+    from sppm_refactor_baseline import main as run_main
 
     return run_main(argv)
 

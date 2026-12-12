@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.2
+
+- Remove the Node.js runtime from ELK layout. Local SVG rendering now runs the
+  bundled ELK engine only through QuickJS-NG; `FLO_ELK_RUNTIME` and the
+  `node_command` option of `run_elkjs_layout` are removed. QuickJS-NG is
+  loosened to `>=0.18.0.2,<0.19`.
+- Remove Node.js and npm from builds and CI. The pinned elkjs 0.12.1 bundle,
+  worker, and license are committed under `src/flo/render/layout_core/vendor/`,
+  so sdists and wheels build from a clean checkout without network access.
+  `scripts/vendor_elkjs.py` verifies them against recorded sha256 digests, and
+  `--fetch` refreshes them for deliberate upgrades. `package.json`,
+  `package-lock.json`, and the npm Dependabot ecosystem are removed.
+- Reject render-intent values that the runtime silently coerced or never
+  accepted. `equipment`, `individual`, `manual`, and `visible` are no longer
+  accepted, and `layout.wrap: none` is rejected. Canonical values are
+  `both`, `aggregate`, `off`, and `node`/`edge`. Documented aliases remain
+  accepted.
+- SPPM `edge_numbering` is folded into the single step-numbering mode.
+  Setting both `node_numbering` and `edge_numbering` is an error.
+- Restore the vendored elkjs 0.12.1 bundle to its pinned digests. Exclude
+  `src/flo/render/layout_core/vendor/` from the trailing-whitespace hook so
+  commits no longer rewrite the minified files.
+
 ## 0.5.1
 
 - Support validation on Pydantic 2.12 and lower the NetworkX minimum to 3.6
