@@ -13,7 +13,7 @@ def _():
     from flo import validate
     from flo.render import BrowserElkLayout, render_artifact_async
 
-    assets = "/flo-assets/flo-0.5.1-elk-0.12.1"
+    assets = "/flo-assets/flo-0.5.2-elk-0.12.1"
     layout = BrowserElkLayout(f"{location.origin}{assets}/elk-worker.min.js")
     return layout, mo, render_artifact_async, validate
 
