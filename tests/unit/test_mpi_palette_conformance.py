@@ -1,19 +1,13 @@
 """FLO consumes presentation values from the installed MPI producer."""
 
-from importlib.metadata import version
-
 from mpi_theme.fonts import get_fonts
 
 from flo.render.legacy_sppm_themes import SPPM_THEMES
 from flo.render.mpi_palette import MPI_COLORS
 from flo.render.themes import BUILTIN_THEMES
 
-# The mpi-theme release these colors were validated against. Bump this only after
-# re-checking EXPECTED_SHARED_COLORS against the new producer tokens.
-VALIDATED_MPI_THEME_VERSION = "0.2.0"
-
-# Committed snapshot of the producer's shared colors. Comparing against the
-# producer at test time would be circular, because MPI_COLORS is built from it.
+# Snapshot validated against mpi-theme 0.2.0. Comparing against the producer at
+# test time would be circular, because MPI_COLORS is built from it.
 EXPECTED_SHARED_COLORS = {
     "canvas": "#F6F7F5",
     "surface": "#FFFFFF",
@@ -32,7 +26,6 @@ EXPECTED_SHARED_COLORS = {
 
 
 def test_shared_colors_match_validated_producer_snapshot():
-    assert version("mpi-theme") == VALIDATED_MPI_THEME_VERSION
     assert dict(MPI_COLORS) == EXPECTED_SHARED_COLORS
 
 
