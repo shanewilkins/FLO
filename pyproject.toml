@@ -18,7 +18,7 @@ dependencies = [
     "jsonschema>=4.26.0",
     "pint>=0.25,<1",
     "networkx>=3.6",
-    "mpi-theme>=0.2,<0.3",
+    "mpi-theme>=0.2,<0.4",
     "quickjs-ng>=0.18.0.2,<0.19; sys_platform != 'emscripten'",
 ]
 
