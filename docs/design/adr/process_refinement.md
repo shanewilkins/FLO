@@ -2,6 +2,13 @@
 
 Status: proposed
 
+## Release scope
+
+FLO has committed to analytical continuity at Yellow Belt close (UR-087,
+TR-120). The [0.5.3 sprint](../language_decision_053.md) must select the
+language design (TR-119). This ADR remains proposed pending that review.
+These FLO commitments do not change the partner package roadmap.
+
 ## Context
 
 Review alternatives against the [language desiderata](../language_desiderata.md)

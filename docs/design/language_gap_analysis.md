@@ -13,8 +13,8 @@ A successful collapse/expand demo proves only the first case.
 
 ## Coverage and remaining work
 
-The [register](../requirements/user_requirements.csv) lists 44 implemented,
-37 committed and 5 proposed user requirements at review. Committed entries
+Before adding UR-087, the [register](../requirements/user_requirements.csv)
+listed 44 implemented, 37 committed and 5 proposed user requirements. Committed entries
 can have working code. The table identifies missing capabilities or evidence
 across all three groups of desiderata. It does not rescore release acceptance.
 
@@ -118,8 +118,8 @@ children. A claim can survive at order level while remaining unavailable below.
    Run the [three demonstrations](language_desiderata.md#three-demonstrations-for-deciding-the-refinement-adr)
    with released packages before course adoption.
 
-For Yellow Belt, prioritize the flat control and grouping proof, plus a
-counterexample where detail is unknowable. Use the results to decide whether
-the exchange needs richer scopes immediately. A view-only success leaves
-genuine refinement open. No new syntax or cross-project release commitment
-follows from this assessment.
+The [0.5.3 sprint](language_decision_053.md) selects the representation
+under TR-119. FLO requires the bounded continuity checks at Yellow Belt
+close (UR-087 and TR-120). A view-only success leaves genuine refinement
+open. Broader aggregation rules and reusable process libraries remain
+separate decisions.

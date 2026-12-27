@@ -365,20 +365,44 @@ FLO's [Riverside request-review example](../examples/reference/riverside/README.
 provides reusable modeling and diagnostic examples. The course deliverables below
 use the Riverside referral case and its staged records.
 
-Deliver Yellow Belt incrementally across 0.5.x. The planned 0.5.1 release
-includes the timing diagnostics and swimlane fixes. Verify its actual package
-version with a compatible released lss4py adapter and rerun the Riverside smoke
-test before updating the learner pins. The standalone review bundle and
-detailed measurement views are required before closing 0.5.x. They can ship in
-later 0.5.x releases as their acceptance checks pass.
+**Yellow Belt requires analytical continuity under refinement** (UR-087,
+TR-120). Before closing 0.5.x, pass all four joint checks below, including
+case-level comparison and the Riverside installed-package rerun. Retain the
+standalone review bundle, detailed measurement views and existing book and
+architecture gates. A design decision alone cannot satisfy this requirement.
 
-#### Next sprint: Yellow Belt delivery
+#### 0.5.3: Language decision milestone
 
-Start FLO work with shared process-map nodes. Start the course work with the
-Chapter 24 model and Chapter 26 Box 3 rerun. Schedule all work below in this
-sprint. Estimates are hands-on effort. Course, book, and lss4py
-ownership and availability need confirmation with those teams. The estimates
-exclude curriculum review, creation of staged evidence, and release scheduling.
+Follow the [0.5.3 sprint plan](design/language_decision_053.md) (TR-119).
+Budget 4–6 FLO engineering days for the decision. Keep the Chapter 24
+starter on supported syntax while testing the alternatives.
+
+- [ ] Freeze the flat Wash & Fold control and map the book identities.
+- [ ] Compare a named group and a referenced process against today's
+  work-bearing subprocess. Exercise both exits, nesting and invalid entry.
+- [ ] Probe timing overlap, missing detail, changed classification and
+  order/load boundaries. Retain the examples and actual results.
+- [ ] Walk the authoring choices with the book reviewer and test transfer
+  to Riverside. Identify changes to teaching, exchange and compatibility.
+- [ ] Select the design, record the ADR disposition and assign follow-up
+  work. An unresolved representation blocks 0.5.3. Renderer implementation
+  and full cross-package verification are outside this decision sprint.
+
+#### Remaining 0.5.x delivery sequence
+
+1. Implement the selected refinement semantics with specification, schema,
+   diagnostics, migration and conformance examples. Preserve the flat control.
+2. Verify grouped exchange, evidence coverage and analytics with lss4py.
+   Run the visual scope review once the semantics are known, before Chapter 32.
+3. Complete book publication, revised-model and capstone evidence. Verify
+   the release package pair, shared checks and architecture gate before close.
+
+#### Riverside and publication work across 0.5.x
+
+Start the Chapter 24 model and Chapter 26 Box 3 preparation alongside the
+language sprint. The cross-team estimates below span the milestone and
+exclude curriculum review, staged data preparation and release scheduling.
+Confirm course, book and lss4py availability separately.
 
 Confirm the course inputs at sprint kickoff. The learner run needs the pinned
 initial archive. The later exercises need the structured observation packet,
@@ -387,8 +411,7 @@ Track those dependencies with the course team alongside the runnable artifacts.
 
 ##### Shared process-map nodes
 
-This is the top FLO implementation priority on the path to 0.6. Target
-0.5.x and budget 2–3 engineering days for implementation and local regression checks.
+The shared node work is complete. Use it as the baseline for visual review.
 
 - [x] **Consolidate SPPM node measurement and drawing.** Resolve node content,
   line breaks, dimensions, text positions, and the shape outline before layout.
@@ -475,7 +498,18 @@ are assessed through the chapter exercises and A3.
   Run a minimal capstone example once the case inputs and expected outputs
   are reviewed.
 
-**FLO publication and renderer acceptance**
+#### Visual scope review and publication acceptance
+
+- [ ] **Decide the additional Yellow Belt visual scope.** Reserve one review
+  day after the language decision. Use the [print and overflow trials](design/language_decision_053.md#renderer-review-after-the-language-decision)
+  to compare overview, child and inline detail, long maps and branching
+  returns. Record whether any required book exercise needs a new visual
+  capability and estimate the smallest fix before committing more work.
+- [ ] **Keep existing priorities.** Standalone subprocess views remain a
+  Yellow Belt Should (UR-034). Named pages, orientation and margins remain
+  required under TR-095. Preserve readable single-page output and safe
+  overflow behavior. Full pagination, child-map publication and cross-page
+  references remain Green Belt work unless a scope change is approved.
 
 - [ ] **Swimlane graphical improvements.** After the
   [shared process-map node work](#shared-process-map-nodes), use the Chapter 23 Riverside SVG
@@ -504,14 +538,14 @@ are assessed through the chapter exercises and A3.
   profiles, including explicit zero and display-only measurements. Telemetry and
   value-stream-map acceptance remain outside the 0.5.x release gate.
 
-#### Later in 0.5.x: Process refinement and composition
+#### Yellow Belt analytical continuity acceptance
 
-Plan this design work for Yellow Belt after the next sprint. The deliverable
-is a recommendation on the [proposed refinement ADR](design/adr/process_refinement.md).
-Use the [shared acceptance checks](design/adr/process_refinement.md#yellow-belt-continuity-checks)
-with the [LSS4PY 0.3 plan](https://github.com/shanewilkins/lss4py/blob/master/docs/plans/v03-yellow-belt.md).
-Record results and remaining gaps against the [gap analysis](design/language_gap_analysis.md).
-New syntax and compiler changes remain open decisions.
+The [shared checks](design/adr/process_refinement.md#yellow-belt-continuity-checks)
+are required for FLO at Yellow Belt close. Coordinate with the
+[LSS4PY 0.3 plan](https://github.com/shanewilkins/lss4py/blob/master/docs/plans/v03-yellow-belt.md).
+Retain evidence against the [gap analysis](design/language_gap_analysis.md).
+Use the governed book fixture for numerical comparisons and a separate
+mapping for the FLO teaching example.
 
 - [ ] **Refine Prepare order.** Use the [book Wash & Fold model](../examples/reference/book_washnfold.flo)
   to compare grouping existing steps with referencing a separate process.
@@ -521,12 +555,15 @@ New syntax and compiler changes remain open decisions.
 - [ ] **YB-AC1 — Flat control.** Supply the pinned Wash & Fold source and
   versioned exports for the 0.5.1 control and 0.5.2 compatibility trial.
 - [ ] **YB-AC2 — Grouping.** Supply the grouped revision, stable member IDs,
-  crossing transitions and views. Compare all 39 orders with LSS4PY.
+  crossing transitions and views. Round-trip the projection and compare all
+  39 orders with LSS4PY, including eligibility, corrections and contributions.
 - [ ] **YB-AC3 — Limits and sensitivity.** Supply combined-only evidence,
   a label edit and a separate classification change. Verify the distinction
   between missing detail and measured zero, and check for double counting.
 - [ ] **YB-AC4 — Teaching transfer.** Reuse the Riverside Box 3 installed-wheel
   rerun above. Record mapping, SVG, observed evidence and tested versions.
+##### Further investigations beyond the bounded checks
+
 - [ ] **Follow one order through multiple loads.** Test when loads can
   reunite and how to distinguish order-level release waits from load-level
   wash waits without assuming concurrency or adding overlapping durations.
@@ -555,8 +592,8 @@ without promotion through the normative requirements process.
 
 ### 0.6: Green Belt Delivery
 
-Start the path to 0.6 with the [shared process-map node work](#shared-process-map-nodes)
-scheduled in 0.5.x.
+Build on the completed [shared process-map node work](#shared-process-map-nodes)
+and the Yellow Belt visual review.
 
 - [ ] **Multi-page SPPM publication.** Deliver Typst source and page SVGs for
   accepted linear and nonlinear fixtures. Verify stable step references,
