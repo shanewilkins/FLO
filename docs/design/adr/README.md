@@ -40,3 +40,4 @@ Current ADRs:
 - `observed_event_mining.md`
 - `package_dependency_direction.md` (superseded)
 - `simplified_package_architecture.md`
+- [Process refinement and composition](process_refinement.md) (proposed)

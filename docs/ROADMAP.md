@@ -504,6 +504,37 @@ are assessed through the chapter exercises and A3.
   profiles, including explicit zero and display-only measurements. Telemetry and
   value-stream-map acceptance remain outside the 0.5.x release gate.
 
+#### Later in 0.5.x: Process refinement and composition
+
+Plan this design work for Yellow Belt after the next sprint. The deliverable
+is a recommendation on the [proposed refinement ADR](design/adr/process_refinement.md).
+Use the [shared acceptance checks](design/adr/process_refinement.md#yellow-belt-continuity-checks)
+with the [LSS4PY 0.3 plan](https://github.com/shanewilkins/lss4py/blob/master/docs/plans/v03-yellow-belt.md).
+Record results and remaining gaps against the [gap analysis](design/language_gap_analysis.md).
+New syntax and compiler changes remain open decisions.
+
+- [ ] **Refine Prepare order.** Use the [book Wash & Fold model](../examples/reference/book_washnfold.flo)
+  to compare grouping existing steps with referencing a separate process.
+  Collapse and expand the packaging check and correction path. Verify that
+  both outcomes still reach the notification queue, rework evidence survives,
+  and timing distinguishes independent work from overlapping measurements.
+- [ ] **YB-AC1 — Flat control.** Supply the pinned Wash & Fold source and
+  versioned exports for the 0.5.1 control and 0.5.2 compatibility trial.
+- [ ] **YB-AC2 — Grouping.** Supply the grouped revision, stable member IDs,
+  crossing transitions and views. Compare all 39 orders with LSS4PY.
+- [ ] **YB-AC3 — Limits and sensitivity.** Supply combined-only evidence,
+  a label edit and a separate classification change. Verify the distinction
+  between missing detail and measured zero, and check for double counting.
+- [ ] **YB-AC4 — Teaching transfer.** Reuse the Riverside Box 3 installed-wheel
+  rerun above. Record mapping, SVG, observed evidence and tested versions.
+- [ ] **Follow one order through multiple loads.** Test when loads can
+  reunite and how to distinguish order-level release waits from load-level
+  wash waits without assuming concurrency or adding overlapping durations.
+- [ ] **Evaluate the authoring choices.** Compare reader understanding and
+  compiled meaning for structured and explicit flow. Test reuse and separate
+  evidence storage independently. Record examples, results and which proposals
+  to adopt, revise or defer before changing the language contract.
+
 #### 0.5 Deferred Backlog
 
 These follow-up items are explicitly deferred from the 0.4.1 White Belt patch.
