@@ -600,6 +600,11 @@ and the Yellow Belt visual review.
   continuation anchors, child-map publication, deterministic warnings,
   strict-mode failures for unsupported splits, and review-bundle provenance.
   Record which graph shapes can paginate.
+- [ ] **Review user-defined fields and process parameters separately.**
+  Use the [reference experiment](design/ref_experiment/README.md) to ask
+  which Green Belt cases need extra recorded facts and which require values
+  supplied to a process definition. Defer both from Yellow Belt. Decide
+  scope from worked examples before committing implementation.
 - Ratify the Green Belt language and book specification before adding new
   release-blocking scope.
 - Complete formal Green Belt acceptance for the maintained value-stream-map

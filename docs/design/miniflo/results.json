@@ -1,0 +1,413 @@
+{
+  "bakery_setup_vs_queue.flo": {
+    "stage": 2,
+    "uses": [
+      "waiting"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "waiting": "changed"
+    },
+    "pairs": 12,
+    "rejected": [],
+    "exits": {
+      "single_destination": 12,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    }
+  },
+  "book_washnfold.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "waiting"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "waiting": "invalid"
+    },
+    "pairs": 11,
+    "rejected": [
+      "trial_group: outside entry to notification_queue bypasses packaging_check",
+      "trial_group: outside entry to correction_queue bypasses send_notification"
+    ],
+    "exits": {
+      "single_destination": 8,
+      "multiple_destinations": 1,
+      "no_exit": 0
+    }
+  },
+  "chocolate_chip_cookies.flo": {
+    "stage": 7,
+    "uses": [
+      "parent_work",
+      "wait_kind",
+      "waiting"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "wait_kind": "changed",
+      "waiting": "changed",
+      "parent_work": "changed"
+    },
+    "pairs": 5,
+    "rejected": [],
+    "exits": {
+      "single_destination": 5,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    },
+    "missing_work_ids": [
+      "prep_subprocess",
+      "wet_mix_subprocess"
+    ]
+  },
+  "chocolate_chip_cookies_spaghetti.flo": {
+    "stage": 7,
+    "uses": [
+      "parent_work",
+      "wait_kind",
+      "waiting"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "wait_kind": "changed",
+      "waiting": "changed",
+      "parent_work": "changed"
+    },
+    "pairs": 5,
+    "rejected": [],
+    "exits": {
+      "single_destination": 5,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    },
+    "missing_work_ids": [
+      "prep_subprocess",
+      "wet_mix_subprocess"
+    ]
+  },
+  "linear.flo": {
+    "stage": 1,
+    "uses": [
+      "choice"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid"
+    },
+    "pairs": 2,
+    "rejected": [],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 1,
+      "no_exit": 0
+    }
+  },
+  "mpi_lms_theme_specimen.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "waiting"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "waiting": "changed"
+    },
+    "pairs": 4,
+    "rejected": [
+      "trial_group: outside entry to inspect bypasses review_queue"
+    ],
+    "exits": {
+      "single_destination": 3,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    }
+  },
+  "new_semantics.flo": {
+    "stage": 5,
+    "uses": [
+      "evidence",
+      "parallel"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "evidence": "changed",
+      "parallel": "changed"
+    },
+    "pairs": 1,
+    "rejected": [],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    }
+  },
+  "rework_loop.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed"
+    },
+    "pairs": 3,
+    "rejected": [
+      "trial_group: outside entry to review bypasses submit"
+    ],
+    "exits": {
+      "single_destination": 0,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "riverside/ap17-intake.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed"
+    },
+    "pairs": 5,
+    "rejected": [
+      "trial_group: outside entry to review_packet bypasses receive_order",
+      "trial_group: outside entry to administrative_completion bypasses supply_documents"
+    ],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "riverside/current.flo": {
+    "stage": 5,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "parallel"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "parallel": "changed"
+    },
+    "pairs": 5,
+    "rejected": [
+      "trial_group: outside entry to review bypasses intake",
+      "trial_group: outside entry to split bypasses clarify"
+    ],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "riverside/proposed.flo": {
+    "stage": 5,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "parallel"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "parallel": "changed"
+    },
+    "pairs": 5,
+    "rejected": [
+      "trial_group: outside entry to review bypasses intake",
+      "trial_group: outside entry to split bypasses clarify"
+    ],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "riverside/riverside-first-trace.flo": {
+    "stage": 0,
+    "uses": [],
+    "comparison": "exact",
+    "weaker": {},
+    "pairs": 0,
+    "rejected": [],
+    "exits": {
+      "single_destination": 0,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    }
+  },
+  "semantic_controls_showcase.flo": {
+    "stage": 5,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "parallel"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "parallel": "changed"
+    },
+    "pairs": 5,
+    "rejected": [
+      "trial_group: outside entry to assemble bypasses split",
+      "trial_group: outside entry to package bypasses fix"
+    ],
+    "exits": {
+      "single_destination": 1,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "sppm_feature_showcase.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "waiting"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "waiting": "changed"
+    },
+    "pairs": 16,
+    "rejected": [
+      "trial_group: outside entry to intake bypasses intake_wait_queue",
+      "trial_group: outside entry to process_queue bypasses rework_intake",
+      "trial_group: outside entry to assess_scope bypasses assess_scope_wait_queue",
+      "trial_group: outside entry to complete_wait_queue bypasses rework_quality"
+    ],
+    "exits": {
+      "single_destination": 8,
+      "multiple_destinations": 4,
+      "no_exit": 0
+    }
+  },
+  "sppm_feature_showcase_wrapped.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "waiting"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "waiting": "changed"
+    },
+    "pairs": 16,
+    "rejected": [
+      "trial_group: outside entry to intake bypasses intake_wait_queue",
+      "trial_group: outside entry to process_queue bypasses rework_intake",
+      "trial_group: outside entry to assess_scope bypasses assess_scope_wait_queue",
+      "trial_group: outside entry to complete_wait_queue bypasses rework_quality"
+    ],
+    "exits": {
+      "single_destination": 8,
+      "multiple_destinations": 4,
+      "no_exit": 0
+    }
+  },
+  "sppm_long_label_stress.flo": {
+    "stage": 4,
+    "uses": [
+      "choice",
+      "evidence",
+      "jump",
+      "waiting"
+    ],
+    "comparison": "edge_order_only",
+    "weaker": {
+      "choice": "invalid",
+      "evidence": "changed",
+      "jump": "changed",
+      "waiting": "changed"
+    },
+    "pairs": 5,
+    "rejected": [
+      "trial_group: outside entry to rework bypasses process"
+    ],
+    "exits": {
+      "single_destination": 2,
+      "multiple_destinations": 2,
+      "no_exit": 0
+    }
+  },
+  "swimlane.flo": {
+    "stage": 3,
+    "uses": [
+      "choice",
+      "jump"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "choice": "invalid",
+      "jump": "changed"
+    },
+    "pairs": 6,
+    "rejected": [
+      "trial_group: outside entry to create_po bypasses request_revision"
+    ],
+    "exits": {
+      "single_destination": 2,
+      "multiple_destinations": 3,
+      "no_exit": 0
+    }
+  },
+  "washnfold.flo": {
+    "stage": 2,
+    "uses": [
+      "waiting"
+    ],
+    "comparison": "exact",
+    "weaker": {
+      "waiting": "changed"
+    },
+    "pairs": 11,
+    "rejected": [],
+    "exits": {
+      "single_destination": 11,
+      "multiple_destinations": 0,
+      "no_exit": 0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+process: riverside_ap17_neurology_intake
+name: Riverside AP17 neurology intake
+version: '1.1'
+resources:
+  - {id: ap17, name: AP17 referring practice, kind: person}
+  - {id: central_intake, name: Central intake, kind: person}
+lanes:
+  - {id: central_intake, name: Central intake}
+  - {id: ap17, name: AP17 referring practice}
+steps:
+  - start: referral_order
+    name: Referral ordered
+    lane: ap17
+    description: Start at the AP17 order date in the referral record.
+    next:
+      handoff: {type: information}
+  - process: receive_order
+    name: Receive referral
+    lane: central_intake
+    performed_by: [central_intake]
+  - ref: check_packet
+  - process: administrative_completion
+    name: Record completion
+    lane: central_intake
+    performed_by: [central_intake]
+    description: Record administrative completion.
+  - end: intake_scope_end
+    name: Intake scope ends
+    lane: central_intake
+---
+process: check_packet
+name: Check referral packet
+steps:
+  - process: review_packet
+    name: Check packet
+    description: Check required fields and attachments.
+    lane: central_intake
+    performed_by: [central_intake]
+  - decision: packet_complete
+    name: Packet complete?
+    lane: central_intake
+    outcomes:
+      'yes': []
+      'no':
+        - process: request_documents
+          name: Request documents
+          description: Request missing documents.
+          lane: central_intake
+          performed_by: [central_intake]
+          next:
+            handoff: {type: information}
+        - process: supply_documents
+          name: Send docs (expected)
+          lane: ap17
+          description: AP17 sends the requested documents. Confirm AP17 acceptance and assignment.
+          performed_by: [ap17]
+          next:
+            target: review_packet
+            label: Return to review
+            rework: {}

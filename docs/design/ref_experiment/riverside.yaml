@@ -1,0 +1,18 @@
+# Experimental outline. Leaf IDs select the AP17 intake records.
+steps:
+  - referral_order
+  - receive_order
+  - ref: check_packet
+  - administrative_completion
+  - intake_scope_end
+
+definitions:
+  check_packet:
+    - review_packet
+    - decision: packet_complete
+      outcomes:
+        'yes': []
+        'no':
+          - ref: clarify
+          - return_to: review_packet
+  clarify: [request_documents, supply_documents]

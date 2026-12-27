@@ -7,6 +7,51 @@ milestones (TR-119, UR-087 and TR-120). Use the [desiderata](language_desiderata
 to evaluate alternatives and the [gap analysis](language_gap_analysis.md) for
 the baseline. This is a plan. Unchecked work is outstanding.
 
+## Restart here
+
+The corpus trial is complete. The [ADR](adr/process_refinement.md) remains
+proposed. Carry these judgments into the next trial.
+
+- **Build a process out of processes.** Prefer inline detail and a named
+  `process` used through `ref`. Grouping adds no work. Preserve independently
+  performed work. Leave the two legacy cookie parents unresolved until their
+  meaning is established. Defer parameters and user-defined fields to Green
+  Belt review.
+- **Require constructive closure.** Try replacing one compatible activity
+  with a compound process, then use the result inside another process.
+  Arbitrary decomposition is out of scope. Keep Riverside's return into the
+  middle of a proposed group as a useful rejection.
+- **Assess [two kinds of economy](language_desiderata.md#two-kinds-of-economy)
+  separately.** Record what authors can stop learning and what they can stop
+  writing. Preserve useful variety within a category, including `queue` and
+  `wait`. No particular field is targeted for removal.
+
+To resume, [rerun MiniFLO](miniflo/README.md#run-it) and compare with
+[the saved results](miniflo/results.json). Expect 12 exact exports and six
+with edge order differences. Of 117 adjacent pairs, 70 had one external
+destination, 25 had several and 22 would hide an entrance. Those counts
+describe extraction opportunities. They cannot establish closure or reuse.
+
+**Next experiment — can a caller respond to outcomes without knowing the
+internal steps?** Start with [Prepare order](miniflo/laundry.mini). Acceptable
+and corrected orders both reach the notification queue. Preserve both returns
+and their separate evidence even when the destination is shared. Then take
+the [two-use inspection sketch](ref_experiment/README.md) into MiniFLO.
+The sketch tests caller binding. MiniFLO still uses direct destinations.
+
+1. Use one definition twice with different caller responses. Change one
+   response without editing the definition or affecting the other use.
+   Keep ordinary continuation simple when no distinction is needed.
+2. Nest a use in a branch. Compare inline and referenced forms for occurrence
+   identity, complete edge records including duplicates, and group membership.
+   Reject missing or unknown outcome bindings and jumps into private detail.
+3. Try the rule on the 25 candidates with several destinations. Record which
+   require a new concept, which expose a poor boundary and which work as is.
+   Keep order differences visible. Avoid inferring outcomes from target count.
+
+Then resume the evidence checks below. The flat control and graph comparisons
+leave grouped LSS4PY acceptance and reader comprehension open.
+
 ## Sprint budget and order
 
 Allow 4–6 FLO engineering days for the decision, excluding partner effort,
@@ -26,18 +71,31 @@ exchange examples without waiting for renderer changes.
 
 ## Working checklist
 
-- [ ] **Freeze the control (YB-AC1).** Start from the governed lss4py
+- [x] **Freeze the control (YB-AC1).** [Local evidence and rerun](washnfold_control.md)
+  establish the baseline. The 0.5.2 adapter check remains open for release. Start from the governed lss4py
   Wash & Fold fixture and its explicit mapping. Keep the 0.5.1 snapshot
   immutable. Export the same source with 0.5.2 and report actual support
   separately. The FLO teaching example has different staging and notification
   IDs. Record the correspondence explicitly. Avoid matching labels.
-- [ ] **Compare the semantics (YB-AC2).** Draw up a named region over the
+- [x] **Compare the semantics (YB-AC2).** The [three-way probe](prepare_order_experiment.md)
+  covers the language trial. Joint adapter verification remains open. Draw up a named region over the
   existing steps and a named process referenced at the same position. Use
   the existing work-bearing subprocess as the control. Trace both packaging
   outcomes through the notification queue. Show which IDs, crossing edges,
   outcomes, handoffs and correction evidence survive nesting, a label edit
   and expansion. Try an external jump into correction and a nested choice.
   Specify what should be rejected and where the author sees the error.
+- [x] **Test inline and referenced descriptions.** [Nine cases](ref_experiment/README.md)
+  cover extraction, repeated inspection, outcomes and the Riverside return.
+  Reader trials and evidence selection remain open.
+- [x] **Audit conceptual economy.** [Existing fields and candidate reductions](language_economy.md)
+  include conflicting route declarations, defaults and the process-only
+  declaration trial. Neither syntax changes nor removals are approved.
+- [x] **Build and challenge the minimal language.** [Corpus experiment](miniflo/README.md)
+  covers 18 entries, weakened alternatives and 117 candidate extractions.
+  Export order, multi-exit interfaces and legacy parents remain open.
+- [ ] **Test constructive closure and public outcomes.** Follow the
+  [restart experiment](#restart-here) and retain counterexamples.
 - [ ] **Test the meaning of evidence (YB-AC3).** Run the 10 versus 4+6
   timing example, then a 12-minute whole, genuine additional setup, measured
   zero, missing detail and an empty alternative. Compare whole-only,
@@ -49,10 +107,10 @@ exchange examples without waiting for renderer changes.
   change the route. Repeat on the Riverside referral example. Check whether
   the administrative completion mapping survives. Record feedback separately
   from maintainer walkthroughs. The installed course rerun is due at YB close.
-- [ ] **Compare options.** For each option record pass, fail or unknown,
+- [ ] **Compare options.** Start with the [provisional comparison](prepare_order_experiment.md#comparison-against-the-desiderata). For each option record pass, fail or unknown,
   with a fixture or observation, for boundary preservation, nested use,
   reader comprehension, local edits, analytical coverage, exchange fidelity
-  and migration cost. Eliminate silent data loss or invented work before
+  and migration cost. Score both kinds of economy separately. Eliminate silent data loss or invented work before
   comparing convenience. Identify the minimum supported form even if richer
   syntax or reuse must wait.
 

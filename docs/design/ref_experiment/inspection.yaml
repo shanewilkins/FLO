@@ -1,0 +1,22 @@
+# Synthetic exercise. Both inspections expose two results to their caller.
+steps:
+  - start
+  - ref: inspect
+    id: incoming
+    outcomes:
+      acceptable: []
+      damaged: [repair]
+  - store
+  - ref: inspect
+    id: outgoing
+    outcomes:
+      acceptable: []
+      damaged: [repack]
+  - ship
+  - end
+
+definitions:
+  inspect:
+    - verify
+    - decision: condition
+      exits: [acceptable, damaged]

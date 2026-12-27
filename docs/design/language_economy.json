@@ -1,0 +1,875 @@
+{
+  "counterexamples": {
+    "AP17_conflicting_local_target": "exact",
+    "assume_primary_is_analysis_input": "changed",
+    "assume_result_name_is_method": "invalid"
+  },
+  "entry_points": {
+    "bakery_setup_vs_queue.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "exact",
+      "exceptions": [],
+      "explicit": 14,
+      "local": "exact",
+      "multiple_ends": false,
+      "retained": 0
+    },
+    "book_washnfold.flo": {
+      "boundaries": 2,
+      "boundary_context": 2,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "exceptions": [
+        "packaging_check",
+        "send_notification",
+        "fold_correction"
+      ],
+      "explicit": 14,
+      "local": "edge_order_only",
+      "multiple_ends": false,
+      "retained": 4
+    },
+    "chocolate_chip_cookies.flo": {
+      "boundaries": 2,
+      "boundary_context": 2,
+      "defaults": "exact",
+      "drop_list": "exact",
+      "exceptions": [],
+      "explicit": 14,
+      "local": "exact",
+      "multiple_ends": false,
+      "retained": 0,
+      "wait_as_queue": "changed"
+    },
+    "chocolate_chip_cookies_spaghetti.flo": {
+      "boundaries": 2,
+      "boundary_context": 2,
+      "defaults": "exact",
+      "drop_list": "exact",
+      "exceptions": [],
+      "explicit": 14,
+      "local": "exact",
+      "multiple_ends": false,
+      "plural_only": "exact",
+      "retained": 0,
+      "wait_as_queue": "changed"
+    },
+    "linear.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "multiple_ends": false
+    },
+    "mpi_lms_theme_specimen.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "exceptions": [
+        "inspect",
+        "correct"
+      ],
+      "explicit": 7,
+      "local": "edge_order_only",
+      "multiple_ends": false,
+      "retained": 3
+    },
+    "new_semantics.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "exceptions": [
+        "split",
+        "prep_ticket"
+      ],
+      "explicit": 7,
+      "local": "exact",
+      "multiple_ends": false,
+      "retained": 3
+    },
+    "rework_loop.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "exceptions": [
+        "decision",
+        "rework"
+      ],
+      "explicit": 6,
+      "local": "exact",
+      "multiple_ends": false,
+      "retained": 3
+    },
+    "riverside/ap17-intake.flo": {
+      "boundaries": 2,
+      "boundary_context": 2,
+      "defaults": "exact",
+      "drop_list": "changed",
+      "drop_local": "exact",
+      "exceptions": [
+        "referral_order",
+        "packet_complete",
+        "request_documents",
+        "supply_documents"
+      ],
+      "explicit": 8,
+      "local": "exact",
+      "local_mismatches": [],
+      "multiple_ends": false,
+      "retained": 5,
+      "shadowed": 1
+    },
+    "riverside/current.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "drop_local": "exact",
+      "exceptions": [
+        "complete",
+        "clarify",
+        "split",
+        "technical_check",
+        "finance_check"
+      ],
+      "explicit": 12,
+      "local": "exact",
+      "local_mismatches": [],
+      "multiple_ends": false,
+      "retained": 7,
+      "shadowed": 1
+    },
+    "riverside/proposed.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "drop_local": "exact",
+      "exceptions": [
+        "complete",
+        "clarify",
+        "split",
+        "technical_check",
+        "finance_check"
+      ],
+      "explicit": 12,
+      "local": "exact",
+      "local_mismatches": [],
+      "multiple_ends": false,
+      "retained": 7,
+      "shadowed": 1
+    },
+    "riverside/riverside-first-trace.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "multiple_ends": false
+    },
+    "semantic_controls_showcase.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "drop_local": "exact",
+      "exceptions": [
+        "split",
+        "prep_material",
+        "prep_docs",
+        "quality",
+        "fix",
+        "package"
+      ],
+      "explicit": 12,
+      "local": "exact",
+      "local_mismatches": [],
+      "multiple_ends": false,
+      "retained": 8,
+      "shadowed": 1
+    },
+    "sppm_feature_showcase.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "drop_local": "exact",
+      "exceptions": [
+        "triage",
+        "rework_intake",
+        "qa",
+        "rework_quality"
+      ],
+      "explicit": 20,
+      "local": "edge_order_only",
+      "local_mismatches": [
+        [
+          "triage",
+          "yes",
+          "process"
+        ]
+      ],
+      "multiple_ends": false,
+      "retained": 6,
+      "shadowed": 2
+    },
+    "sppm_feature_showcase_wrapped.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "invalid",
+      "drop_local": "exact",
+      "exceptions": [
+        "triage",
+        "rework_intake",
+        "execute_service",
+        "qa",
+        "rework_quality"
+      ],
+      "explicit": 20,
+      "local": "edge_order_only",
+      "local_mismatches": [
+        [
+          "triage",
+          "yes",
+          "process"
+        ]
+      ],
+      "multiple_ends": false,
+      "retained": 7,
+      "shadowed": 2
+    },
+    "sppm_long_label_stress.flo": {
+      "boundaries": 2,
+      "boundary_context": 0,
+      "defaults": "exact",
+      "drop_list": "changed",
+      "drop_local": "exact",
+      "exceptions": [
+        "quality_gate",
+        "process",
+        "rework"
+      ],
+      "explicit": 8,
+      "local": "edge_order_only",
+      "local_mismatches": [
+        [
+          "quality_gate",
+          "yes",
+          "process_queue"
+        ],
+        [
+          "quality_gate",
+          "no",
+          "rework"
+        ]
+      ],
+      "multiple_ends": false,
+      "retained": 4,
+      "shadowed": 1
+    },
+    "swimlane.flo": {
+      "boundaries": 3,
+      "boundary_context": 3,
+      "defaults": "exact",
+      "drop_list": "changed",
+      "drop_local": "exact",
+      "exceptions": [
+        "manager_review",
+        "budget_check",
+        "request_revision"
+      ],
+      "explicit": 10,
+      "local": "exact",
+      "local_mismatches": [],
+      "multiple_ends": true,
+      "retained": 5,
+      "shadowed": 2
+    },
+    "washnfold.flo": {
+      "boundaries": 2,
+      "boundary_context": 2,
+      "defaults": "exact",
+      "multiple_ends": false
+    }
+  },
+  "fields": {
+    "aggregation_level": [
+      25,
+      1,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "analysis_input": [
+      127,
+      10,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "basis": [
+      132,
+      10,
+      [
+        "MeasurementProfile",
+        "ReworkFrequency"
+      ]
+    ],
+    "branch": [
+      0,
+      0,
+      [
+        "SourceStep"
+      ]
+    ],
+    "business_units": [
+      0,
+      0,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "canonical_unit": [
+      0,
+      0,
+      [
+        "MeasureQuantity"
+      ]
+    ],
+    "canonical_value": [
+      0,
+      0,
+      [
+        "MeasureQuantity"
+      ]
+    ],
+    "changeover_time": [
+      13,
+      3,
+      [
+        "SourceStep"
+      ]
+    ],
+    "cohort": [
+      25,
+      1,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "consumes": [
+      17,
+      3,
+      [
+        "SourceStep"
+      ]
+    ],
+    "cycle_time": [
+      63,
+      10,
+      [
+        "SourceStep"
+      ]
+    ],
+    "denominator": [
+      5,
+      3,
+      [
+        "ReworkFrequency"
+      ]
+    ],
+    "description": [
+      38,
+      8,
+      [
+        "SourceStep"
+      ]
+    ],
+    "eligible_resources": [
+      0,
+      0,
+      [
+        "BranchConfig"
+      ]
+    ],
+    "evidence_ref": [
+      48,
+      3,
+      [
+        "MeasurementProfile",
+        "ReworkFrequency"
+      ]
+    ],
+    "extensions": [
+      33,
+      8,
+      [
+        "BusinessUnit",
+        "HandoffRelation",
+        "ItemContract",
+        "LocationContract",
+        "MeasurementProfile",
+        "NamedIdentity",
+        "OutcomeBranch",
+        "ResourceContract",
+        "ReworkRelation",
+        "SourceLane",
+        "SourceProcess",
+        "SourceStep",
+        "SourceTransition"
+      ]
+    ],
+    "frequency": [
+      5,
+      3,
+      [
+        "ReworkRelation"
+      ]
+    ],
+    "handoff": [
+      17,
+      5,
+      [
+        "OutcomeBranch",
+        "SourceTransition"
+      ]
+    ],
+    "id": [
+      298,
+      19,
+      [
+        "BusinessUnit",
+        "ItemContract",
+        "LocationContract",
+        "NamedIdentity",
+        "OutcomeBranch",
+        "ResourceContract",
+        "SourceLane",
+        "SourceProcess",
+        "SourceStep",
+        "SourceTransition"
+      ]
+    ],
+    "include": [
+      1,
+      1,
+      [
+        "Document"
+      ]
+    ],
+    "includes": [
+      1,
+      1,
+      [
+        "Document"
+      ]
+    ],
+    "items": [
+      3,
+      3,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "kind": [
+      280,
+      19,
+      [
+        "CountQuantity",
+        "ItemContract",
+        "LocationContract",
+        "MeasureQuantity",
+        "ResourceContract",
+        "SourceStep"
+      ]
+    ],
+    "label": [
+      6,
+      3,
+      [
+        "OutcomeBranch",
+        "SourceTransition"
+      ]
+    ],
+    "lane": [
+      50,
+      7,
+      [
+        "SourceStep"
+      ]
+    ],
+    "lanes": [
+      6,
+      6,
+      [
+        "Document"
+      ]
+    ],
+    "lead_time": [
+      0,
+      0,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "location": [
+      10,
+      1,
+      [
+        "SourceStep"
+      ]
+    ],
+    "locations": [
+      1,
+      1,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "method": [
+      223,
+      10,
+      [
+        "MeasurementResult"
+      ]
+    ],
+    "mode": [
+      0,
+      0,
+      [
+        "BranchConfig"
+      ]
+    ],
+    "name": [
+      299,
+      19,
+      [
+        "BusinessUnit",
+        "ItemContract",
+        "ItemGroup",
+        "LocationContract",
+        "LocationGroup",
+        "NamedIdentity",
+        "ResourceContract",
+        "ResourceGroup",
+        "SourceLane",
+        "SourceProcess",
+        "SourceStep"
+      ]
+    ],
+    "note": [
+      0,
+      0,
+      [
+        "ReworkRelation"
+      ]
+    ],
+    "numerator": [
+      5,
+      3,
+      [
+        "ReworkFrequency"
+      ]
+    ],
+    "observation_count": [
+      36,
+      2,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "observation_unit": [
+      41,
+      4,
+      [
+        "MeasurementProfile",
+        "ReworkFrequency"
+      ]
+    ],
+    "observation_window": [
+      25,
+      1,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "outcome": [
+      28,
+      11,
+      [
+        "SourceTransition"
+      ]
+    ],
+    "outcomes": [
+      12,
+      9,
+      [
+        "SourceStep"
+      ]
+    ],
+    "owner": [
+      3,
+      3,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "parameters": [
+      0,
+      0,
+      [
+        "MeasurementResult"
+      ]
+    ],
+    "performed_by": [
+      74,
+      12,
+      [
+        "SourceStep"
+      ]
+    ],
+    "policy": [
+      0,
+      0,
+      [
+        "BranchConfig"
+      ]
+    ],
+    "primary": [
+      127,
+      10,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "process": [
+      20,
+      20,
+      [
+        "Document"
+      ]
+    ],
+    "produces": [
+      17,
+      3,
+      [
+        "SourceStep"
+      ]
+    ],
+    "qualifier": [
+      2,
+      1,
+      [
+        "CountQuantity"
+      ]
+    ],
+    "quantity": [
+      21,
+      1,
+      [
+        "ItemContract",
+        "LocationContract",
+        "ResourceContract"
+      ]
+    ],
+    "reason": [
+      5,
+      3,
+      [
+        "ReworkRelation"
+      ]
+    ],
+    "ref": [
+      2,
+      1,
+      [
+        "MeasurementReference"
+      ]
+    ],
+    "render": [
+      0,
+      0,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "resources": [
+      6,
+      6,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "results": [
+      127,
+      10,
+      [
+        "MeasurementProfile"
+      ]
+    ],
+    "rework": [
+      22,
+      10,
+      [
+        "OutcomeBranch",
+        "SourceTransition"
+      ]
+    ],
+    "route": [
+      0,
+      0,
+      [
+        "SourceTransition"
+      ]
+    ],
+    "routes": [
+      0,
+      0,
+      [
+        "SourceStep"
+      ]
+    ],
+    "source": [
+      164,
+      14,
+      [
+        "SourceTransition"
+      ]
+    ],
+    "spatial": [
+      6,
+      1,
+      [
+        "LocationContract"
+      ]
+    ],
+    "spec_version": [
+      18,
+      18,
+      [
+        "Document"
+      ]
+    ],
+    "steps": [
+      19,
+      17,
+      [
+        "Document",
+        "SourceStep"
+      ]
+    ],
+    "subprocess_parent": [
+      0,
+      0,
+      [
+        "SourceStep"
+      ]
+    ],
+    "target": [
+      164,
+      14,
+      [
+        "OutcomeBranch",
+        "SourceTransition"
+      ]
+    ],
+    "transitions": [
+      14,
+      14,
+      [
+        "Document"
+      ]
+    ],
+    "type": [
+      14,
+      3,
+      [
+        "HandoffRelation",
+        "SourceLane"
+      ]
+    ],
+    "unit": [
+      250,
+      12,
+      [
+        "CountQuantity",
+        "MeasureQuantity",
+        "MeasurementResult",
+        "SpatialContract"
+      ]
+    ],
+    "uses": [
+      6,
+      2,
+      [
+        "SourceStep"
+      ]
+    ],
+    "value": [
+      244,
+      11,
+      [
+        "CountQuantity",
+        "MeasureQuantity",
+        "MeasurementResult"
+      ]
+    ],
+    "value_class": [
+      41,
+      7,
+      [
+        "SourceStep"
+      ]
+    ],
+    "version": [
+      8,
+      8,
+      [
+        "SourceProcess"
+      ]
+    ],
+    "wait_time": [
+      53,
+      10,
+      [
+        "SourceStep"
+      ]
+    ],
+    "x": [
+      6,
+      1,
+      [
+        "SpatialContract"
+      ]
+    ],
+    "y": [
+      6,
+      1,
+      [
+        "SpatialContract"
+      ]
+    ]
+  },
+  "kinds": {
+    "branch": 0,
+    "decision": 15,
+    "end": 18,
+    "parallel_join": 4,
+    "parallel_split": 4,
+    "queue": 34,
+    "start": 17,
+    "subprocess": 2,
+    "system_task": 0,
+    "task": 88,
+    "wait": 1
+  },
+  "measurements": {
+    "display_only": 0,
+    "matching_method": 223,
+    "profiles": 127,
+    "single_result": 103
+  }
+}

@@ -1,0 +1,23 @@
+# Experimental outline. Leaf IDs select the frozen book's detailed records.
+steps:
+  - start
+  - ref: receive
+  - wash_release_queue
+  - ref: clean
+  - ref: prepare
+  - notification_queue
+  - ref: notify_customer
+  - end
+
+definitions:
+  receive: [dropoff, sort_tag]
+  clean: [wash, dry]
+  prepare:
+    - fold_package
+    - decision: packaging_check
+      outcomes:
+        pass: []
+        fail:
+          - ref: correction
+  correction: [correction_queue, fold_correction]
+  notify_customer: [stage, notify]

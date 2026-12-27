@@ -1,0 +1,736 @@
+process: wash_n_fold
+name: Wash n' Fold Current State
+version: 2
+steps:
+- start: start
+  name: Start
+  description: Customer order is dropped off
+- ref: receive
+- queue: wash_release_queue
+  name: Batch Release Queue
+  wait_time:
+    basis: simulated
+    results:
+      mean:
+        value: 501.7
+        unit: min
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: order
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_current_lifecycle_log#first-load-release
+- ref: clean
+- ref: prepare
+- queue: notification_queue
+  name: Notification Batch Queue
+  wait_time:
+    ref: stage_collection.wait_time
+- ref: notify_customer
+- end: end
+  name: Stop
+  description: Completed order is staged and customer is notified
+---
+process: receive
+steps:
+- process: dropoff
+  name: Drop-off and ticket
+  value_class: RNVA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 115.2
+        unit: min
+      minimum:
+        value: 2.3
+        unit: min
+      median:
+        value: 3.0
+        unit: min
+      mean:
+        value: 3.0
+        unit: min
+      maximum:
+        value: 3.5
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Drop-off and ticket
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 197.8
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 1.3
+        unit: min
+      mean:
+        value: 5.1
+        unit: min
+      maximum:
+        value: 32.1
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Drop-off and ticket
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Drop-off and ticket
+  performed_by:
+  - Customer
+  - Staff
+- process: sort_tag
+  name: Sort and tag
+  value_class: RNVA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 187.6
+        unit: min
+      minimum:
+        value: 3.6
+        unit: min
+      median:
+        value: 4.8
+        unit: min
+      mean:
+        value: 4.8
+        unit: min
+      maximum:
+        value: 6.3
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Sort and tag
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 174.1
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 2.0
+        unit: min
+      mean:
+        value: 4.5
+        unit: min
+      maximum:
+        value: 21.4
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Sort and tag
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Sort and tag
+  performed_by:
+  - Staff
+---
+process: clean
+steps:
+- process: wash
+  name: Wash loads
+  value_class: VA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 1977.2
+        unit: min
+      minimum:
+        value: 26.2
+        unit: min
+      median:
+        value: 30.2
+        unit: min
+      mean:
+        value: 30.4
+        unit: min
+      maximum:
+        value: 35.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Wash
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 32560.1
+        unit: min
+      minimum:
+        value: 0.8
+        unit: min
+      median:
+        value: 530.0
+        unit: min
+      mean:
+        value: 500.9
+        unit: min
+      maximum:
+        value: 972.8
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Wash
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 96.9
+        unit: min
+      minimum:
+        value: 1.0
+        unit: min
+      median:
+        value: 1.5
+        unit: min
+      mean:
+        value: 1.5
+        unit: min
+      maximum:
+        value: 2.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Wash
+  performed_by:
+  - Staff
+- process: dry
+  name: Dry loads
+  value_class: VA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 2944.9
+        unit: min
+      minimum:
+        value: 40.4
+        unit: min
+      median:
+        value: 45.1
+        unit: min
+      mean:
+        value: 45.3
+        unit: min
+      maximum:
+        value: 51.8
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Dry
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 51.8
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.6
+        unit: min
+      mean:
+        value: 0.8
+        unit: min
+      maximum:
+        value: 6.8
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Dry
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 42.5
+        unit: min
+      minimum:
+        value: 0.6
+        unit: min
+      median:
+        value: 0.7
+        unit: min
+      mean:
+        value: 0.7
+        unit: min
+      maximum:
+        value: 0.7
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 65
+    observation_unit: load
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Dry
+  performed_by:
+  - Staff
+---
+process: prepare
+steps:
+- process: fold_package
+  name: Reunite, fold, and package
+  value_class: VA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 630.8
+        unit: min
+      minimum:
+        value: 10.7
+        unit: min
+      median:
+        value: 15.2
+        unit: min
+      mean:
+        value: 16.2
+        unit: min
+      maximum:
+        value: 28.7
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold and package
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 139.4
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 3.6
+        unit: min
+      maximum:
+        value: 20.5
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold and package
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 19.5
+        unit: min
+      minimum:
+        value: 0.5
+        unit: min
+      median:
+        value: 0.5
+        unit: min
+      mean:
+        value: 0.5
+        unit: min
+      maximum:
+        value: 0.5
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold and package
+  performed_by:
+  - Staff
+- decision: packaging_check
+  name: Packaging acceptable?
+  outcomes:
+    acceptable: []
+    correction_required:
+      label: Packaging check fails (5 of 39 orders)
+      rework:
+        reason: Packaging check fails
+        frequency:
+          basis: simulated
+          numerator: 5
+          denominator: 39
+          observation_unit: orders
+          evidence_ref: book:washnfold_representative_activity_summary#Fold correction
+      steps:
+      - ref: correct
+---
+process: correct
+steps:
+- queue: correction_queue
+  name: Fold Correction Queue
+  wait_time:
+    ref: fold_correction.wait_time
+- process: fold_correction
+  name: Fold correction
+  value_class: NVA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 33.8
+        unit: min
+      minimum:
+        value: 4.1
+        unit: min
+      median:
+        value: 4.8
+        unit: min
+      mean:
+        value: 6.8
+        unit: min
+      maximum:
+        value: 13.7
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 5
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold correction
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 5
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold correction
+  performed_by:
+  - Staff
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 28.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 3.6
+        unit: min
+      mean:
+        value: 5.6
+        unit: min
+      maximum:
+        value: 18.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 5
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Fold correction
+  next:
+    label: Corrected package rejoins flow
+    rework: {}
+---
+process: notify_customer
+steps:
+- process: stage_collection
+  name: Stage for collection
+  value_class: RNVA
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 116.5
+        unit: min
+      minimum:
+        value: 2.3
+        unit: min
+      median:
+        value: 3.0
+        unit: min
+      mean:
+        value: 3.0
+        unit: min
+      maximum:
+        value: 3.9
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Stage for collection
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Stage for collection
+  performed_by:
+  - Staff
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 1479.1
+        unit: min
+      minimum:
+        value: 8.6
+        unit: min
+      median:
+        value: 40.4
+        unit: min
+      mean:
+        value: 37.9
+        unit: min
+      maximum:
+        value: 45.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Stage for collection
+- process: send_notification
+  name: Send readiness notification
+  value_class: VA
+  performed_by:
+  - Staff
+  cycle_time:
+    basis: simulated
+    results:
+      sum:
+        value: 38.5
+        unit: min
+      minimum:
+        value: 0.7
+        unit: min
+      median:
+        value: 1.0
+        unit: min
+      mean:
+        value: 1.0
+        unit: min
+      maximum:
+        value: 1.3
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Send readiness notification
+  wait_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Send readiness notification
+  changeover_time:
+    basis: simulated
+    results:
+      sum:
+        value: 0.0
+        unit: min
+      minimum:
+        value: 0.0
+        unit: min
+      median:
+        value: 0.0
+        unit: min
+      mean:
+        value: 0.0
+        unit: min
+      maximum:
+        value: 0.0
+        unit: min
+    primary: mean
+    analysis_input: mean
+    observation_count: 39
+    observation_unit: order
+    cohort: Friday 91
+    aggregation_level: activity
+    observation_window: Representative Friday
+    evidence_ref: book:washnfold_representative_activity_summary#Send readiness notification

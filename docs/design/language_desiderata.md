@@ -26,11 +26,11 @@ See the [gap analysis](language_gap_analysis.md) for remaining work, evidence an
 | Foundation | Bound the process | Name the customer, purpose, work unit, owner, entry, completion and relevant exceptions. Distinguish notification from customer pickup. |
 | Foundation | Follow a case | Walk one ordinary order and one exception from beginning to end. Distinguish sequence, evaluated choice, routing, concurrent work, reunion, return and termination. Allow irregular paths. |
 | Foundation | See what flows | Relate material and information to work, people, equipment and places. Distinguish who owns a process from who performs an activity. |
-| Foundation | Locate delay and waste | See queues, work, setup, movement, handoffs, correction and value classifications separately. A lane change can suggest a handoff. It cannot prove one. |
+| Foundation | Locate delay and waste | Distinguish queues before work from holds in progress. See work, setup, movement, handoffs, correction and value classifications separately. A lane change can suggest a handoff. It cannot prove one. |
 | Foundation | Describe actual practice honestly | Record that batching occurs even when nobody can specify the release rule. Distinguish an unknown interior, a path with no extra work and a measured zero. |
 | Foundation | Challenge a model | Find disconnected work, dangling references, ambiguous routes, loops and missing evidence. Distinguish invalid structure from a valid model that cannot answer a particular question. |
 | Foundation | Ask several questions of one model | Inspect sequence, responsibility, movement, timing and value through appropriate maps and tables. Changing a view cannot change the facts. |
-| Distinctive | Change resolution safely | Expand any compatible activity into detail, including inside a branch. Preserve external outcomes, work identity and evidence. Naming a group adds no work. |
+| Distinctive | Constructive closure | Can a process built from processes itself occupy a compatible activity position, even inside a branch or another compound process? Preserve entry, outcomes, work identity and evidence. Naming a group adds no work. Arbitrary subsets of a map need not form processes. |
 | Distinctive | Follow changes in work unit | Explain how an order relates to several loads and when it can be reunited. Distinguish membership, overlap in time and required completion. |
 | Distinctive | Manage change | Compare current and proposed work by stable identity. Identify affected roles, handoffs, dependencies and measures. Keep forecasts separate from later observations. |
 | Later | Understand a portfolio | Trace a changed input or output across owned processes and site variants. Distinguish a shared definition from each use, revision and observed case. |
@@ -41,6 +41,8 @@ Relevant register entries include UR-003–017, 034, 044–046, 065–069 and 07
 
 | Priority | Capability | Acceptance question |
 |---|---|---|
+| Foundation | Conceptual economy | How many independent kinds of thing, relationships and rules must an author understand? Can an existing concept do the work of a proposed one? |
+| Foundation | Economy of expression | How much vocabulary and repetition does it take to say something precisely? Can the author state each fact once and the reader find it where it matters? |
 | Foundation | Start small | Can a first-time mapper go from a supported installation and quickstart to a named, validated, rendered and shared process without a checkout or graph terminology? |
 | Foundation | Read in work order | Can a colleague read ordinary sequence aloud and follow exceptions locally without tracing every connection through a separate list? |
 | Foundation | Add detail gradually | Can the author add roles, waits, decisions, measurements and presentation independently, keeping ordinary work easy to find? |
@@ -50,6 +52,30 @@ Relevant register entries include UR-003–017, 034, 044–046, 065–069 and 07
 | Foundation | Share without the author present | Can a reviewer read the default map in monochrome at book size, locate omitted detail and inspect evidence without an interactive application? |
 | Foundation | Keep work portable | Can a team version plain text, validate independently, exchange deterministic artifacts, format without losing comments and migrate with a reviewable diff? |
 | Distinctive | Reason locally | Can the owner explain what enters and leaves Prepare order without opening it, while an attendant can correct its internals without rewiring the shop? |
+
+### Two kinds of economy
+
+**Conceptual economy** concerns the ontology and rules of the language.
+If an entire process can serve as a part of another process, the author
+may be able to use one idea at both scales. That would be a gain even if
+the description took exactly as many lines.
+
+**Economy of expression** concerns the vocabulary and notation authors use.
+Leaving ordinary sequence implicit can save many repeated destinations.
+If a distant declaration silently changes how to read that sequence,
+the shorter expression costs the reader an extra rule.
+
+Distinguish the number of categories from the richness of each category.
+One classification can have many useful values. A queue before work and a
+hold during processing deserve distinct names because they lead to different
+improvement questions. Counting each name as another primitive obscures
+what the author actually has to learn. If a value introduces a special
+composition or interpretation rule, count that rule in its own right.
+
+Apply the [vocabulary audit](language_economy.md) to existing and proposed
+forms alike. For each alternative record separately what authors can stop
+learning, what they can stop writing, and which domain distinctions survive.
+Preserve identity, explicit evidence and actionable errors.
 
 Use the [first-run protocol](../usability/wb_first_run_observation.md) and
 [diagram review](../usability/diagram_accessibility_and_practitioner_review.md).
@@ -90,7 +116,7 @@ not a claim of market uniqueness.
   for missing observations.
 - **Book, course and process owner** own instruction, exercises, operational
   definitions, hypotheses, authority, pilot decisions and follow-up. A stable
-  link to work can support an A3 without embedding an A3 system in FLO.
+    link to work can support an A3 without embedding an A3 system in FLO.
 
 ## Three demonstrations for deciding the refinement ADR
 

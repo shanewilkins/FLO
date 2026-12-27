@@ -68,11 +68,14 @@ relate. These are conceptual roles. No new keywords or IR types are proposed.
    alternative and measured zero express three different facts. A description
    may leave an operational policy unknown. Analysis should identify which
    conclusions require it.
-4. **Test composition by substitution.** A compatible compound description
-   should be usable wherever a single activity could occupy that position,
-   including inside another compound description. This is the closure worth
-   pursuing. It implies neither interchangeable work units nor additive
-   statistics.
+4. **Require constructive closure.** A process built by combining processes
+   can itself be used wherever its boundary fits, including within a branch
+   or another compound process. Apply the same test again after nesting.
+   Arbitrary decomposition is outside this requirement. For example, a
+   return directly to review prevents hiding receipt and review behind a
+   single entry at receipt. A diagnostic is correct in that case. See the
+   [Riverside boundary test](../miniflo/README.md#how-far-does-extraction-go).
+   Closure implies neither interchangeable work units nor additive statistics.
 5. **Preserve analytical continuity under refinement.** For unchanged evidence,
    boundaries and policy, compare contributions and results at the common
    resolution. Preserve distinct revisions and flag unsupported detail.
@@ -138,6 +141,9 @@ above.
 
 ### 1. Refine Prepare order first
 
+The [three-way experiment](../prepare_order_experiment.md) records the
+initial comparison and the remaining integration and reader tests.
+
 Compare a named region over existing steps with a distinct process definition
 referenced at that position. Start at fold/package and put the packaging
 check and correction inside. Keep the notification queue outside.
@@ -182,7 +188,12 @@ nested choice inside parallel work and an irregular return edge. Keep explicit
 transitions available. Reject shorthand that invents a join, retries work,
 drops evidence or silently disables surrounding implicit sequence.
 
-### 4. Defer reuse and storage until independently justified
+### 4. Test reuse and defer generalization
+
+The [inline and ref experiment](../ref_experiment/README.md) exercises
+one definition used twice and external outcomes without parameters.
+Keep parameter binding and user-defined fields outside the Yellow Belt
+trial. Reassess each separately during Green Belt planning.
 
 Use the same inspection definition twice and change one local name. Check
 identity, references, diagnostics, version selection and evidence attribution

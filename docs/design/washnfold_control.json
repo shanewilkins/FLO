@@ -1,0 +1,34 @@
+{
+  "baseline": "0.5.1",
+  "book_revision": "cefd20a8acb68636798666383510744cc351684c",
+  "events": 330,
+  "flat_json_equal": true,
+  "lss4py": "0.2.4",
+  "mapping": {
+    "Drop-off and ticket": "dropoff",
+    "Dry": "dry",
+    "Fold and package": "fold_package",
+    "Fold correction": "fold_correction",
+    "Send readiness notification": "notify",
+    "Sort and tag": "sort_tag",
+    "Stage for collection": "stage",
+    "Wash": "wash"
+  },
+  "metrics": {
+    "corrections": 5,
+    "eligible": 21,
+    "lead_minutes": 25840.5,
+    "misses": 6,
+    "orders": 39,
+    "pce_percent": 13.68123682,
+    "va_minutes": 3535.3
+  },
+  "producer": "0.5.2",
+  "producer_status": "unsupported producer",
+  "projection": "0d57ef10930794e11ae869ee0083901acfe357e0b5fe78d3391b9165d9636b63",
+  "stale_mapping_rejected": true,
+  "teaching_id_changes": {
+    "notify": "send_notification",
+    "stage": "stage_collection"
+  }
+}
