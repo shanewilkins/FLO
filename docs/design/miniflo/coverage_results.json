@@ -1,0 +1,216 @@
+{
+  "fold": {
+    "000": {
+      "known_minutes": null,
+      "complete_minutes": null,
+      "missing": [
+        "fold",
+        "fold_package",
+        "package"
+      ],
+      "pure_group_minutes": "incomplete"
+    },
+    "001": {
+      "known_minutes": 6.0,
+      "complete_minutes": null,
+      "missing": [
+        "fold",
+        "fold_package"
+      ],
+      "pure_group_minutes": "incomplete"
+    },
+    "010": {
+      "known_minutes": 4.0,
+      "complete_minutes": null,
+      "missing": [
+        "fold_package",
+        "package"
+      ],
+      "pure_group_minutes": "incomplete"
+    },
+    "011": {
+      "known_minutes": 10.0,
+      "complete_minutes": null,
+      "missing": [
+        "fold_package"
+      ],
+      "pure_group_minutes": 10
+    },
+    "100": {
+      "known_minutes": 10.0,
+      "complete_minutes": null,
+      "missing": [
+        "fold",
+        "package"
+      ],
+      "pure_group_minutes": 10
+    },
+    "101": {
+      "known_minutes": 16.0,
+      "complete_minutes": null,
+      "missing": [
+        "fold"
+      ],
+      "pure_group_minutes": "overlap"
+    },
+    "110": {
+      "known_minutes": 14.0,
+      "complete_minutes": null,
+      "missing": [
+        "package"
+      ],
+      "pure_group_minutes": "overlap"
+    },
+    "111": {
+      "known_minutes": 20.0,
+      "complete_minutes": 20.0,
+      "missing": [],
+      "pure_group_minutes": "overlap"
+    },
+    "setup_at_whole": {
+      "cycle": 10,
+      "setup": 2,
+      "current": {
+        "known_minutes": 12.0,
+        "complete_minutes": null,
+        "missing": [
+          "fold_package"
+        ]
+      }
+    },
+    "different_whole": {
+      "whole": 12,
+      "parts": 10,
+      "both": "overlap"
+    },
+    "standalone": {
+      "supplied_elapsed": 12,
+      "missing": [
+        "fold",
+        "package"
+      ]
+    }
+  },
+  "staging": {
+    "outside": 75.8,
+    "inside": 75.8,
+    "copies": 151.6,
+    "targets": [
+      "use0__stage_collection.wait_time",
+      "use1__stage_collection.wait_time"
+    ],
+    "external_entry": "use0__stage_collection",
+    "internal_entry": "use0__notice"
+  },
+  "washer": {
+    "original": {
+      "known_wait_minutes": [
+        1054.5,
+        1060.1
+      ],
+      "complete": true,
+      "missing": [],
+      "retains_order_profile": true
+    },
+    "alias": {
+      "known_wait_minutes": [
+        552.8,
+        558.4
+      ],
+      "complete": true,
+      "missing": [],
+      "retains_order_profile": false
+    },
+    "same_provenance": {
+      "known_wait_minutes": [
+        1054.5,
+        1060.1
+      ],
+      "complete": true,
+      "missing": [],
+      "retains_order_profile": true
+    },
+    "unselect_load": {
+      "known_wait_minutes": [
+        553.6,
+        559.2
+      ],
+      "complete": false,
+      "missing": [
+        "wash"
+      ],
+      "retains_order_profile": true
+    },
+    "unselect_order": {
+      "known_wait_minutes": [
+        552.8,
+        558.4
+      ],
+      "complete": false,
+      "missing": [
+        "wash_release_queue"
+      ],
+      "retains_order_profile": true
+    },
+    "same_level": {
+      "known_wait_minutes": [
+        1054.5,
+        1060.1
+      ],
+      "complete": true,
+      "missing": [],
+      "retains_order_profile": true
+    },
+    "order_filter": {
+      "known_wait_minutes": [
+        552.8,
+        558.4
+      ],
+      "complete": false,
+      "missing": [
+        "dry",
+        "wash"
+      ],
+      "retains_order_profile": true
+    }
+  },
+  "order_projection": {
+    "corrected": {
+      "cohort_matched_wait": 492.46,
+      "n": 5,
+      "modeled_wait": 558.9256,
+      "actual_mean_wait": 492.46
+    },
+    "ordinary": {
+      "cohort_matched_wait": 563.1,
+      "n": 34,
+      "modeled_wait": 553.3256,
+      "actual_mean_wait": 563.1
+    },
+    "weighted_mean_wait": 554.0436,
+    "actual_mean_wait": 554.0436
+  },
+  "interval_counterexample": {
+    "together": {
+      "first_release": 2.4,
+      "load_waits": [
+        2.4,
+        3.6
+      ],
+      "any_load_waiting": 3.6
+    },
+    "staggered": {
+      "first_release": 2.4,
+      "load_waits": [
+        2.4,
+        3.6
+      ],
+      "any_load_waiting": 6.0
+    }
+  },
+  "friday91": {
+    "order_release_minutes": 19566.3,
+    "load_wait_minutes": 32560.1,
+    "orders": 39
+  }
+}

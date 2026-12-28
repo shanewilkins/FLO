@@ -3,6 +3,8 @@
 0.5.3 experiment, outside the production grammar. Start with the complete
 [Riverside example](riverside.mini) and [Wash & Fold example](laundry.mini).
 Both can be compiled without access to their original fixtures.
+The [public outcomes trial](boundaries.md) adds nested reuse, explicit
+result bindings, route comparisons and parallel counterexamples.
 
 **Result.** A process-first surface reproduced the operational facts of
 16 of 18 entry models. Supporting two additional v0.1 distinctions recovered
@@ -127,8 +129,8 @@ the lowered source to the flat case and compares the two group indexes.
 
 | Result | Pairs | Interpretation |
 |---|---:|---|
-| One external destination | 70 | Candidate for ordinary continuation |
-| Several external destinations | 25 | Preserved by retaining explicit targets, still coupled to the caller |
+| One external destination | 70 | 61 ordinary, eight redirected with next, one early return |
+| Several external destinations | 25 | Preserved by binding public results at the caller |
 | Incoming edge bypasses the first member | 22 | Both spellings rejected the proposed boundary |
 
 The 95 successful extractions establish a local equivalence, not universal
@@ -148,16 +150,16 @@ and edge order. This additional example is separate from the 18 translations.
 ## What remains open
 
 Prefer one process construct plus references. Keep selection, concurrency,
-waiting and relationship evidence semantically distinct. Test an explicit
-public outcome contract using the [sprint checkpoint](../language_decision_053.md#restart-here).
-Keep the 22 bypasses as negative controls. The goal is constructive closure.
-There is no target extraction percentage. A private reference to an outside
-step must not be mistaken for a reusable process interface.
+waiting and relationship evidence semantically distinct. The
+[boundary tests](boundaries.md) isolate control flow. The [measurement trial](measurement_scope.md)
+checks the cross-boundary wait reference and retained whole observations. Keep the 22 bypasses as negative
+controls. The goal is constructive closure. There is no target extraction
+percentage.
 
 The working subset does not settle generic dispatch, system tasks, multiple
-entry ports, arbitrary parallel networks, caller-bound outcomes, group
+entry ports, arbitrary parallel networks, group
 measurement selection, general scope resolution, file discovery or migration
 of comments and provenance. The probe is for well-formed trusted fixtures,
-with ordinary YAML loading and limited diagnostics. The group index is
+with duplicate-key checks and limited diagnostics. The group index is
 experimental and has not passed the LSS4PY exchange gate. No renderer or
 production source contract changed.

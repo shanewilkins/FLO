@@ -1,0 +1,410 @@
+{
+  "bakery_setup_vs_queue.flo": {
+    "ordinary": 12,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "book_washnfold.flo": {
+    "ordinary": 6,
+    "next_only": [
+      [
+        "stage_collection",
+        "send_notification"
+      ],
+      [
+        "correction_queue",
+        "fold_correction"
+      ]
+    ],
+    "early_return": [],
+    "multiple": [
+      [
+        "fold_package",
+        "packaging_check"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 2,
+    "crossing_waits": [
+      [
+        "stage_collection",
+        "send_notification"
+      ]
+    ],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "chocolate_chip_cookies.flo": {
+    "ordinary": 5,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "chocolate_chip_cookies_spaghetti.flo": {
+    "ordinary": 5,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "linear.flo": {
+    "ordinary": 1,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "verify",
+        "approved"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "mpi_lms_theme_specimen.flo": {
+    "ordinary": 2,
+    "next_only": [],
+    "early_return": [
+      [
+        "inspect",
+        "correct"
+      ]
+    ],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 1,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "new_semantics.flo": {
+    "ordinary": 1,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "rework_loop.flo": {
+    "ordinary": 0,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "review",
+        "decision"
+      ],
+      [
+        "decision",
+        "rework"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 1,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "riverside/ap17-intake.flo": {
+    "ordinary": 0,
+    "next_only": [
+      [
+        "request_documents",
+        "supply_documents"
+      ]
+    ],
+    "early_return": [],
+    "multiple": [
+      [
+        "review_packet",
+        "packet_complete"
+      ],
+      [
+        "packet_complete",
+        "request_documents"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 2,
+    "crossing_waits": [],
+    "matching_routes": 2,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "riverside/current.flo": {
+    "ordinary": 1,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "review",
+        "complete"
+      ],
+      [
+        "complete",
+        "clarify"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 2,
+    "crossing_waits": [],
+    "matching_routes": 2,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "riverside/proposed.flo": {
+    "ordinary": 1,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "review",
+        "complete"
+      ],
+      [
+        "complete",
+        "clarify"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 2,
+    "crossing_waits": [],
+    "matching_routes": 2,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "riverside/riverside-first-trace.flo": {
+    "ordinary": 0,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "semantic_controls_showcase.flo": {
+    "ordinary": 1,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "assemble",
+        "quality"
+      ],
+      [
+        "quality",
+        "fix"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 2,
+    "crossing_waits": [],
+    "matching_routes": 2,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "sppm_feature_showcase.flo": {
+    "ordinary": 6,
+    "next_only": [
+      [
+        "rework_intake_wait_queue",
+        "rework_intake"
+      ],
+      [
+        "rework_quality_wait_queue",
+        "rework_quality"
+      ]
+    ],
+    "early_return": [],
+    "multiple": [
+      [
+        "intake",
+        "triage"
+      ],
+      [
+        "triage",
+        "rework_intake_wait_queue"
+      ],
+      [
+        "execute_service",
+        "qa"
+      ],
+      [
+        "qa",
+        "rework_quality_wait_queue"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 4,
+    "crossing_waits": [],
+    "matching_routes": 3,
+    "different_routes": [
+      [
+        "triage",
+        true,
+        "process",
+        [
+          "process_queue"
+        ]
+      ]
+    ],
+    "unmatched_labels": []
+  },
+  "sppm_feature_showcase_wrapped.flo": {
+    "ordinary": 6,
+    "next_only": [
+      [
+        "rework_intake_wait_queue",
+        "rework_intake"
+      ],
+      [
+        "rework_quality_wait_queue",
+        "rework_quality"
+      ]
+    ],
+    "early_return": [],
+    "multiple": [
+      [
+        "intake",
+        "triage"
+      ],
+      [
+        "triage",
+        "rework_intake_wait_queue"
+      ],
+      [
+        "execute_service",
+        "qa"
+      ],
+      [
+        "qa",
+        "rework_quality_wait_queue"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 4,
+    "crossing_waits": [],
+    "matching_routes": 3,
+    "different_routes": [
+      [
+        "triage",
+        true,
+        "process",
+        [
+          "process_queue"
+        ]
+      ]
+    ],
+    "unmatched_labels": []
+  },
+  "sppm_long_label_stress.flo": {
+    "ordinary": 1,
+    "next_only": [
+      [
+        "process_queue",
+        "process"
+      ]
+    ],
+    "early_return": [],
+    "multiple": [
+      [
+        "intake",
+        "quality_gate"
+      ],
+      [
+        "quality_gate",
+        "process_queue"
+      ]
+    ],
+    "repeated_labels": [],
+    "bypasses": 1,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": [
+      [
+        "quality_gate",
+        true,
+        "process_queue"
+      ],
+      [
+        "quality_gate",
+        false,
+        "rework"
+      ]
+    ]
+  },
+  "swimlane.flo": {
+    "ordinary": 2,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [
+      [
+        "draft_request",
+        "manager_review"
+      ],
+      [
+        "manager_review",
+        "budget_check"
+      ],
+      [
+        "budget_check",
+        "request_revision"
+      ]
+    ],
+    "repeated_labels": [
+      [
+        "manager_review",
+        "budget_check"
+      ]
+    ],
+    "bypasses": 1,
+    "crossing_waits": [],
+    "matching_routes": 4,
+    "different_routes": [],
+    "unmatched_labels": []
+  },
+  "washnfold.flo": {
+    "ordinary": 11,
+    "next_only": [],
+    "early_return": [],
+    "multiple": [],
+    "repeated_labels": [],
+    "bypasses": 0,
+    "crossing_waits": [],
+    "matching_routes": 0,
+    "different_routes": [],
+    "unmatched_labels": []
+  }
+}

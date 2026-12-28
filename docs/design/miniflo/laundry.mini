@@ -23,6 +23,9 @@ steps:
     evidence_ref: book:washnfold_representative_current_lifecycle_log#first-load-release
 - ref: clean
 - ref: prepare
+  outcomes:
+    acceptable: []
+    corrected: []
 - queue: notification_queue
   name: Notification Batch Queue
   wait_time:
@@ -459,7 +462,7 @@ steps:
 - decision: packaging_check
   name: Packaging acceptable?
   outcomes:
-    acceptable: []
+    acceptable: {return: acceptable}
     correction_required:
       label: Packaging check fails (5 of 39 orders)
       rework:
@@ -472,6 +475,7 @@ steps:
           evidence_ref: book:washnfold_representative_activity_summary#Fold correction
       steps:
       - ref: correct
+        next: {return: corrected}
 ---
 process: correct
 steps:

@@ -20,10 +20,11 @@ across all three groups of desiderata. It does not rescore release acceptance.
 
 | Outcome | Existing basis | Remaining work and proof | Lead |
 |---|---|---|---|
+| Give one account one meaning | The [core language](../specs/core_language.md#authoring-model) specifies precedence. The [corpus trial](miniflo/README.md) compares exports. | The [boundary trial](miniflo/boundaries.md) detects competing routes and swapped results. Define which order matters, preserve multiplicity and verify readers can repair the conflict. | FLO |
 | Bound work and follow cases | Identity, owner, start/end, items, resources, locations, sequence and explicit paths (UR-001–017) | Verify a reader can distinguish the customer's completion from the shop's. Define exposed inputs, outcomes and scope for a replaceable region. Test an outside entry into its middle. | FLO + book |
 | See waste and challenge claims | Waiting, setup, value class, explicit rework and handoffs, structural and timing inspection (044, 053, 073) | Show missing evidence separately from empty work. Test affected orders versus occurrences and prevent overlap across levels. Preserve useful partial answers. | FLO |
-| See one process several ways | SPPM, swimlane, movement and publication tools (024–037, 046, 059, 064, 070–074, 084) | Verify print and monochrome readability, hidden detail cues, routes, movement and ownership at each resolution. Keep later value-stream work separate. | FLO + reviewers |
-| Start small and learn one vocabulary | Quickstart, templates, validation and inspection (018–019, 049–053, 086) | Run the [uncoached journey](../usability/wb_first_run_observation.md). Compare current and proposed authoring for branch tracing, error recovery and adding detail. Measure wrong answers and unrelated edits. | FLO + learners |
+| See one process several ways | SPPM, swimlane, movement and publication tools (024–037, 046, 059, 064, 070–074, 084) | [Check reproducibility and correctness separately](language_desiderata.md#one-description-many-views). Compare shared facts against expected routes, ownership and evidence. Verify print and monochrome readability, movement and hidden detail cues at each resolution. Keep later value-stream work separate. | FLO + reviewers |
+| Start small and learn one vocabulary | Quickstart, templates, validation and inspection (018–019, 049–053, 086) | Run the [uncoached journey](../usability/wb_first_run_observation.md) and [authoring trials](language_desiderata.md#how-to-test-the-authoring-experience). Check unaided transfer, repeated misconceptions and successful repair of seeded mistakes. | FLO + learners |
 | Edit safely and reason locally | Stable IDs, includes, local outcomes and explicit transitions | Prove label changes preserve mappings, internal edits preserve outside references and bad references point to their source. Explicit transitions currently replace implicit flow globally. Test that interaction before adding shorthand. | FLO |
 | Share and maintain work | JSON, CLI, Python API and review artifacts (020–023, 038–043, 047–048, 054–064) | Verify installed bundle reproduction, writer round trips, comment preservation, editor help and migration. Keep later rename and BPMN import work outside this trial. | FLO |
 | Change resolution safely | Containment and planned view selection (034) | Define grouping versus additional work, validate boundaries and implement the continuity trials below. No existing view requirement guarantees this. | FLO + lss4py |
@@ -35,6 +36,13 @@ across all three groups of desiderata. It does not rescore release acceptance.
 | Manage a portfolio | Proposed families (065–069), trace and discovery direction (045, 075–078) | Later, separate definition, use, revision, site and case identities. Test dependency impact and reconcile observations to an exact version without rewriting the authored process. | FLO + analysts |
 
 ## Analytical continuity under refinement
+
+The [measurement scope trial](miniflo/measurement_scope.md) checks a local
+historical mapping across 39 cases. Remaining gaps include expressing
+question-specific coverage, detecting references to the wrong occurrence
+and preserving the mapping through grouped partner exchange. The order and
+load wash waits illustrate why an apparently complete static path can still
+be an unsuitable order estimate.
 
 For a specified question, hold the source records, case identities, cohort,
 exclusions, boundary, work unit, clock, accounting rules and statistical method

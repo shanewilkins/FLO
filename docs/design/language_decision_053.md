@@ -12,6 +12,9 @@ the baseline. This is a plan. Unchecked work is outstanding.
 The corpus trial is complete. The [ADR](adr/process_refinement.md) remains
 proposed. Carry these judgments into the next trial.
 
+- **Give each fact one authority.** Apply [one description, many views](language_desiderata.md#one-description-many-views).
+  Compare what a reader predicts with what the compiler resolves. Write
+  down which facts each view must preserve before assessing its layout.
 - **Build a process out of processes.** Prefer inline detail and a named
   `process` used through `ref`. Grouping adds no work. Preserve independently
   performed work. Leave the two legacy cookie parents unresolved until their
@@ -32,25 +35,28 @@ with edge order differences. Of 117 adjacent pairs, 70 had one external
 destination, 25 had several and 22 would hide an entrance. Those counts
 describe extraction opportunities. They cannot establish closure or reuse.
 
-**Next experiment — can a caller respond to outcomes without knowing the
-internal steps?** Start with [Prepare order](miniflo/laundry.mini). Acceptable
-and corrected orders both reach the notification queue. Preserve both returns
-and their separate evidence even when the destination is shared. Then take
-the [two-use inspection sketch](ref_experiment/README.md) into MiniFLO.
-The sketch tests caller binding. MiniFLO still uses direct destinations.
+**Public outcomes trial complete.** [Results and counterexamples](miniflo/boundaries.md)
+show 61 ordinary continuations, eight redirects using `next`, one early exit
+and 25 pairs with several destinations. The remaining 22 are negative
+controls. Swapping the two public results of Prepare order leaves the
+operational export identical. Check the process interface as well.
 
-1. Use one definition twice with different caller responses. Change one
-   response without editing the definition or affecting the other use.
-   Keep ordinary continuation simple when no distinction is needed.
-2. Nest a use in a branch. Compare inline and referenced forms for occurrence
-   identity, complete edge records including duplicates, and group membership.
-   Reject missing or unknown outcome bindings and jumps into private detail.
-3. Try the rule on the 25 candidates with several destinations. Record which
-   require a new concept, which expose a poor boundary and which work as is.
-   Keep order differences visible. Avoid inferring outcomes from target count.
+**Measurement scope trial complete locally.** [Wash & Fold evidence](miniflo/measurement_scope.md)
+survives refinement at the original resolution. Preserve a measured whole
+and disclose unavailable parts. The two washer profiles overlap. A wait
+reference can point at the wrong occurrence without changing the total.
+Joint adapter acceptance remains open.
 
-Then resume the evidence checks below. The flat control and graph comparisons
-leave grouped LSS4PY acceptance and reader comprehension open.
+**Coverage trial complete locally.** [Existing machinery and limits](miniflo/coverage.md)
+support deferring a general coverage field. Test exact references and
+whole-or-parts selection separately from interval and population accounting.
+The overall mean matched even when both subgroup estimates were wrong.
+
+**Measurement experiments complete locally.** The [mixed evidence trial](miniflo/mixed_evidence.md)
+shows that even perfect agreement on paired readings can miss a change
+affecting an unrepresented path. Preserve continuity across descriptions
+with unchanged evidence. Treat a changed measurement method as a separate
+comparability decision. Resume with semantic review before locking syntax.
 
 ## Sprint budget and order
 
@@ -93,20 +99,29 @@ exchange examples without waiting for renderer changes.
   declaration trial. Neither syntax changes nor removals are approved.
 - [x] **Build and challenge the minimal language.** [Corpus experiment](miniflo/README.md)
   covers 18 entries, weakened alternatives and 117 candidate extractions.
-  Export order, multi-exit interfaces and legacy parents remain open.
-- [ ] **Test constructive closure and public outcomes.** Follow the
-  [restart experiment](#restart-here) and retain counterexamples.
-- [ ] **Test the meaning of evidence (YB-AC3).** Run the 10 versus 4+6
-  timing example, then a 12-minute whole, genuine additional setup, measured
-  zero, missing detail and an empty alternative. Compare whole-only,
-  parts-only and overlapping evidence. Identify scope and coverage for each
-  measure. Trace WNF-003 across two loads. State what establishes reunion.
-  Preserve the changed-class control and the expected unchanged lead time.
+  Export order and legacy parents remain open.
+- [x] **Test constructive closure and public outcomes.** [Boundary trial](miniflo/boundaries.md)
+  covers nested inspection, public results, private jumps and parallel reunion.
+  Syntax and the exchange contract remain provisional.
+- [x] **Test the meaning of evidence (YB-AC3 design trial).** [Case traces and controls](miniflo/measurement_scope.md)
+  cover whole and component selection, additional setup, zero, empty and
+  unknown work, changed class, repeated uses and load reunion. The local
+  comparison does not close joint YB acceptance.
+- [x] **Challenge coverage before adding syntax.** [Selector, alias and cohort trials](miniflo/coverage.md)
+  isolate the need for new composition semantics from record-level policy.
+- [x] **Challenge mixed evidence.** [Baseline comparison](miniflo/mixed_evidence.md)
+  tests a measurement change, incomplete pairs and an undetected bias.
 - [ ] **Test the teaching path (YB-AC4 preparation).** Ask a reader to trace
   the correction, locate the dominant wait, explain what is unknown and
   change the route. Repeat on the Riverside referral example. Check whether
   the administrative completion mapping survives. Record feedback separately
   from maintainer walkthroughs. The installed course rerun is due at YB close.
+- [ ] **Check ambiguity and equivalence.** The [route audit](miniflo/boundaries.md#one-authority-per-route)
+  and swapped returns supply counterexamples. Complete the remaining
+  [paired examples](language_desiderata.md#how-to-test-equivalence).
+  Record which ordering differences are meaningful. Hand expected facts to
+  the renderer review. Record untested [authoring trials](language_desiderata.md#how-to-test-the-authoring-experience)
+  as open, including tool support.
 - [ ] **Compare options.** Start with the [provisional comparison](prepare_order_experiment.md#comparison-against-the-desiderata). For each option record pass, fail or unknown,
   with a fixture or observation, for boundary preservation, nested use,
   reader comprehension, local edits, analytical coverage, exchange fidelity

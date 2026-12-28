@@ -56,12 +56,33 @@ def measures(fields):
                 result.setdefault("method", label)
 
 
+class UniqueLoader(yaml.SafeLoader):
+    """Keep duplicate author instructions from disappearing during parsing."""
+
+    def construct_mapping(self, node, deep=False):
+        """Report both locations before YAML can discard the first declaration."""
+        seen = {}
+        for key, _ in node.value:
+            label = self.construct_object(key, deep=deep)
+            require(
+                isinstance(label, (str, int, float, bool)),
+                f"invalid key on line {key.start_mark.line + 1}",
+            )
+            line = key.start_mark.line + 1
+            if label in seen:
+                raise ValueError(
+                    f"duplicate {key.value!r} on lines {seen[label]} and {line}. Keep one declaration."
+                )
+            seen[label] = line
+        return super().construct_mapping(node, deep=deep)
+
+
 class Compiler:
     """Build operational steps, ordered edges and a separate membership index."""
 
     def __init__(self, text, features=FEATURES):
         """Resolve declarations from the stream, taking the first as the root."""
-        docs = list(yaml.safe_load_all(text))
+        docs = list(yaml.load_all(text, Loader=UniqueLoader))
         require(
             docs and all(isinstance(d, dict) and "process" in d for d in docs),
             "expected process declarations",
@@ -80,6 +101,10 @@ class Compiler:
         self.groups = {}
         self.active = set()
         self.names = set()
+        self.boundary = None
+        self.arms = []
+        self.direct = []
+        self.owners = {}
         self.scope = ""
         self.parent = None
         steps = root.pop("steps")
@@ -102,6 +127,13 @@ class Compiler:
                         edge["target"] == group["entry"],
                         f"{name}: outside entry to {edge['target']} bypasses {group['entry']}",
                     )
+        self.check_arms()
+        for source, target, owner in self.direct:
+            require(target in self.owners, f"{source}: unknown target {target}")
+            require(
+                self.owners[target] == owner,
+                f"{source}: target {target} crosses a boundary. Use the process entry or a named return.",
+            )
         self.source = {
             "spec_version": "0.1",
             "process": {"id": identity, **root},
@@ -120,13 +152,15 @@ class Compiler:
         """Reject conflicting identities instead of silently renaming an earlier use."""
         require(key not in self.names, f"duplicate identity: {key}")
         self.names.add(key)
+        self.owners[key] = self.boundary["key"] if self.boundary else None
 
     def identity(self, step):
         """Read a stable identity without using the display name."""
         keys = set(step) & (set(KINDS) | {"ref"})
         require(len(keys) == 1, "expected one step form")
         tag = next(iter(keys))
-        value = step.get("id", step[tag]) if tag == "ref" else step[tag]
+        compound = tag == "ref" or (tag == "process" and "steps" in step)
+        value = step.get("id", step[tag]) if compound else step[tag]
         require(isinstance(value, str) and value.strip(), "expected an identifier")
         return tag, self.scope + value
 
@@ -147,25 +181,57 @@ class Compiler:
         name = step[tag]
         require(name not in self.active, f"recursive reference: {name}")
         self.claim(key)
+        routes = step.pop("outcomes", {})
+        require(isinstance(routes, dict), f"{key}: expected outcome bindings")
+        require(not routes or "next" not in step, f"{key}: competing continuations")
+        if "next" in step:
+            path = step.pop("next")
+            if isinstance(path, dict) and set(path) == {"return"}:
+                after = self.result(key, path["return"])
+            else:
+                self.need("jump")
+                after = self.destination(key, path)
         if tag == "ref":
             require(set(step) <= {"ref", "id"}, f"unsupported reference fields: {key}")
             require(name in self.defs, f"unknown reference: {name}")
             body = self.defs[name]
         else:
-            body = step
+            body = {k: v for k, v in step.items() if k != "id"}
         require(
             set(body) <= {"process", "name", "steps", "lane"},
             f"unresolved group fields: {name}",
         )
+        bindings = {}
+        pending = []
+        for label, route in routes.items():
+            require(
+                isinstance(label, str) and label.strip(),
+                f"{key}: expected a named outcome",
+            )
+            if isinstance(route, list):
+                bindings[label] = self.identity(route[0])[1] if route else after
+                if route:
+                    pending.append(route)
+            elif isinstance(route, dict) and set(route) == {"return"}:
+                bindings[label] = self.result(key, route["return"], label)
+            else:
+                bindings[label] = self.destination(key, route)
+        outer = self.boundary
+        self.boundary = {"key": key, "bindings": bindings, "used": {}}
         previous = self.scope
         if "id" in step:
             self.scope = key + "__"
         self.active.add(name)
         start = len(self.nodes)
-        self.sequence(body["steps"], after)
+        self.sequence(body["steps"], None if routes else after)
+        used = self.boundary["used"]
+        unused = set(bindings) - set(used)
+        require(not unused, f"{key}: unknown outcome bindings {sorted(unused)}")
+        self.boundary = outer
         members = [n["id"] for n in self.nodes[start:]]
         self.groups[key] = {
             "definition": name,
+            **({"returns": used} if used else {}),
             "name": body.get("name", name),
             **({"lane": body["lane"]} if "lane" in body else {}),
             "members": members,
@@ -173,6 +239,39 @@ class Compiler:
         }
         self.active.remove(name)
         self.scope = previous
+        for path in pending:
+            self.sequence(path, after)
+
+    def destination(self, key, target):
+        """Record the lexical owner before resolving forward references."""
+        require(
+            isinstance(target, str) and target.strip(), f"{key}: expected target name"
+        )
+        target = self.scope + target
+        self.direct.append(
+            (key, target, self.boundary["key"] if self.boundary else None)
+        )
+        return target
+
+    def result(self, key, label, outcome=None):
+        """Resolve an exposed result in the nearest enclosing process."""
+        if self.boundary is None:
+            raise ValueError(f"{key}: return outside a process use")
+        require(
+            isinstance(label, str) and label.strip(), f"{key}: expected result name"
+        )
+        frame = self.boundary
+        require(
+            label in frame["bindings"],
+            f"{frame['key']}: missing binding for {label} from {key}",
+        )
+        target = frame["bindings"][label]
+        frame["used"].setdefault(label, {"sources": [], "target": target})[
+            "sources"
+        ].append(
+            {"source": key, **({"outcome": outcome} if outcome is not None else {})}
+        )
+        return target
 
     def connect(self, key, after, spec, outcome=None):
         """Keep path evidence on its edge even when the endpoint is implicit."""
@@ -181,12 +280,18 @@ class Compiler:
         require(
             isinstance(spec, dict)
             and set(spec)
-            <= {"target", "id", "label", "rework", "handoff", "extensions"},
+            <= {"target", "return", "id", "label", "rework", "handoff", "extensions"},
             f"bad edge: {key}",
         )
         spec = deepcopy(spec)
-        if "target" in spec:
-            target = self.scope + spec.pop("target")
+        require(
+            not ("return" in spec and "target" in spec),
+            f"{key}: competing destinations",
+        )
+        if "return" in spec:
+            target = self.result(key, spec.pop("return"), outcome)
+        elif "target" in spec:
+            target = self.destination(key, spec.pop("target"))
             if outcome is None and target != after:
                 self.need("jump")
         else:
@@ -231,7 +336,10 @@ class Compiler:
             path = {"steps": route} if isinstance(route, list) else deepcopy(route)
             entry = after
             if isinstance(path, dict) and "steps" in path:
-                require("target" not in path, "choose either steps or a destination")
+                require(
+                    not {"target", "return"} & path.keys(),
+                    "choose either steps or a destination",
+                )
                 body = path.pop("steps")
                 require(isinstance(body, list), "expected outcome steps")
                 if body:
@@ -293,9 +401,39 @@ class Compiler:
             incoming = {k: v for k, v in branch.items() if k != "steps"}
             self.connect(key, self.identity(branch["steps"][0])[1], incoming)
         for branch in branches:
+            first = len(self.nodes)
             self.sequence(branch["steps"], join)
+            self.arms.append((key, join, [node["id"] for node in self.nodes[first:]]))
         self.node(join, "parallel_join", finish)
         self.connect(join, after, {})
+
+    def check_arms(self):
+        """Check local fork boundaries and possible reunion, without simulating work."""
+        for split, join, arm in self.arms:
+            members = set(arm)
+            predecessors = {}
+            for edge in self.edges:
+                source, target = edge["source"], edge["target"]
+                if source in members:
+                    require(
+                        target in members or target == join,
+                        f"{split}: {source} leaves its branch for {target}. Rejoin at {join}.",
+                    )
+                    predecessors.setdefault(target, []).append(source)
+                elif target in members:
+                    require(
+                        source == split and target == arm[0],
+                        f"{split}: {source} enters branch at {target}. Enter through {split}.",
+                    )
+            pending = [join]
+            reachable = {join}
+            while pending:
+                for node in predecessors.get(pending.pop(), []):
+                    if node not in reachable:
+                        reachable.add(node)
+                        pending.append(node)
+            missing = members - reachable
+            require(not missing, f"{split}: no path to {join} from {sorted(missing)}")
 
     def export(self):
         """Delegate final domain validation and serialization to the current FLO package."""

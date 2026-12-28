@@ -1,0 +1,366 @@
+{
+  "control_manifest": "7eb5b24dcce3eb65edf7ca283590c4b4a00bcca1307e1f56f459e0f8e77f9031",
+  "scope": {
+    "from": "b8d8e0ead46ddb6231d38220e5907f23b541cb1117ac72ca58ec02bd8b8ef3c9",
+    "to": "c0524205e919fcae217fcd5fa57c873a7a71196e98ed60ba4a598b2501ccc485",
+    "occurrence": "fold_package",
+    "covers": [
+      "fold",
+      "package"
+    ]
+  },
+  "cases_compared": 39,
+  "records": 330,
+  "missing_component_times": [
+    "fold",
+    "package"
+  ],
+  "deadline_eligible": 21,
+  "misses": 6,
+  "corrections": 5,
+  "lead": 25840.5,
+  "va": 3535.3,
+  "va_after_rnva": 2990.0,
+  "pce_percent": 13.68123682,
+  "pce_after_rnva": 11.57098353,
+  "waits": {
+    "wash_release_queue": {
+      "mean": 501.7,
+      "unit": "order",
+      "n": 39
+    },
+    "wash": {
+      "mean": 500.9,
+      "unit": "load",
+      "n": 65
+    },
+    "static_path_waits": [
+      1054.5,
+      1060.1
+    ],
+    "mean_order_wait": 554.0436,
+    "unselected_load_wait_missing": [
+      "wash"
+    ]
+  },
+  "alias_path_waits": {
+    "once": 37.9,
+    "twice": 75.8,
+    "wrong": 75.8
+  },
+  "synthetic": {
+    "whole_only": {
+      "whole": 10,
+      "parts": null,
+      "component_observations": null,
+      "selected": "whole",
+      "additional_setup": 0,
+      "total": 10,
+      "reason": null
+    },
+    "parts_only": {
+      "whole": null,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": "parts",
+      "additional_setup": 0,
+      "total": 10,
+      "reason": null
+    },
+    "equal": {
+      "whole": 10,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": null,
+      "additional_setup": 0,
+      "total": null,
+      "reason": "overlapping coverage"
+    },
+    "disagree": {
+      "whole": 12,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": null,
+      "additional_setup": 0,
+      "total": null,
+      "reason": "overlapping coverage"
+    },
+    "choose_whole": {
+      "whole": 12,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": "whole",
+      "additional_setup": 0,
+      "total": 12,
+      "reason": null
+    },
+    "choose_parts": {
+      "whole": 12,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": "parts",
+      "additional_setup": 0,
+      "total": 10,
+      "reason": null
+    },
+    "separate_setup": {
+      "whole": null,
+      "parts": 10,
+      "component_observations": [
+        4,
+        6
+      ],
+      "selected": "parts",
+      "additional_setup": 2,
+      "total": 12,
+      "reason": null
+    },
+    "zero": {
+      "whole": null,
+      "parts": 0,
+      "component_observations": [
+        0
+      ],
+      "selected": "parts",
+      "additional_setup": 0,
+      "total": 0,
+      "reason": null
+    },
+    "empty_path": {
+      "whole": null,
+      "parts": 0,
+      "component_observations": [],
+      "selected": "parts",
+      "additional_setup": 0,
+      "total": 0,
+      "reason": null
+    },
+    "unknown": {
+      "whole": null,
+      "parts": null,
+      "component_observations": [
+        null
+      ],
+      "selected": null,
+      "additional_setup": 0,
+      "total": null,
+      "reason": "missing coverage"
+    }
+  },
+  "traces": {
+    "WNF-003": {
+      "order": {
+        "arrival": 12.1,
+        "readiness": 178.4,
+        "lead_time": 166.3,
+        "activity_records": 10,
+        "correction_occurrences": 1,
+        "processing": 111.3,
+        "waiting": 50.8,
+        "setup": 4.2,
+        "value_add": 82.7
+      },
+      "prepare_elapsed": 43.9,
+      "contributions": {
+        "dropoff": {
+          "rows": [
+            19
+          ],
+          "start": 12.1,
+          "end": 16.6,
+          "processing": 3.2,
+          "waiting": 1.3,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "sort_tag": {
+          "rows": [
+            20
+          ],
+          "start": 16.6,
+          "end": 21.5,
+          "processing": 4.9,
+          "waiting": 0.0,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "wash": {
+          "rows": [
+            21,
+            22
+          ],
+          "start": 21.5,
+          "end": 56.3,
+          "processing": 30.0,
+          "waiting": 2.4,
+          "setup": 2.4,
+          "value_add": 30.0
+        },
+        "dry": {
+          "rows": [
+            23,
+            24
+          ],
+          "start": 56.3,
+          "end": 109.1,
+          "processing": 51.5,
+          "waiting": 0.0,
+          "setup": 1.3,
+          "value_add": 51.5
+        },
+        "fold_package": {
+          "rows": [
+            25
+          ],
+          "start": 109.1,
+          "end": 142.5,
+          "processing": 12.9,
+          "waiting": 20.0,
+          "setup": 0.5,
+          "value_add": 0.0
+        },
+        "stage_collection": {
+          "rows": [
+            26
+          ],
+          "start": 153.0,
+          "end": 177.2,
+          "processing": 3.5,
+          "waiting": 20.7,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "send_notification": {
+          "rows": [
+            27
+          ],
+          "start": 177.2,
+          "end": 178.4,
+          "processing": 1.2,
+          "waiting": 0.0,
+          "setup": 0.0,
+          "value_add": 1.2
+        },
+        "fold_correction": {
+          "rows": [
+            28
+          ],
+          "start": 142.5,
+          "end": 153.0,
+          "processing": 4.1,
+          "waiting": 6.4,
+          "setup": 0.0,
+          "value_add": 0.0
+        }
+      }
+    },
+    "WNF-006": {
+      "order": {
+        "arrival": 44.1,
+        "readiness": 290.5,
+        "lead_time": 246.4,
+        "activity_records": 7,
+        "correction_occurrences": 0,
+        "processing": 98.0,
+        "waiting": 146.1,
+        "setup": 2.3,
+        "value_add": 86.6
+      },
+      "prepare_elapsed": 32.2,
+      "contributions": {
+        "dropoff": {
+          "rows": [
+            47
+          ],
+          "start": 44.1,
+          "end": 47.4,
+          "processing": 3.3,
+          "waiting": 0.0,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "sort_tag": {
+          "rows": [
+            48
+          ],
+          "start": 47.4,
+          "end": 52.3,
+          "processing": 4.9,
+          "waiting": 0.0,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "wash": {
+          "rows": [
+            49
+          ],
+          "start": 52.3,
+          "end": 171.2,
+          "processing": 31.6,
+          "waiting": 86.1,
+          "setup": 1.2,
+          "value_add": 31.6
+        },
+        "dry": {
+          "rows": [
+            50
+          ],
+          "start": 171.2,
+          "end": 221.4,
+          "processing": 42.8,
+          "waiting": 6.8,
+          "setup": 0.6,
+          "value_add": 42.8
+        },
+        "fold_package": {
+          "rows": [
+            51
+          ],
+          "start": 221.4,
+          "end": 253.6,
+          "processing": 11.2,
+          "waiting": 20.5,
+          "setup": 0.5,
+          "value_add": 11.2
+        },
+        "stage_collection": {
+          "rows": [
+            52
+          ],
+          "start": 253.6,
+          "end": 289.5,
+          "processing": 3.2,
+          "waiting": 32.7,
+          "setup": 0.0,
+          "value_add": 0.0
+        },
+        "send_notification": {
+          "rows": [
+            53
+          ],
+          "start": 289.5,
+          "end": 290.5,
+          "processing": 1.0,
+          "waiting": 0.0,
+          "setup": 0.0,
+          "value_add": 1.0
+        }
+      }
+    }
+  }
+}

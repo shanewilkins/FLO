@@ -139,6 +139,24 @@ and delivery, so it is a useful counterexample to substitution despite the
 shared process ID. The following are proposed trials, beyond the timing probe
 above.
 
+The [measurement scope experiment](../miniflo/measurement_scope.md) tests
+the first two questions locally. Preserve the distinction between the scope
+that was measured and the level currently displayed. An observation may
+remain valid for a whole while no allocation to its parts is justified.
+Distinguish shared evidence, partial overlap and independent contributions.
+The external mapping tested here leaves the authoring form and partner
+exchange open.
+
+The [coverage challenge](../miniflo/coverage.md) found that direct waiting
+references express shared evidence. For a pure group, test selecting a
+whole or disjoint parts separately per additive measure. Current subprocess
+semantics cannot express that choice through selectors alone. Defer a general
+coverage field. The [mixed evidence trial](../miniflo/mixed_evidence.md)
+supports starting a separate baseline for an affected measure when a changed
+method lacks evidence of comparability. This is distinct from refinement
+under unchanged evidence and policy. A matching total can
+hide errors in both populations and occurrence bindings.
+
 ### 1. Refine Prepare order first
 
 The [three-way experiment](../prepare_order_experiment.md) records the

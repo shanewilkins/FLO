@@ -1,0 +1,32 @@
+process: warehouse
+name: Fulfil order
+steps:
+  - start: receive
+  - decision: inspection_required
+    outcomes:
+      required:
+        - ref: inspect
+          id: incoming
+          outcomes:
+            acceptable: []
+            damaged:
+              - process: repair
+      waived: []
+  - process: store
+  - ref: inspect
+    id: outgoing
+    outcomes:
+      acceptable: []
+      damaged:
+        - process: repack
+  - process: ship
+  - end: complete
+---
+process: inspect
+name: Inspect goods
+steps:
+  - process: verify
+  - decision: condition
+    outcomes:
+      acceptable: {return: acceptable}
+      damaged: {return: damaged}
