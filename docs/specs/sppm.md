@@ -147,7 +147,7 @@ The canonical SPPM corpus manifest is
 `examples/conformance/sppm_corpus.json`. Accepted normalized layout and SVG
 artifacts live under `tests/golden/sppm/` and must never be hand-edited.
 The `washnfold_white_belt` case is the release-blocking book-profile artifact
-for the White Belt material. `scripts/build_white_belt_book_artifact.py` is the
+for the White Belt material. `scripts/rendering/build_white_belt_book_artifact.py` is the
 only supported copy/check path for the book-consumed `washnfold.svg`.
 The `simple_decision_book` case is the compact book-profile acceptance artifact
 for a decision diamond with two labeled, spatially distinct branches.
@@ -167,8 +167,8 @@ rerun the drift check, and explain the accepted change and review evidence.
 Generated artifacts are never edited by hand.
 
 The executable commands and corpus procedures live with
-`scripts/check_sppm_baseline_drift.py`,
-`scripts/build_sppm_baseline_artifacts.py`, and
+`scripts/rendering/check_sppm_baseline_drift.py`,
+`scripts/rendering/build_sppm_baseline_artifacts.py`, and
 `tests/unit/test_sppm_layout_invariants.py`.
 
 ## Relationship to other documents

@@ -48,12 +48,12 @@ Current renderer is single-diagram dispatcher ([src/flo/render/__init__.py](../.
 
 ## Acceptance Criteria
 
-- [ ] Create new module [src/flo/render/bundle.py](../../../src/flo/render/bundle.py) with `BundleOrchestrator` class
+- [ ] Create new module `src/flo/render/bundle.py` with `BundleOrchestrator` class
 - [ ] Orchestrator takes: (compiled IR, list of view names, RenderOptions overrides) → list of (view_name, artifact_path) tuples
 - [ ] For each view: resolve RenderIntent → select diagram renderer → invoke renderer → capture artifact
 - [ ] Maintain deterministic view ordering (as specified in source intent or CLI)
 - [ ] Write integration tests asserting multi-view bundles for reference models (chocolate_chip_cookies with SPPM + spaghetti + swimlane, etc.)
-- [ ] Update [src/flo/core/__init__.py](../../../src/flo/core/__init__.py) run() to optionally use orchestrator when multi-view rendering requested
+- [ ] Update [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) run() to optionally use orchestrator when multi-view rendering requested
 - [ ] Verify all existing single-view tests still pass without orchestrator involvement
 
 ## Implementation Notes
@@ -67,7 +67,7 @@ Current renderer is single-diagram dispatcher ([src/flo/render/__init__.py](../.
 ## References
 
 - Audit finding #3 (No Multi-View Bundle Orchestration)
-- [docs/design/render_intent_schema.md](../../../docs/design/render_intent_schema.md) - multi-view intent spec
+- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - multi-view intent spec
 - [src/flo/render/__init__.py](../../../src/flo/render/__init__.py) - current single-diagram dispatcher (_DOT_RENDERERS)
-- [src/flo/core/__init__.py](../../../src/flo/core/__init__.py) - execution orchestrator (integration point)
+- [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) - execution orchestrator (integration point)
 - Example use case: [examples/reference/chocolate_chip_cookies.flo](../../../examples/reference/chocolate_chip_cookies.flo) (would render SPPM + spaghetti)

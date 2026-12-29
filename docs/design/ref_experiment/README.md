@@ -1,7 +1,7 @@
 # One process, two ways to describe it
 
-Experimental language sketches for the [0.5.3 sprint](../language_decision_053.md).
-The YAML files here are inputs to a [research script](../../../scripts/ref_experiment.py).
+Experimental language sketches for the [0.5.3 sprint](../language/language_decision_053.md).
+The YAML files here are inputs to a [research script](../../../scripts/experiments/ref_experiment.py).
 They are not valid standalone FLO documents.
 
 **Candidate rule.** Describe work where it is used, or give the description
@@ -79,7 +79,7 @@ From FLO, using the [pinned checkout](../washnfold_control.md), run
 
 ```sh
 out="$(mktemp -d)/variants"
-.venv/bin/python scripts/ref_experiment.py ../lss4py --out "$out"
+.venv/bin/python scripts/experiments/ref_experiment.py ../lss4py --out "$out"
 ls "$out"
 ```
 

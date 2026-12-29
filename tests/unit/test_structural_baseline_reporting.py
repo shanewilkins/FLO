@@ -4,7 +4,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-SCRIPT_ROOT = Path(__file__).resolve().parents[2] / "scripts"
+SCRIPT_ROOT = Path(__file__).resolve().parents[2] / "scripts/rendering"
 if str(SCRIPT_ROOT) not in sys.path:
     sys.path.insert(0, str(SCRIPT_ROOT))
 

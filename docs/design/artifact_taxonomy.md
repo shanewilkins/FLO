@@ -108,7 +108,7 @@ Examples:
 Ownership:
 
 - publication planning and contracts: `docs/design/publication_model.md`
-- render-platform layering: `docs/design/render_platform_target_architecture.md`
+- render-platform layering: `docs/design/renderers/render_platform_target_architecture.md`
 - composition implementation: future `src/flo/publish/`
 
 Canonicality:
@@ -233,5 +233,5 @@ Given the accepted render-platform direction:
 - `docs/policy/artifact_scope.md`
 - `docs/GOVERNANCE.md`
 - `docs/design/publication_model.md`
-- `docs/design/render_platform_target_architecture.md`
+- `docs/design/renderers/render_platform_target_architecture.md`
 - `examples/README.md`

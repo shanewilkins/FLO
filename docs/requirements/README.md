@@ -36,7 +36,7 @@ than being duplicated here.
 Generate a read-only release view from both registers with:
 
 ```bash
-uv run python scripts/check_docs_governance.py --release-view
+uv run python scripts/checks/check_docs_governance.py --release-view
 ```
 
 The generated view is navigation, not a second commitment source.

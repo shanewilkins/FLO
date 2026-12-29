@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts/architecture"))
 
 from architecture_interfaces import (  # noqa: E402
     findings,
@@ -113,12 +113,15 @@ def test_new_artifact_consumers_cannot_import_intermediate_pipeline(
 def test_intermediate_exception_does_not_allow_additional_implementation_imports(
     policy_checkout,
 ):
-    path = policy_checkout / "scripts/architecture_trace.py"
+    path = policy_checkout / "scripts/architecture/architecture_trace.py"
     path.write_text(
         path.read_text()
         + "\nfrom flo.render.sppm.layout import build_sppm_elk_layout_request\n"
     )
-    assert "scripts/architecture_trace.py" in findings(policy_checkout)[0]["evidence"]
+    assert (
+        "scripts/architecture/architecture_trace.py"
+        in findings(policy_checkout)[0]["evidence"]
+    )
 
 
 def test_notebook_module_aliases_cannot_hide_pipeline_access_in_later_cells(
@@ -143,11 +146,11 @@ def test_notebook_module_aliases_cannot_hide_pipeline_access_in_later_cells(
 
 
 def test_unused_intermediate_exceptions_fail(policy_checkout):
-    (policy_checkout / "scripts/architecture_trace.py").write_text(
+    (policy_checkout / "scripts/architecture/architecture_trace.py").write_text(
         "from flo.render import render_execution\n"
     )
     assert (
-        "scripts/architecture_trace.py exception"
+        "scripts/architecture/architecture_trace.py exception"
         in findings(policy_checkout)[0]["evidence"]
     )
 

@@ -43,9 +43,9 @@ Supporting documents:
 
 ## Code and ecosystem reviews
 
-Start with the [code and ecosystem review prompt](design/code_ecosystem_review_prompt.md)
-for engineering and cross-project compatibility. The [release quality gate](design/release_quality_gate_prompt.md)
-assesses a release candidate. Both use one [shared lens catalog and evidence rules](design/review_lenses.md).
+Start with the [code and ecosystem review prompt](design/reviews/code_ecosystem_review_prompt.md)
+for engineering and cross-project compatibility. The [release quality gate](design/reviews/release_quality_gate_prompt.md)
+assesses a release candidate. Both use one [shared lens catalog and evidence rules](design/reviews/review_lenses.md).
 
 ## Placement Rules
 

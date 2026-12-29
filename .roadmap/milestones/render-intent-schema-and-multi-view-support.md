@@ -29,9 +29,9 @@ Refactor render and publication intent from CLI+TOML configuration into source m
 ## Context
 
 Current architecture splits render intent across three incoherent sources:
-- CLI flags (Click and argparse in [src/flo/core/cli.py](../../../src/flo/core/cli.py) / [src/flo/core/cli_args.py](../../../src/flo/core/cli_args.py))
-- TOML [diagrams.toml](../../../diagrams.toml) global and preset defaults
-- Hardcoded RenderOptions defaults in [src/flo/render/options.py](../../../src/flo/render/options.py)
+- CLI flags (Click and argparse in [src/flo/app/cli.py](../../src/flo/app/cli.py) / [src/flo/app/cli_args.py](../../src/flo/app/cli_args.py))
+- TOML `diagrams.toml` global and preset defaults
+- Hardcoded RenderOptions defaults in [src/flo/render/options.py](../../src/flo/render/options.py)
 
 This makes it impossible to:
 - Express multiple render perspectives (e.g., SPPM + spaghetti from one source file)

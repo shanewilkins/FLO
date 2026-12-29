@@ -5,14 +5,14 @@ Status: proposed
 ## Release scope
 
 FLO has committed to analytical continuity at Yellow Belt close (UR-087,
-TR-120). The [0.5.3 sprint](../language_decision_053.md) must select the
+TR-120). The [0.5.3 sprint](../language/language_decision_053.md) must select the
 language design (TR-119). This ADR remains proposed pending that review.
 These FLO commitments do not change the partner package roadmap.
 
 ## Context
 
-Review alternatives against the [language desiderata](../language_desiderata.md)
-and the three proposed demonstrations there. The [gap analysis](../language_gap_analysis.md)
+Review alternatives against the [language desiderata](../language/language_desiderata.md)
+and the three proposed demonstrations there. The [gap analysis](../language/language_gap_analysis.md)
 records the integration baseline and proposed trials with lss4py.
 
 A laundry owner calls it “prepare the order.” An attendant describes folding,

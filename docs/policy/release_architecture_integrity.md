@@ -62,7 +62,7 @@ verify that unaffected baseline boundaries remain intact.
 ## Current candidate
 
 The current White Belt candidate has completed architecture remediation and clean
-candidate acceptance. Its [acceptance record](../design/white_belt_candidate_acceptance.md)
+candidate acceptance. Its [acceptance record](../design/white_belt/white_belt_candidate_acceptance.md)
 identifies reviewed decisions, closed findings, immutable source/tested revisions,
 platform checks, and distribution identities. This is candidate acceptance, not a
 published release baseline. The eventual versioned release must satisfy this gate

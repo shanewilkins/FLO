@@ -95,7 +95,7 @@ def test_fast_architecture_checks_are_required_local_hooks() -> None:
         ("importlinter-check", "uv run --locked lint-imports"),
         (
             "architecture-responsibility-check",
-            "uv run --locked python scripts/architecture_boundaries.py",
+            "uv run --locked python scripts/architecture/architecture_boundaries.py",
         ),
     ):
         hook = hooks[hook_id]

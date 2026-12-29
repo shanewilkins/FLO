@@ -45,10 +45,10 @@ Current option resolution conflates CLI, TOML config, and hard defaults into one
 
 ## Acceptance Criteria
 
-- [ ] Create new module [src/flo/core/render_intent.py](../../../src/flo/core/render_intent.py) with `RenderIntent` dataclass (diagram, views, layout, publication, etc.)
+- [ ] Create new module [src/flo/app/render_intent.py](../../../src/flo/app/render_intent.py) with `RenderIntent` dataclass (diagram, views, layout, publication, etc.)
 - [ ] Implement `RenderIntentResolver` with strict precedence: CLI override > view intent > profile defaults > hard defaults
 - [ ] Extract view-selection logic from compiled metadata into resolver
-- [ ] Wire resolver into [src/flo/core/__init__.py](../../../src/flo/core/__init__.py) execution pipeline before RenderOptions.from_mapping()
+- [ ] Wire resolver into [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) execution pipeline before RenderOptions.from_mapping()
 - [ ] Write unit tests for all precedence cases (CLI override nullifies view, profile fallback, etc.)
 - [ ] Verify existing full test suite still passes
 
@@ -63,6 +63,6 @@ Current option resolution conflates CLI, TOML config, and hard defaults into one
 ## References
 
 - Audit finding #2 (Option Resolution is CLI+TOML, Not Source-View-First)
-- [docs/design/render_intent_schema.md](../../../docs/design/render_intent_schema.md) - precedence spec
-- [src/flo/core/__init__.py#L45](../../../src/flo/core/__init__.py#L45) - execution orchestrator
+- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - precedence spec
+- [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) - execution orchestrator
 - [src/flo/render/options.py](../../../src/flo/render/options.py) - current RenderOptions (target for refactor)

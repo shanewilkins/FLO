@@ -40,7 +40,7 @@ dependencies and public interfaces, rather than speed.
   and relevant documentation.
 - Assess Tach interfaces for cross-package public API enforcement while
   preserving the intent of existing private-import policy checks.
-- Retain `scripts/architecture_boundaries.py` for responsibility checks beyond
+- Retain `scripts/architecture/architecture_boundaries.py` for responsibility checks beyond
   import relationships.
 
 ## Notes

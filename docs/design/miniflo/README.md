@@ -17,17 +17,17 @@ establish a safe migration or reader comprehension.
 From FLO's configured environment, using trusted local inputs only:
 
 ```sh
-.venv/bin/python scripts/miniflo.py docs/design/miniflo/riverside.mini
-.venv/bin/python scripts/miniflo.py docs/design/miniflo/laundry.mini
+.venv/bin/python scripts/experiments/miniflo.py docs/design/miniflo/riverside.mini
+.venv/bin/python scripts/experiments/miniflo.py docs/design/miniflo/laundry.mini
 out="$(mktemp -d)/models"
-.venv/bin/python scripts/miniflo_corpus.py --out "$out"
+.venv/bin/python scripts/experiments/miniflo_corpus.py --out "$out"
 .venv/bin/python -m pytest -n 0 -q tests/unit/test_miniflo_experiment.py
 ```
 
-The [translator](../../../scripts/miniflo_corpus.py) resolves the 3 shared
+The [translator](../../../scripts/experiments/miniflo_corpus.py) resolves the 3 shared
 fragments, uses v0.1 precedence for conflicting descriptions and writes
 self-contained translations of 18 entries. It also saves a reference
-extraction where possible. The [compiler](../../../scripts/miniflo.py)
+extraction where possible. The [compiler](../../../scripts/experiments/miniflo.py)
 receives only the experimental stream. It produces an explicit operational
 model for public FLO validation/export and a separate group index. No
 original graph, edge ordering table or lookup of old evidence is supplied
@@ -109,7 +109,7 @@ defaults while continuing to require explicit analytical selection.
   Keep both. A queue before work and a hold during processing suggest
   different improvements. Both cookies also need parent work, so the
   unchanged stage 6 count cannot measure the value of that distinction.
-  See the [economy tests](../language_economy.md#count-things-separately).
+  See the [economy tests](../language/language_economy.md#count-things-separately).
 - **Parent work.** Both cookie entries share one process fragment. Pure
   grouping removes prep_subprocess and wet_mix_subprocess as work nodes.
   The hierarchy survives, but their operational identities and child links

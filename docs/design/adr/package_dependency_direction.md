@@ -138,6 +138,6 @@ where Import Linter cannot express the transitional boundary clearly.
 
 - `pyproject.toml`
 - `.pre-commit-config.yaml`
-- `docs/design/render_platform_target_architecture.md`
+- `docs/design/renderers/render_platform_target_architecture.md`
 - `docs/design/renderers/boundaries.md`
 - `docs/design/adr/observed_event_mining.md`

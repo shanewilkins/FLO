@@ -35,7 +35,7 @@ github_issue: null
 
 ## Consolidate flo_types.json schema files and resolve drift
 
-Merge duplicate schema files at [schema/flo_types.json](../../../schema/flo_types.json) and [src/flo/schema/flo_types.json](../../../src/flo/schema/flo_types.json), and establish single authoritative location for all typed metadata definitions.
+Merge duplicate schema files at `schema/flo_types.json` and `src/flo/schema/flo_types.json`, and establish single authoritative location for all typed metadata definitions.
 
 ## Why
 
@@ -44,7 +44,7 @@ Schema duplication creates non-deterministic validation behavior. The src copy c
 ## Acceptance Criteria
 
 - [ ] Identify all field differences between root and src copies
-- [ ] Merge into single authoritative location (recommend [schema/flo_types.json](../../../schema/flo_types.json) as root canonical source)
+- [ ] Merge into single authoritative location (recommend `schema/flo_types.json` as root canonical source)
 - [ ] Remove duplicate file and update all imports in codebase
 - [ ] Verify all existing tests pass with consolidated schema
 - [ ] Document schema location convention in contributing guide
@@ -53,10 +53,10 @@ Schema duplication creates non-deterministic validation behavior. The src copy c
 
 - Start by running: `diff -u schema/flo_types.json src/flo/schema/flo_types.json` to enumerate drift
 - Check all imports of flo_types.json across compiler, adapters, and test fixtures
-- Update [src/flo/schema/__init__.py](../../../src/flo/schema/__init__.py) to import from root location
+- Update `src/flo/schema/__init__.py` to import from root location
 - Ensure Pydantic model validation still works across all validator entry points
 
 ## References
 
 - Audit finding #4 (Schema Duplication with Live Drift)
-- [docs/design/render_intent_schema.md](../../../docs/design/render_intent_schema.md) - design doc
+- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - design doc

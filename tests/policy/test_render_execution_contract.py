@@ -23,7 +23,7 @@ def _render_imports(source):
 
 
 def test_golden_render_dependencies_are_only_public_execution_and_options():
-    source = (ROOT / "scripts/build_sppm_baseline_artifacts.py").read_text()
+    source = (ROOT / "scripts/rendering/build_sppm_baseline_artifacts.py").read_text()
     assert _render_imports(source) == {
         "flo.render.render_execution",
         "flo.render.options.RenderOptions",

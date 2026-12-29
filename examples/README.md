@@ -52,7 +52,7 @@ Acquire the matching static files from the FLO build's `flo-browser-assets`
 artifact, or generate them in a FLO checkout by running the vendoring script:
 
 ```bash
-python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
+python scripts/release/vendor_elkjs.py --browser-output .tmp/browser-assets
 ```
 
 The directory contains `elk-worker.min.js`, the ELK license, and a manifest

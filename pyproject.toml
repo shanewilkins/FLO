@@ -219,11 +219,11 @@ process = [
     "flo.process.schema.render_metadata", "flo.process.schema.subprocess_refs",
 ]
 
-[tool.flo_architecture.intermediate_consumers."scripts/architecture_trace.py"]
+[tool.flo_architecture.intermediate_consumers."scripts/architecture/architecture_trace.py"]
 reason = "Instruments production renderer functions to verify stage ownership and call-through."
 modules = ["flo.render.sppm.edge_geometry", "flo.render.sppm.renderer"]
 
-[tool.flo_architecture.intermediate_consumers."scripts/run_sppm_strategy_matrix.py"]
+[tool.flo_architecture.intermediate_consumers."scripts/rendering/run_sppm_strategy_matrix.py"]
 reason = "Compares intermediate ELK strategies and route metrics, rather than producing complete artifacts."
 modules = ["flo.render._diagnostics", "flo.render.layout_core", "flo.render.sppm.layout"]
 

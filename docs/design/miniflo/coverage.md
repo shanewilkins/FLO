@@ -1,7 +1,7 @@
 # Does FLO need a coverage field?
 
 0.5.3 experiment following the [measurement scope trial](measurement_scope.md).
-[Runner](../../../scripts/coverage_experiment.py) · [Results](coverage_results.json) ·
+[Runner](../../../scripts/experiments/coverage_experiment.py) · [Results](coverage_results.json) ·
 [Counterexample tests](../../../tests/unit/test_coverage_experiment.py)
 
 **Defer a general `coverage` keyword.** Keep the question “what work and
@@ -153,7 +153,7 @@ through the existing boundary, profile and evidence machinery.
 Run from FLO with the pinned sibling data and the FLO environment.
 
 ```sh
-.venv/bin/python -m scripts.coverage_experiment ../lss4py | cmp - docs/design/miniflo/coverage_results.json
+.venv/bin/python -m scripts.experiments.coverage_experiment ../lss4py | cmp - docs/design/miniflo/coverage_results.json
 .venv/bin/python -m pytest -n 0 -q tests/unit/test_coverage_experiment.py
 ```
 

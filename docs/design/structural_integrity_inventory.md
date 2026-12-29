@@ -27,7 +27,7 @@ are allocated by this design note.
 Batch 1 implemented on 2026-10-29: G01–G03 now reject duplicate records (E1033),
 transition IDs (E1034) and lane IDs (E1035), including canonical lanes. The tables
 and probes below retain the original audit baseline. Current implementation and
-verification are recorded in the [refactoring plan](structural_integrity_refactoring_plan.md).
+verification are recorded in the [refactoring plan](history/structural_integrity_refactoring_plan.md).
 Batch 2 also closes G04: unspecified lanes use None, explicit empty uses [],
 and E1316 applies to empty declarations. Includes and serialization retain
 presence. Batch 3 closes G07 with NetworkX graph facts and cycle-region

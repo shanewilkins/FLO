@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from scripts.mixed_evidence import Reading, choose, evaluate, simulate
+from scripts.studies.mixed_evidence import Reading, choose, evaluate, simulate
 
 
 def experiment(scenario):

@@ -13,7 +13,7 @@ def test_publish_workflow_requires_architecture_check_before_artifact_upload():
     gate_index = next(
         index
         for index, step in enumerate(steps)
-        if "scripts/architecture_trace.py" in step.get("run", "")
+        if "scripts/architecture/architecture_trace.py" in step.get("run", "")
     )
     smoke_index = next(
         index

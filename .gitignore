@@ -13,7 +13,10 @@ flo.egg-info/
 .roadmap/*.tmp
 .roadmap/*.lock
 
-.roadmap/config.yaml  # Local user configuration (not to be shared)
+# Local user configuration and transient SQLite files
+.roadmap/config.yaml
+.roadmap/db/*.db-shm
+.roadmap/db/*.db-wal
 
 # Coverage output
 .coverage

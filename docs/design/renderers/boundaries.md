@@ -79,7 +79,7 @@ ownership for release acceptance. Diagram-owned policy finalizes geometry before
 SVG emission; neutral engine adapters do not define SPPM rules. CLI, Python,
 golden, and diagnostic consumers use one production orchestration path, with
 stage observation where needed. Existing implementation violations remain open
-in the [validation report](../architecture_validation.md).
+in the [validation report](../architecture_validation/architecture_validation.md).
 
 ## Enforcement
 
@@ -99,7 +99,7 @@ in the [validation report](../architecture_validation.md).
   helpers. Classification must be exhaustive and disjoint. Transitive import
   enforcement prevents support helpers from introducing layout policy into
   emission, including through a newly classified policy module.
-- `uv run lint-imports` and `uv run python scripts/architecture_boundaries.py`
+- `uv run lint-imports` and `uv run python scripts/architecture/architecture_boundaries.py`
   run as unfiltered pre-commit hooks and in CI's all-files hook run. The latter
   needs neither Node nor a rendering engine and now passes after R3b.
   Its SPPM-policy scan covers all neutral layout Python modules, and its call

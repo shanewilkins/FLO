@@ -64,7 +64,7 @@ FLO also accepts the following migration surfaces.
 - The former migration-policy path is retained as a historical redirect;
   current language meaning lives in `docs/specs/core_language.md`.
 - The explanatory taxonomy note remains in
-  `docs/design/language_primitive_taxonomy.md`.
+  `docs/design/language/language_primitive_taxonomy.md`.
 - The implemented normative behavior is now described by
    `docs/specs/core_language.md`, the schema contracts, and the aligned fixture
    corpus.

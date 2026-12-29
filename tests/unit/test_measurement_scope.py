@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from scripts.measurement_scope import (
+from scripts.studies.measurement_scope import (
     LAUNDRY,
     Compiler,
     alias_trial,

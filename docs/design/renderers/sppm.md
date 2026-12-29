@@ -9,7 +9,7 @@ SPPM renderer. Normative SPPM meaning lives in `docs/specs/sppm.md`.
 
 ## Architecture validation and effective clarification
 
-The [validation report](../architecture_validation.md) closes AF-001–003 through
+The [validation report](../architecture_validation/architecture_validation.md) closes AF-001–003 through
 R1–R3b. One production sequence produces engine, routed, and final-scene values;
 SVG consumes the final scene. Clean candidate acceptance remains R4 work. The
 [finalization ADR](../adr/render_layout_finalization.md) records the accepted split.

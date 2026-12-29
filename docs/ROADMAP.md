@@ -16,7 +16,7 @@ its immutable revision, checks, decisions, and artifact identities become the
 starting point for the next release cycle.
 
 The current White Belt candidate has completed R1–R4 and closed AF-001–003.
-The [acceptance record](design/white_belt_candidate_acceptance.md) retains the
+The [acceptance record](design/white_belt/white_belt_candidate_acceptance.md) retains the
 repository-wide review, immutable revisions, clean Linux/macOS installed-wheel
 and browser results, and artifact hashes. The eventual tagged release must pass
 the same policy and record its final distribution identities.
@@ -109,7 +109,7 @@ Determinism is verified with release-blocking regression tests.
 The 2026-10-29 breaking refactor implements first-class measurement profiles,
 explicit presentation/analytical selectors, structured handoff/rework, canonical
 entities and strict source/exchange contracts. The
-[acceptance record](design/book_aligned_contract_refactoring_plan.md) records
+[acceptance record](design/history/book_aligned_contract_refactoring_plan.md) records
 verification. This is local implementation evidence, not a release publication
 or a change to the belt ownership below. Rich detailed-publication projections,
 source writing and broader observed-event/frequency work remain future scope.
@@ -253,7 +253,7 @@ Before 1.0, FLO will document:
   graph and relation validation, timing placement, schema validation, public
   API operations, and canonical exchange. Close silent-discard and unresolved
   reference gaps; require schema checks for API validation and inspection.
-  See [audit evidence](design/white_belt_semantic_audit.md). Renderer promotion
+  See [audit evidence](design/white_belt/white_belt_semantic_audit.md). Renderer promotion
   and installed-consumer acceptance remain separate release work.
 
 - [Implemented] Add final-SVG geometry acceptance independent of the layout
@@ -276,7 +276,7 @@ Before 1.0, FLO will document:
   findings closed and executable responsibility/import/stage gates retained.
 - [Implemented] Stable single-page SPPM promotion, browser glyph/scale/clipping
   measurements, clean Linux/macOS installed-wheel journeys, and book/SVG consumer
-  acceptance. See the [acceptance record](design/white_belt_candidate_acceptance.md).
+  acceptance. See the [acceptance record](design/white_belt/white_belt_candidate_acceptance.md).
 - Select the next release version, verify its final concrete distribution under
   the same architecture/platform gates, record its immutable tag and hashes,
   and publish after review. No new release has been tagged or published.
@@ -373,7 +373,7 @@ architecture gates. A design decision alone cannot satisfy this requirement.
 
 #### 0.5.3: Language decision milestone
 
-Follow the [0.5.3 sprint plan](design/language_decision_053.md) (TR-119).
+Follow the [0.5.3 sprint plan](design/language/language_decision_053.md) (TR-119).
 Budget 4–6 FLO engineering days for the decision. Keep the Chapter 24
 starter on supported syntax while testing the alternatives.
 
@@ -501,7 +501,7 @@ are assessed through the chapter exercises and A3.
 #### Visual scope review and publication acceptance
 
 - [ ] **Decide the additional Yellow Belt visual scope.** Reserve one review
-  day after the language decision. Use the [print and overflow trials](design/language_decision_053.md#renderer-review-after-the-language-decision)
+  day after the language decision. Use the [print and overflow trials](design/language/language_decision_053.md#renderer-review-after-the-language-decision)
   to compare overview, child and inline detail, long maps and branching
   returns. Record whether any required book exercise needs a new visual
   capability and estimate the smallest fix before committing more work.
@@ -543,7 +543,7 @@ are assessed through the chapter exercises and A3.
 The [shared checks](design/adr/process_refinement.md#yellow-belt-continuity-checks)
 are required for FLO at Yellow Belt close. Coordinate with the
 [LSS4PY 0.3 plan](https://github.com/shanewilkins/lss4py/blob/master/docs/plans/v03-yellow-belt.md).
-Retain evidence against the [gap analysis](design/language_gap_analysis.md).
+Retain evidence against the [gap analysis](design/language/language_gap_analysis.md).
 Use the governed book fixture for numerical comparisons and a separate
 mapping for the FLO teaching example.
 

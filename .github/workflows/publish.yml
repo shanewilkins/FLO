@@ -32,10 +32,10 @@ jobs:
       - name: Verify release tag
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: python scripts/check_release_artifacts.py --tag "$RELEASE_TAG"
+        run: python scripts/release/check_release_artifacts.py --tag "$RELEASE_TAG"
 
       - name: Verify vendored ELK runtime
-        run: python scripts/vendor_elkjs.py --browser-output .tmp/browser-assets
+        run: python scripts/release/vendor_elkjs.py --browser-output .tmp/browser-assets
 
       - name: Sync project dependencies
         run: uv sync --locked
@@ -53,35 +53,35 @@ jobs:
           uv build --out-dir dist --sdist
           uv build --out-dir dist --wheel
           uv run twine check --strict dist/*
-          uv run python scripts/check_release_artifacts.py dist/*.whl dist/*.tar.gz
+          uv run python scripts/release/check_release_artifacts.py dist/*.whl dist/*.tar.gz
           uv build dist/*.tar.gz --wheel --out-dir .tmp/sdist-wheel
           uv run twine check --strict .tmp/sdist-wheel/*.whl
-          uv run python scripts/check_release_artifacts.py .tmp/sdist-wheel/*.whl
+          uv run python scripts/release/check_release_artifacts.py .tmp/sdist-wheel/*.whl
 
       - name: Smoke-test sdist-built wheel
         run: |
           python -m venv .tmp/publish-sdist-smoke
           .tmp/publish-sdist-smoke/bin/python -m pip install .tmp/sdist-wheel/*.whl
-          .tmp/publish-sdist-smoke/bin/python scripts/smoke_installed_imports.py
-          PATH="$PWD/.tmp/publish-sdist-smoke/bin" .tmp/publish-sdist-smoke/bin/python scripts/check_wb_journey.py --flo "$PWD/.tmp/publish-sdist-smoke/bin/flo"
+          .tmp/publish-sdist-smoke/bin/python scripts/release/smoke_installed_imports.py
+          PATH="$PWD/.tmp/publish-sdist-smoke/bin" .tmp/publish-sdist-smoke/bin/python scripts/release/check_wb_journey.py --flo "$PWD/.tmp/publish-sdist-smoke/bin/flo"
 
       - name: Smoke-test wheel install
         run: |
           python -m venv .tmp/publish-smoke
           .tmp/publish-smoke/bin/python -m pip install --upgrade pip
           .tmp/publish-smoke/bin/python -m pip install dist/*.whl
-          .tmp/publish-smoke/bin/python scripts/smoke_installed_imports.py
+          .tmp/publish-smoke/bin/python scripts/release/smoke_installed_imports.py
           .tmp/publish-smoke/bin/flo --help
           cd .tmp
           publish-smoke/bin/flo new publish-smoke.flo --name "Publish Smoke"
           publish-smoke/bin/flo validate publish-smoke.flo
           publish-smoke/bin/flo render publish-smoke.flo --diagram sppm --render-to publish-smoke.svg
           test -s publish-smoke.svg
-          PATH="$PWD/publish-smoke/bin" publish-smoke/bin/python ../scripts/check_wb_journey.py --flo "$PWD/publish-smoke/bin/flo"
+          PATH="$PWD/publish-smoke/bin" publish-smoke/bin/python ../scripts/release/check_wb_journey.py --flo "$PWD/publish-smoke/bin/flo"
 
       - name: Check candidate architecture before publication
         run: >-
-          .tmp/publish-smoke/bin/python scripts/architecture_trace.py
+          .tmp/publish-smoke/bin/python scripts/architecture/architecture_trace.py
           --installed-python "$PWD/.tmp/publish-smoke/bin/python"
           --output .tmp/architecture-validation.json --check
 

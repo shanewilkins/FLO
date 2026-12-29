@@ -1,6 +1,6 @@
 # What does a process have to tell its caller?
 
-0.5.3 design experiment. The [compiler](../../../scripts/miniflo.py) and
+0.5.3 design experiment. The [compiler](../../../scripts/experiments/miniflo.py) and
 [checks](../../../tests/unit/test_miniflo_experiment.py) are private trials.
 The [current FLO contract](../../specs/core_language.md) is unchanged.
 
@@ -71,8 +71,8 @@ Run from the FLO root. The first command repeats the original coverage checks.
 The second reports the [boundary results](boundaries.json) separately.
 
 ```sh
-.venv/bin/python scripts/miniflo_corpus.py | cmp - docs/design/miniflo/results.json
-.venv/bin/python scripts/miniflo_corpus.py --boundaries | cmp - docs/design/miniflo/boundaries.json
+.venv/bin/python scripts/experiments/miniflo_corpus.py | cmp - docs/design/miniflo/results.json
+.venv/bin/python scripts/experiments/miniflo_corpus.py --boundaries | cmp - docs/design/miniflo/boundaries.json
 .venv/bin/python -m pytest -q -n 0 tests/unit/test_miniflo_experiment.py
 ```
 

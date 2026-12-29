@@ -45,14 +45,14 @@ Currently, malformed `.render` intent keys in process metadata flow directly to 
 ## Acceptance Criteria
 
 - [ ] Extend [schema/flo_ir.json](../../../schema/flo_ir.json) with typed render-intent subtree (diagram, views, layout hints, etc. per render_intent_schema.md)
-- [ ] Add validator rule in [src/flo/compiler/ir/validate.py](../../../src/flo/compiler/ir/validate.py) to validate process.metadata.render against schema
+- [ ] Add validator rule in [src/flo/process/ir/validate.py](../../../src/flo/process/ir/validate.py) to validate process.metadata.render against schema
 - [ ] Write golden-file tests asserting validation errors for malformed intent (bad diagram type, invalid view name, missing required fields)
 - [ ] Verify all existing valid test fixtures still pass validation
 - [ ] Document render-intent schema in human-readable format adjacent to validation logic
 
 ## Implementation Notes
 
-- Reference render-intent schema from [docs/design/render_intent_schema.md](../../../docs/design/render_intent_schema.md) for structure
+- Reference render-intent schema from [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) for structure
 - Add helper function `validate_render_intent(metadata: dict) -> ValidationError | None`
 - Update `ensure_schema_aligned()` in validate.py to call new render-intent validator
 - Consider validator message quality for common errors (unknown diagram type, duplicate view names)
@@ -60,5 +60,5 @@ Currently, malformed `.render` intent keys in process metadata flow directly to 
 ## References
 
 - Audit finding #1 (No Render Intent Validation)
-- [docs/design/render_intent_schema.md](../../../docs/design/render_intent_schema.md) - design requirements
-- [src/flo/compiler/ir/validate.py#L563](../../../src/flo/compiler/ir/validate.py#L563) - schema validation entry point
+- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - design requirements
+- [src/flo/process/ir/validate.py](../../../src/flo/process/ir/validate.py) - schema validation entry point

@@ -183,7 +183,7 @@ and release gates. Item-level release commitments come from `Target_Release` in
 the normative registers. Generated release views may summarize those rows; the
 roadmap must not become a second manually maintained requirement catalog.
 
-Run `uv run python scripts/check_docs_governance.py --release-view` to produce a
+Run `uv run python scripts/checks/check_docs_governance.py --release-view` to produce a
 deterministic read-only view grouped by release.
 
 ## Change Review

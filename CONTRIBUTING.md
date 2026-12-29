@@ -115,7 +115,7 @@ Automerge is disabled; dependency PRs require green CI and human review,
 especially when units, validation, or diagram geometry may change.
 
 For ELK updates, change `ELKJS_VERSION`, `ELKJS_INTEGRITY`, and `ELKJS_SHA256` in
-`scripts/vendor_elkjs.py`, then run `uv run python scripts/vendor_elkjs.py --fetch`
+`scripts/release/vendor_elkjs.py`, then run `uv run python scripts/release/vendor_elkjs.py --fetch`
 and commit the regenerated files before validation.
 Review golden-artifact differences rather than automatically accepting new
 baselines. Use the standard validation gates above for dependency changes.
@@ -130,14 +130,14 @@ environments and exercised through the installed CLI journey.
 To check archives locally:
 
 ```bash
-uv run python scripts/vendor_elkjs.py
+uv run python scripts/release/vendor_elkjs.py
 ```
 uv build --out-dir dist --sdist
 uv build --out-dir dist --wheel
 uv run twine check --strict dist/*
-uv run python scripts/check_release_artifacts.py dist/*.whl dist/*.tar.gz
+uv run python scripts/release/check_release_artifacts.py dist/*.whl dist/*.tar.gz
 uv build dist/*.tar.gz --wheel --out-dir .tmp/sdist-wheel
-uv run python scripts/check_release_artifacts.py .tmp/sdist-wheel/*.whl
+uv run python scripts/release/check_release_artifacts.py .tmp/sdist-wheel/*.whl
 ```
 
 Use a clean output directory when testing a new candidate; archive globs must not

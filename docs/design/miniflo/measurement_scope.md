@@ -1,7 +1,7 @@
 # What can we still measure after refining Wash & Fold?
 
 0.5.3 experiment for [YB-AC3](../adr/process_refinement.md#yellow-belt-continuity-checks).
-[Runnable probe](../../../scripts/measurement_scope.py) ·
+[Runnable probe](../../../scripts/studies/measurement_scope.py) ·
 [Results and two order traces](measurement_scope.json) ·
 [Tests](../../../tests/unit/test_measurement_scope.py)
 
@@ -129,7 +129,7 @@ Rerun the [partner flat control](../washnfold_control.md#reproduce) first.
 Then run from the FLO root with the pinned sibling checkout.
 
 ```sh
-.venv/bin/python -m scripts.measurement_scope ../lss4py | cmp - docs/design/miniflo/measurement_scope.json
+.venv/bin/python -m scripts.studies.measurement_scope ../lss4py | cmp - docs/design/miniflo/measurement_scope.json
 .venv/bin/python -m pytest -n 0 -q tests/unit/test_measurement_scope.py
 ```
 

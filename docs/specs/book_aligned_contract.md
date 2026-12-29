@@ -6,8 +6,8 @@ This specification records the breaking contract accepted by the
 [book-alignment ADR](../design/adr/book_aligned_language_conventions.md).
 It supersedes the timing, value-classification, handoff/rework, semantic
 metadata, and compatibility terminology in `core_language.md` and
-`static_analysis.md`. The [refactoring plan](../design/book_aligned_contract_refactoring_plan.md) and
-[failure ledger](../design/book_aligned_refactor_failure_ledger.md) record
+`static_analysis.md`. The [refactoring plan](../design/history/book_aligned_contract_refactoring_plan.md) and
+[failure ledger](../design/history/book_aligned_refactor_failure_ledger.md) record
 implementation dispositions and executable acceptance evidence.
 
 This breaking contract ships in package **0.5.0**, superseding published 0.4.3.

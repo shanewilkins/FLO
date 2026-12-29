@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 import yaml
 
-from scripts.coverage_experiment import (
+from scripts.experiments.coverage_experiment import (
     LAUNDRY,
     Compiler,
     exact_cover,

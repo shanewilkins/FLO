@@ -80,6 +80,6 @@ publication, and child-map publication acceptance remain outside this promotion.
   gates. Passing goldens alone does not promote a renderer.
 
 Single-page promotion is supported by the
-[candidate acceptance record](../design/white_belt_candidate_acceptance.md),
+[candidate acceptance record](../design/white_belt/white_belt_candidate_acceptance.md),
 including clean Linux/macOS installed-wheel and browser glyph measurements.
 Broader publication surfaces retain their existing maintained status.

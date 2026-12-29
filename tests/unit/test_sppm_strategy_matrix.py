@@ -7,7 +7,7 @@ from pathlib import Path
 from flo.render._diagnostics import RenderDiagnostic, RenderDiagnosticsReport
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_SCRIPT_PATH = _REPO_ROOT / "scripts" / "run_sppm_strategy_matrix.py"
+_SCRIPT_PATH = _REPO_ROOT / "scripts/rendering" / "run_sppm_strategy_matrix.py"
 
 _spec = importlib.util.spec_from_file_location("sppm_matrix", _SCRIPT_PATH)
 if _spec is None or _spec.loader is None:

@@ -38,6 +38,6 @@ explanation.
 ## Acceptance
 
 The observation passes only when all artifacts are produced in ten minutes or
-less without contributor intervention. `scripts/check_wb_journey.py` is the
+less without contributor intervention. `scripts/release/check_wb_journey.py` is the
 0.4 automated packaging and command rehearsal; it does not substitute for the
 representative-user observation required before 1.0 stable promotion.

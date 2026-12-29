@@ -189,4 +189,4 @@ Subprocess extensions may provide `detail_map_ref` as display text.
 ## Relationship to other documents
 
 See [static analysis](static_analysis.md), [CLI diagnostics](cli_error_contract.md),
-[the manual](../User_Manual.md) and [the refactoring plan](../design/book_aligned_contract_refactoring_plan.md).
+[the manual](../User_Manual.md) and [the refactoring plan](../design/history/book_aligned_contract_refactoring_plan.md).

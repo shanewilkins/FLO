@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 import flo
-from scripts.miniflo import Compiler
+from scripts.experiments.miniflo import Compiler
 
 ROOT = Path(__file__).resolve().parents[2]
 

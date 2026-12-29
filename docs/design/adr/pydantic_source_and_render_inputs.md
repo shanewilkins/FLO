@@ -68,7 +68,7 @@ The original structural migration and its completion evidence describe the
 pre-book-alignment baseline. The later
 [book-aligned contract](../../specs/book_aligned_contract.md) intentionally
 retires several previously preserved shapes. Its
-[plan and failure ledger](../book_aligned_contract_refactoring_plan.md) track
+[plan and failure ledger](../history/book_aligned_contract_refactoring_plan.md) track
 current migration status; the historical pass recorded here does not certify
 that later working-tree refactor.
 

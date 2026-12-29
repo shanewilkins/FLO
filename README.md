@@ -250,4 +250,4 @@ measurement profiles, nested subprocesses use `steps`, connections use
 and metadata placements are rejected rather than translated. See the
 [accepted contract](docs/specs/book_aligned_contract.md),
 [field inventory](docs/specs/book_aligned_fields.md) and
-[refactor acceptance record](docs/design/book_aligned_contract_refactoring_plan.md).
+[refactor acceptance record](docs/design/history/book_aligned_contract_refactoring_plan.md).

@@ -1,6 +1,6 @@
 # Wash & Fold flat analytical control
 
-The [0.5.3 sprint](language_decision_053.md) has a reproducible flat control.
+The [0.5.3 sprint](language/language_decision_053.md) has a reproducible flat control.
 The [machine report](washnfold_control.json) records the mapping, revision,
 projection digest and results. **Producer compatibility remains open.**
 The local FLO 0.5.2 public export matched the frozen 0.5.1 export as parsed
@@ -11,7 +11,7 @@ relabelled. These are checkout tests, not installed-wheel acceptance.
 
 - FLO source at `aed96cace20e100e6e1441049c8bd2816539e416` and
   [LSS4PY fixture 2.1.0](https://github.com/shanewilkins/lss4py/tree/4cc592c6c80b2d15ca7de45627494385e5b3239c/tests/fixtures/ecosystem/book-model).
-  The [script](../../scripts/washnfold_control.py) pins the manifest,
+  The [script](../../scripts/experiments/washnfold_control.py) pins the manifest,
   ingestion profile and example workflow hashes. The manifest identifies the
   book source, activity mapping, export, simulated event log and independent
   prepared order summary. Keep the original projection immutable.
@@ -35,8 +35,8 @@ Run from FLO with bash or zsh.
 ```sh
 set -o pipefail
 partner=$(cd ../lss4py && pwd)
-.venv/bin/python scripts/washnfold_control.py "$partner" --export |
-  "$partner/.venv/bin/python" scripts/washnfold_control.py "$partner" --verify
+.venv/bin/python scripts/experiments/washnfold_control.py "$partner" --export |
+  "$partner/.venv/bin/python" scripts/experiments/washnfold_control.py "$partner" --verify
 ```
 
 The default verifies the frozen baseline and reports candidate support.

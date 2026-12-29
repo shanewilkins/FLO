@@ -70,4 +70,4 @@ Current RenderOptions combines unrelated concerns: diagram type selection, publi
 - Audit finding #5 (RenderOptions is Monolithic Mixed Concern)
 - [src/flo/render/options.py](../../../src/flo/render/options.py) - current monolithic implementation
 - [src/flo/render/options.py#L193-L198](../../../src/flo/render/options.py#L193-L198) - legacy header/footer alias parsing
-- [src/flo/render/_sppm_publication.py](../../../src/flo/render/_sppm_publication.py) - SPPM renderer (will consume SPPMProfile)
+- [src/flo/render/sppm/publication.py](../../../src/flo/render/sppm/publication.py) - SPPM renderer (will consume SPPMProfile)

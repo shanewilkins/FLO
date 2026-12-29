@@ -3,7 +3,7 @@
 Status: accepted
 
 Refines: `render_stack_elk_svg_typst.md` and
-`../render_platform_target_architecture.md`.
+`../renderers/render_platform_target_architecture.md`.
 
 ## Context
 
@@ -59,7 +59,7 @@ It preserves the existing responsibility split rather than granting permission
 for scattered repairs. R1 implements shared execution and R2 restores diagram
 policy ownership, closing AF-003 and AF-002. R3a implements the routed-geometry
 stage before SVG. R3b completes attachments/annotations and closes AF-001.
-Clean-candidate acceptance remains required in [the validation report](../architecture_validation.md).
+Clean-candidate acceptance remains required in [the validation report](../architecture_validation/architecture_validation.md).
 
 Migration must preserve semantic identities, graph meaning, diagnostics, and
 reviewed public output. A stage should move with its tests and ownership checks;

@@ -1,0 +1,176 @@
+{
+  "after_confirming_AB": {
+    "either": {
+      "both_permitted": [
+        true
+      ],
+      "established": [
+        "AB",
+        "BA"
+      ],
+      "possible": [
+        "AB",
+        "BA"
+      ]
+    },
+    "unknown": {
+      "both_permitted": [
+        false,
+        true
+      ],
+      "established": [
+        "AB"
+      ],
+      "possible": [
+        "AB",
+        "BA"
+      ]
+    }
+  },
+  "completion": {
+    "direct": {
+      "can_complete": true,
+      "cycles": [],
+      "must_complete": true,
+      "terminals": [
+        "intake_scope_end"
+      ]
+    },
+    "return": {
+      "can_complete": true,
+      "cycles": [
+        [
+          "review_packet",
+          "packet_complete",
+          "request_documents",
+          "supply_documents",
+          "review_packet"
+        ]
+      ],
+      "must_complete": false,
+      "terminals": [
+        "intake_scope_end"
+      ]
+    }
+  },
+  "inspection": {
+    "required": {
+      "definitions": [
+        "inspect"
+      ],
+      "uses": [
+        "incoming",
+        "outgoing"
+      ]
+    },
+    "waived": {
+      "definitions": [
+        "inspect"
+      ],
+      "uses": [
+        "outgoing"
+      ]
+    }
+  },
+  "order": {
+    "either": {
+      "both_permitted": [
+        true
+      ],
+      "established": [
+        "AB",
+        "BA"
+      ],
+      "possible": [
+        "AB",
+        "BA"
+      ]
+    },
+    "unknown": {
+      "both_permitted": [
+        false,
+        true
+      ],
+      "established": [],
+      "possible": [
+        "AB",
+        "BA"
+      ]
+    }
+  },
+  "reviews": {
+    "changed_assignments": [
+      "finance_check",
+      "technical_check"
+    ],
+    "divided": {
+      "finance_check": [
+        "finance"
+      ],
+      "technical_check": [
+        "technical"
+      ]
+    },
+    "parallel_finishes": [
+      "AB",
+      "BA"
+    ],
+    "parallel_only": [
+      [
+        "A+",
+        "B+",
+        "A-",
+        "B-"
+      ],
+      [
+        "A+",
+        "B+",
+        "B-",
+        "A-"
+      ],
+      [
+        "B+",
+        "A+",
+        "A-",
+        "B-"
+      ],
+      [
+        "B+",
+        "A+",
+        "B-",
+        "A-"
+      ]
+    ],
+    "same_team": true,
+    "serial_finishes": [
+      "AB",
+      "BA"
+    ],
+    "shared": {
+      "finance_check": [
+        "finance",
+        "technical"
+      ],
+      "technical_check": [
+        "finance",
+        "technical"
+      ]
+    },
+    "tasks": [
+      "finance_check",
+      "technical_check"
+    ]
+  },
+  "standards": {
+    "history": [
+      "fold",
+      "inspect",
+      "correct",
+      "notify"
+    ],
+    "satisfies": {
+      "initial_check": true,
+      "repeat_after_correction": false
+    }
+  }
+}

@@ -41,7 +41,7 @@ def _check_source(source: str, filename: str) -> subprocess.CompletedProcess[str
         "src/flo/source/_adapter_normalization.py",
         "src/flo/source/diagnostics.py",
         "tests/unit/test_render_themes.py",
-        "scripts/check_sppm_geometry.py",
+        "scripts/rendering/check_sppm_geometry.py",
     ],
 )
 def test_complexity_limit_applies_without_historical_file_exclusions(

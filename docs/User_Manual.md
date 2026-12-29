@@ -742,13 +742,13 @@ White Belt book asset:
 
 ```bash
 # Build the reviewed SVG at the default reference-output path.
-uv run --locked python scripts/build_white_belt_book_artifact.py
+uv run --locked python scripts/rendering/build_white_belt_book_artifact.py
 
 # Copy it directly into a book checkout.
-uv run --locked python scripts/build_white_belt_book_artifact.py --output /path/to/book/diagrams/washnfold.svg
+uv run --locked python scripts/rendering/build_white_belt_book_artifact.py --output /path/to/book/diagrams/washnfold.svg
 
 # Release/CI check: reject a missing, stale, or manually edited book asset.
-uv run --locked python scripts/build_white_belt_book_artifact.py --check --output /path/to/book/diagrams/washnfold.svg
+uv run --locked python scripts/rendering/build_white_belt_book_artifact.py --check --output /path/to/book/diagrams/washnfold.svg
 ```
 
 The command first regenerates `washnfold_white_belt` and requires it to match
@@ -897,13 +897,13 @@ uv run flo render examples/reference/swimlane.flo \
 Regenerate curated render artifacts for all examples:
 
 ```bash
-uv run python scripts/build_all.py
+uv run python scripts/rendering/build_all.py
 ```
 
 Include intentionally invalid fixtures:
 
 ```bash
-uv run python scripts/build_all.py --include-invalid
+uv run python scripts/rendering/build_all.py --include-invalid
 ```
 
 Output is written under `renders/` with the same relative structure as `examples/`.

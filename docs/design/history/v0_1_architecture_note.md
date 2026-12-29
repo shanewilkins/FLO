@@ -273,7 +273,7 @@ Renderer-specific concerns are isolated in dedicated modules to prevent
 SPPM-specific or swimlane-specific semantics from leaking into shared code.
 See `docs/design/renderers/boundaries.md` for shared-core vs.
 renderer-specific module placement rules. See `docs/design/README.md` for the
-design-vs-spec authority boundary and `docs/design/render_platform_target_architecture.md`
+design-vs-spec authority boundary and `docs/design/renderers/render_platform_target_architecture.md`
 for post-v0.1 backend evolution.
 
 ## 13) v0.1 Metadata Recommendations (Minimal)

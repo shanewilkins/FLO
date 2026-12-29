@@ -1,0 +1,125 @@
+{
+  "models": {
+    "book_check_exits": [
+      "acceptable",
+      "correction_required"
+    ],
+    "equipment": {
+      "added": [],
+      "changed_fields": {},
+      "removed": [],
+      "same_inventory": false,
+      "same_route": true
+    },
+    "extra_inspection": {
+      "added": [
+        "inspect"
+      ],
+      "changed_fields": {},
+      "removed": [],
+      "same_inventory": true,
+      "same_route": false
+    },
+    "inspection_trials": {
+      "blind": 1,
+      "complete": 2,
+      "worlds": 4
+    },
+    "outsourced": {
+      "added": [],
+      "changed_fields": {
+        "dry": [
+          "performed_by"
+        ]
+      },
+      "removed": [],
+      "same_inventory": false,
+      "same_route": true
+    },
+    "references": [
+      [
+        "wash_n_fold",
+        1,
+        [
+          "payment_delivery"
+        ]
+      ],
+      [
+        "wash_n_fold",
+        2,
+        [
+          "send_notification"
+        ]
+      ],
+      [
+        "riverside_current",
+        1,
+        [
+          "issue"
+        ]
+      ],
+      [
+        "riverside_proposed",
+        1,
+        [
+          "issue"
+        ]
+      ]
+    ],
+    "reordered": {
+      "added": [],
+      "changed_fields": {},
+      "removed": [],
+      "same_inventory": true,
+      "same_route": false
+    },
+    "riverside": {
+      "added": [],
+      "changed_fields": {
+        "clarify": [
+          "cycle_time"
+        ],
+        "finance_check": [
+          "cycle_time",
+          "wait_time"
+        ],
+        "intake": [
+          "cycle_time",
+          "wait_time"
+        ],
+        "issue": [
+          "cycle_time",
+          "wait_time"
+        ],
+        "review": [
+          "cycle_time",
+          "wait_time"
+        ],
+        "technical_check": [
+          "cycle_time",
+          "wait_time"
+        ]
+      },
+      "removed": [],
+      "same_inventory": true,
+      "same_route": true
+    }
+  },
+  "observations": {
+    "events": 330,
+    "order_projection": {
+      "dropoff sort_tag wash dry fold_package fold_correction stage_collection send_notification": 5,
+      "dropoff sort_tag wash dry fold_package stage_collection send_notification": 34
+    },
+    "orders_with_check": 0,
+    "sequences": {
+      "dropoff sort_tag wash dry fold_package fold_correction stage_collection send_notification": 1,
+      "dropoff sort_tag wash dry fold_package stage_collection send_notification": 12,
+      "dropoff sort_tag wash wash dry dry fold_package fold_correction stage_collection send_notification": 4,
+      "dropoff sort_tag wash wash dry dry fold_package stage_collection send_notification": 22
+    },
+    "without_correction": {
+      "dropoff sort_tag wash dry fold_package stage_collection send_notification": 39
+    }
+  }
+}

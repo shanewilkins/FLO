@@ -27,8 +27,8 @@ def test_ci_has_macos_wheel_smoke_and_headless_chrome_svg_consumer() -> None:
     assert "runs-on: macos-latest" in workflow
     assert "browser-actions/setup-chrome@" in workflow
     hooks = Path(".pre-commit-config.yaml").read_text(encoding="utf-8")
-    assert "scripts/check_svg_accessibility.py" in hooks
-    assert "scripts/check_sppm_geometry.py" in hooks
+    assert "scripts/checks/check_svg_accessibility.py" in hooks
+    assert "scripts/rendering/check_sppm_geometry.py" in hooks
     assert "pre-commit run --all-files" in workflow
     assert "--headless" in workflow
 
@@ -41,9 +41,11 @@ def test_wheel_smoke_jobs_vendor_elk_before_building() -> None:
     )
 
     for section in sections:
-        vendor_index = section.index("python scripts/vendor_elkjs.py")
+        vendor_index = section.index("python scripts/release/vendor_elkjs.py")
         build_index = section.index("uv build")
         assert vendor_index < build_index
-        assert "scripts/check_wb_journey.py --flo" in section
-        assert "scripts/architecture_trace.py --installed-python" in section
+        assert "scripts/release/check_wb_journey.py --flo" in section
+        assert (
+            "scripts/architecture/architecture_trace.py --installed-python" in section
+        )
         assert "--check" in section

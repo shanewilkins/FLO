@@ -119,6 +119,6 @@ The migration should be incremental.
 
 ## Follow-On Documents
 
-- `docs/design/render_platform_target_architecture.md`
-- `docs/design/render_platform_migration_plan.md`
+- `docs/design/renderers/render_platform_target_architecture.md`
+- `docs/design/renderers/render_platform_migration_plan.md`
 - `docs/design/publication_model.md`

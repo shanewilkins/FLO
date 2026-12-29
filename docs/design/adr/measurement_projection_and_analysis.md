@@ -121,6 +121,6 @@ non-scripted environments.
 
 - `docs/design/adr/measurement_profiles_and_evidence.md`
 - `docs/design/publication_model.md`
-- `docs/design/render_platform_target_architecture.md`
+- `docs/design/renderers/render_platform_target_architecture.md`
 - `docs/specs/sppm.md`
 - `docs/specs/static_analysis.md`

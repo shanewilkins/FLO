@@ -18,7 +18,7 @@ DOCUMENTS = [
     Path("docs/Quickstart.md"),
     Path("docs/User_Manual.md"),
     *sorted(Path("docs/specs").glob("*.md")),
-    Path("docs/design/render_intent_schema.md"),
+    Path("docs/design/renderers/render_intent_schema.md"),
 ]
 
 

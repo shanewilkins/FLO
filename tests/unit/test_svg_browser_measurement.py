@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 SPEC = importlib.util.spec_from_file_location(
-    "svg_browser", Path(__file__).resolve().parents[2] / "scripts/check_svg_browser.py"
+    "svg_browser",
+    Path(__file__).resolve().parents[2] / "scripts/checks/check_svg_browser.py",
 )
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)

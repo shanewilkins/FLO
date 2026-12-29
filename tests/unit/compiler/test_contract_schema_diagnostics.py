@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from flo import api
 from flo.process.contracts import CanonicalProcessContract, MeasurementResult
 from flo.source.models import SourceDocument, SourceShapeError, validate_source_shape
-from scripts import generate_contract_schemas
+from scripts.checks import generate_contract_schemas
 
 
 def _source():
@@ -159,7 +159,7 @@ def test_ci_and_publication_enforce_schema_drift():
     )
     assert (
         hook["entry"]
-        == "uv run --locked python scripts/generate_contract_schemas.py --check"
+        == "uv run --locked python scripts/checks/generate_contract_schemas.py --check"
     )
     for filename in ("ci.yml", "publish.yml"):
         workflow = yaml.safe_load((root / ".github/workflows" / filename).read_text())

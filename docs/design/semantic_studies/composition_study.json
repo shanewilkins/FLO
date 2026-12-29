@@ -1,0 +1,105 @@
+{
+  "branches": {
+    "escapes": {
+      "b": {
+        "diagnostic": "split: a leaves its branch for b. Rejoin at join.",
+        "flat_join_edges": 3
+      },
+      "finish": {
+        "diagnostic": "split: a leaves its branch for finish. Rejoin at join.",
+        "flat_join_edges": 3
+      }
+    },
+    "permutations_preserved": 12,
+    "rebind": {
+      "arms": true,
+      "groups": true,
+      "operational": false,
+      "owners": true
+    }
+  },
+  "laundry": {
+    "separate": {
+      "arms": true,
+      "groups": false,
+      "operational": false,
+      "owners": true
+    },
+    "shared": {
+      "arms": true,
+      "groups": false,
+      "operational": true,
+      "owners": true
+    }
+  },
+  "sequences": {
+    "associate": {
+      "arms": true,
+      "groups": false,
+      "operational": true,
+      "owners": false
+    },
+    "edge_annotation": {
+      "arms": true,
+      "groups": true,
+      "operational": false,
+      "owners": true
+    },
+    "empty": {
+      "arms": true,
+      "groups": true,
+      "operational": true,
+      "owners": true
+    },
+    "ownership": [
+      {
+        "begin": null,
+        "finish": null,
+        "order": null,
+        "pair": "order",
+        "receive": "pair"
+      },
+      {
+        "begin": null,
+        "finish": null,
+        "order": "pair",
+        "pair": null,
+        "receive": "order"
+      }
+    ],
+    "path_laws": {
+      "associative": true,
+      "left_identity": true,
+      "right_identity": true
+    },
+    "reverse_wrappers": {
+      "arms": true,
+      "groups": true,
+      "operational": true,
+      "owners": false
+    }
+  },
+  "substitution": {
+    "inline": {
+      "arms": true,
+      "groups": true,
+      "operational": true,
+      "owners": true
+    },
+    "reachable_internal_cycle": [
+      false,
+      false,
+      true
+    ],
+    "refined": {
+      "arms": true,
+      "groups": false,
+      "operational": false,
+      "owners": false
+    },
+    "same_caller": [
+      true,
+      true
+    ]
+  }
+}

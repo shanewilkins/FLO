@@ -10,7 +10,7 @@ from flo.render.layout_core.rework_geometry import infer_rework_row_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
-    "sppm_final_geometry", ROOT / "scripts/check_sppm_geometry.py"
+    "sppm_final_geometry", ROOT / "scripts/rendering/check_sppm_geometry.py"
 )
 assert SPEC is not None and SPEC.loader is not None
 CHECK = importlib.util.module_from_spec(SPEC)

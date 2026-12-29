@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT_ROOT = ROOT / "scripts"
+SCRIPT_ROOT = ROOT / "scripts/architecture"
 if str(SCRIPT_ROOT) not in sys.path:
     sys.path.insert(0, str(SCRIPT_ROOT))
 
@@ -87,8 +87,8 @@ def test_neutral_policy_scan_includes_new_and_nested_modules(tmp_path):
         (render / "sppm" / name).write_text("")
     policy = render / "layout_core/nested/new_policy.py"
     policy.write_text("def sppm_spacing():\n    return 12\n")
-    scripts = tmp_path / "scripts"
-    scripts.mkdir()
+    scripts = tmp_path / "scripts/rendering"
+    scripts.mkdir(parents=True)
     (scripts / "build_sppm_baseline_artifacts.py").write_text("")
     violations = findings(tmp_path)
     assert [item["id"] for item in violations] == ["AF-002"]

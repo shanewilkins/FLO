@@ -1,6 +1,6 @@
 # Prepare order at two resolutions
 
-Proposed direction for the [0.5.3 decision](language_decision_053.md).
+Proposed direction for the [0.5.3 decision](language/language_decision_053.md).
 Use a **named region** for Yellow Belt. Preserve a boundary that could
 later support a separate definition. Keep an explicit activity for real
 additional work. No production syntax or exchange change is implied.
@@ -100,10 +100,10 @@ With the trusted checkouts described in the [control](washnfold_control.md),
 run from FLO. The output directory must be new.
 
 ```sh
-.venv/bin/python scripts/prepare_order_experiment.py ../lss4py --out "$(mktemp -d)/cases"
+.venv/bin/python scripts/experiments/prepare_order_experiment.py ../lss4py --out "$(mktemp -d)/cases"
 ```
 
-The [probe](../../scripts/prepare_order_experiment.py) verifies the frozen
+The [probe](../../scripts/experiments/prepare_order_experiment.py) verifies the frozen
 export, then tests the original, a changed folding label and a synthetic
 choice inside the correction route. The added direct route carries a
 responsibility handoff. For A, removing just the added parent, links and

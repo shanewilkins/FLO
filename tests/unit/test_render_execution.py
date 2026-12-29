@@ -53,7 +53,7 @@ def test_observer_mutation_cannot_change_production_geometry():
 
 def test_golden_builder_consumes_one_public_execution(monkeypatch, tmp_path):
 
-    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/rendering"))
     import build_sppm_baseline_artifacts as baseline
 
     import flo.render

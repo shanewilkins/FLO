@@ -71,5 +71,5 @@ Those later slices should build on this model rather than adding new renderer-sp
 
 - `docs/design/artifact_taxonomy.md`
 - `docs/design/adr/render_stack_elk_svg_typst.md`
-- `docs/design/render_platform_target_architecture.md`
-- `docs/design/render_platform_migration_plan.md`
+- `docs/design/renderers/render_platform_target_architecture.md`
+- `docs/design/renderers/render_platform_migration_plan.md`

@@ -9,7 +9,7 @@
 - Remove Node.js and npm from builds and CI. The pinned elkjs 0.12.1 bundle,
   worker, and license are committed under `src/flo/render/layout_core/vendor/`,
   so sdists and wheels build from a clean checkout without network access.
-  `scripts/vendor_elkjs.py` verifies them against recorded sha256 digests, and
+  `scripts/release/vendor_elkjs.py` verifies them against recorded sha256 digests, and
   `--fetch` refreshes them for deliberate upgrades. `package.json`,
   `package-lock.json`, and the npm Dependabot ecosystem are removed.
 - Reject render-intent values that the runtime silently coerced or never
@@ -372,7 +372,7 @@
   non-conforming output.
 
 - Enforce schema-shaped IR across the pipeline: added `ensure_schema_aligned`
-  and updated `scripts/validate_ir_schema.py` to fail when examples are not
+  and updated `scripts/checks/validate_ir_schema.py` to fail when examples are not
   schema-aligned.
 
 - Tests and CI updates: refactored tests to rely on the canonical IR output,

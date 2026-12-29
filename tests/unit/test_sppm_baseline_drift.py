@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_SCRIPT_PATH = _REPO_ROOT / "scripts" / "check_sppm_baseline_drift.py"
+_SCRIPT_PATH = _REPO_ROOT / "scripts/rendering" / "check_sppm_baseline_drift.py"
 
 _spec = importlib.util.spec_from_file_location("sppm_baseline_drift", _SCRIPT_PATH)
 if _spec is None or _spec.loader is None:

@@ -9,7 +9,7 @@ series if its endpoints, clock, population and policy remain unchanged.
 
 ## Controlled trial
 
-The [runner](../../../scripts/mixed_evidence.py) holds the refined model
+The [runner](../../../scripts/studies/mixed_evidence.py) holds the refined model
 fixed and checks the [Friday 91 control](../washnfold_control.md). The
 quantity is active processing on the initial fold-and-package attempt,
 including failed attempts. Correction work is separate. The original
@@ -69,7 +69,7 @@ policy's cases and the individual errors. Use the pinned sibling checkout
 from the [measurement scope trial](measurement_scope.md).
 
 ```sh
-.venv/bin/python -m scripts.mixed_evidence ../lss4py | cmp - docs/design/miniflo/mixed_evidence.json
-.venv/bin/python -m scripts.mixed_evidence ../lss4py --cases
+.venv/bin/python -m scripts.studies.mixed_evidence ../lss4py | cmp - docs/design/miniflo/mixed_evidence.json
+.venv/bin/python -m scripts.studies.mixed_evidence ../lss4py --cases
 .venv/bin/python -m pytest -n 0 -q tests/unit/test_mixed_evidence.py
 ```

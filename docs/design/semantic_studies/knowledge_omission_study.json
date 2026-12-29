@@ -1,0 +1,111 @@
+{
+  "orders": 39,
+  "entry_at_last_dry": 39,
+  "WNF-003": {
+    "wash": [
+      [
+        "L1",
+        "25.1",
+        "55.1"
+      ],
+      [
+        "L2",
+        "26.3",
+        "56.3"
+      ]
+    ],
+    "dry": [
+      [
+        "L1",
+        "57.0",
+        "108.5"
+      ],
+      [
+        "L2",
+        "57.6",
+        "109.1"
+      ]
+    ],
+    "fold_entry": "109.1",
+    "mapped_steps": [
+      "dropoff",
+      "sort_tag",
+      "wash",
+      "wash",
+      "dry",
+      "dry",
+      "fold_package",
+      "stage_collection",
+      "send_notification",
+      "fold_correction"
+    ]
+  },
+  "reunion_controls": {
+    "matched_on_time": true,
+    "matched_early": false,
+    "substituted_on_time": false,
+    "substituted_early": false
+  },
+  "claims": [
+    "washed",
+    "dried",
+    "wash_before_dry",
+    "batched",
+    "same_loads",
+    "all_dry_by_entry",
+    "matched_and_ready",
+    "requires_all",
+    "inspected",
+    "failed",
+    "rechecked",
+    "required",
+    "waived",
+    "breach"
+  ],
+  "changes": {
+    "correction_only": {},
+    "wash": {
+      "washed": "yes"
+    },
+    "dry": {
+      "dried": "yes"
+    },
+    "intervals": {
+      "wash_before_dry": "yes"
+    },
+    "load_ids": {
+      "same_loads": "yes"
+    },
+    "fold_entry": {
+      "all_dry_by_entry": "yes",
+      "matched_and_ready": "yes"
+    },
+    "batch_report": {
+      "batched": "yes"
+    },
+    "reunion_rule": {
+      "requires_all": "yes"
+    },
+    "check_witness": {
+      "inspected": "yes"
+    },
+    "result": {
+      "failed": "yes"
+    },
+    "recheck_required": {
+      "required": "yes"
+    },
+    "empty_register": {},
+    "complete_recheck_register_empty": {
+      "rechecked": "no"
+    },
+    "waiver": {
+      "waived": "yes",
+      "breach": "no"
+    },
+    "no_waiver": {
+      "waived": "no",
+      "breach": "yes"
+    }
+  }
+}

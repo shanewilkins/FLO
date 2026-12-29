@@ -19,9 +19,11 @@ duplicate step IDs are rejected, and include order is not an inheritance or
 override mechanism. Retaining that behavior protects readable and deterministic
 composition.
 
-Process-version preservation is also a prerequisite. The canonical schema
-allows `process.version`, but the current compiler projection drops an authored
-version. Variant identity must not be built on that incomplete identity path.
+Process-version preservation is also a prerequisite. [Study I](../semantic_studies/process_identity_study.md)
+confirmed that public JSON export preserves authored `process.version` on
+both laundry and Riverside pairs. Other round trips remain to be checked.
+The study also distinguishes family selection from operational adoption
+and leaves open when a separate stable variant key is necessary.
 
 ## Proposed Decision
 
@@ -154,7 +156,7 @@ Costs and risks:
   telemetry contracts all require coordinated updates
 - artifact naming and batch failure behavior require careful compatibility
   design
-- process-version propagation must be fixed first
+- verify process-version propagation across all supported round trips
 
 ## Requirements Affected
 

@@ -40,4 +40,4 @@ In 0.5.x, `sppm_step_numbering` is one `off/node/edge` mode. The authored
   (`src/flo/render/options.py`) and the SPPM renderer.
 - Replace the single-mode fold in `src/flo/app/render_intent.py` with independent fields.
 - Update the both-keys validation and its test in `tests/unit/test_render_intent_runtime_parity.py`.
-- Update the authored schema and docs in `docs/design/render_intent_schema.md`.
+- Update the authored schema and docs in `docs/design/renderers/render_intent_schema.md`.

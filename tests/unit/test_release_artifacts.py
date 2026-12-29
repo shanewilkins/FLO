@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-_SCRIPT_PATH = Path("scripts/check_release_artifacts.py")
+_SCRIPT_PATH = Path("scripts/release/check_release_artifacts.py")
 _SPEC = importlib.util.spec_from_file_location("check_release_artifacts", _SCRIPT_PATH)
 assert _SPEC is not None
 assert _SPEC.loader is not None
