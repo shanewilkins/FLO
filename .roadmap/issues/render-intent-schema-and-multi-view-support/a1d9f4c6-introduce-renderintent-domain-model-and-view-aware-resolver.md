@@ -63,6 +63,6 @@ Current option resolution conflates CLI, TOML config, and hard defaults into one
 ## References
 
 - Audit finding #2 (Option Resolution is CLI+TOML, Not Source-View-First)
-- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - precedence spec
+- [docs/design/renderers/render_intent_schema.md](../../../docs/engineering/interchange.md#render-intent-schema) - precedence spec
 - [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) - execution orchestrator
 - [src/flo/render/options.py](../../../src/flo/render/options.py) - current RenderOptions (target for refactor)

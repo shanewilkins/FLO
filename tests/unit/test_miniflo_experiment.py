@@ -16,7 +16,7 @@ def test_laundry_preserves_all_operational_facts():
     expected = flo.export((ROOT / "examples/reference/book_washnfold.flo").read_text())
     assert expected.ok and expected.value
     baseline = json.loads(expected.value)
-    compiler = Compiler((ROOT / "docs/design/miniflo/laundry.mini").read_text())
+    compiler = Compiler((ROOT / "scripts/experiments/miniflo/laundry.mini").read_text())
     actual = compiler.export()
     assert compiler.groups["prepare"]["members"] == [
         "fold_package",
@@ -119,12 +119,14 @@ def test_riverside_extracts_without_exposing_the_loop():
         (ROOT / "examples/reference/riverside/ap17-intake.flo").read_text()
     )
     assert expected.ok and expected.value
-    compiler = Compiler((ROOT / "docs/design/miniflo/riverside.mini").read_text())
+    compiler = Compiler(
+        (ROOT / "scripts/experiments/miniflo/riverside.mini").read_text()
+    )
     assert compiler.export() == json.loads(expected.value)
 
 
 def test_nested_inspection_changes_one_response_only():
-    text = (ROOT / "docs/design/miniflo/inspection.mini").read_text()
+    text = (ROOT / "scripts/experiments/miniflo/inspection.mini").read_text()
     model = Compiler(text)
     before = model.export()
     assert model.groups["incoming"]["members"] == [
@@ -166,7 +168,7 @@ def test_nested_inspection_changes_one_response_only():
 
 
 def test_public_results_are_not_recoverable_from_destinations():
-    text = (ROOT / "docs/design/miniflo/laundry.mini").read_text()
+    text = (ROOT / "scripts/experiments/miniflo/laundry.mini").read_text()
     model = Compiler(text)
     results = model.groups["prepare"]["returns"]
     assert results == {
@@ -288,7 +290,7 @@ def test_branch_needs_a_possible_path_back_even_with_a_loop():
 
 
 def test_inline_inspection_nested_in_choice_preserves_identity():
-    text = (ROOT / "docs/design/miniflo/inspection.mini").read_text()
+    text = (ROOT / "scripts/experiments/miniflo/inspection.mini").read_text()
     root, definition = yaml.safe_load_all(text)
     step = root["steps"][1]["outcomes"]["required"][0]
     step.pop("ref")

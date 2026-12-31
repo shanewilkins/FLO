@@ -59,4 +59,4 @@ Schema duplication creates non-deterministic validation behavior. The src copy c
 ## References
 
 - Audit finding #4 (Schema Duplication with Live Drift)
-- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - design doc
+- [docs/design/renderers/render_intent_schema.md](../../../docs/engineering/interchange.md#render-intent-schema) - design doc

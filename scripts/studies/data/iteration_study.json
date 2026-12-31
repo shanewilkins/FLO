@@ -1,0 +1,588 @@
+{
+  "rendered_lines": {
+    "C": 48,
+    "C+": 48,
+    "D": 57
+  },
+  "policy_controls": {
+    "receipt": {
+      "compatible_rules": 1,
+      "orders": 1,
+      "can_overlap": "no",
+      "abc_permitted": "no"
+    },
+    "any": {
+      "compatible_rules": 1,
+      "orders": 6,
+      "can_overlap": "no",
+      "abc_permitted": "yes"
+    },
+    "serial": {
+      "compatible_rules": 7,
+      "orders": 6,
+      "can_overlap": "no",
+      "abc_permitted": "open"
+    },
+    "parallel": {
+      "compatible_rules": 1,
+      "orders": 90,
+      "can_overlap": "yes",
+      "abc_permitted": "yes"
+    },
+    "unknown": {
+      "compatible_rules": 8,
+      "orders": 90,
+      "can_overlap": "open",
+      "abc_permitted": "open"
+    }
+  },
+  "cases": {
+    "laundry": {
+      "claim": "Wash then dry each load. No order between loads. Fold after all are dry.",
+      "forms": {
+        "C": {
+          "additions": [],
+          "source": [
+            "- parallel: clean",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: wash",
+            "  - process: dry"
+          ]
+        },
+        "C+": {
+          "additions": [],
+          "source": [
+            "- parallel: clean",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: wash",
+            "  - process: dry"
+          ]
+        },
+        "D": {
+          "additions": [],
+          "source": [
+            "- for_each: order.loads",
+            "  id: clean",
+            "  mode: parallel",
+            "  steps:",
+            "  - process: wash",
+            "  - process: dry"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 4,
+          "wash_dry_endpoint_orders": 1
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 9,
+          "wash_dry_endpoint_orders": 70
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 12,
+          "wash_dry_endpoint_orders": 34650
+        }
+      }
+    },
+    "synchronized": {
+      "claim": "Wash all loads before any drying. Fold after all are dry.",
+      "forms": {
+        "C": {
+          "additions": [],
+          "source": [
+            "- parallel: washing",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: wash",
+            "- parallel: drying",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: dry"
+          ]
+        },
+        "C+": {
+          "additions": [],
+          "source": [
+            "- parallel: washing",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: wash",
+            "- parallel: drying",
+            "  for_each: order.loads",
+            "  steps:",
+            "  - process: dry"
+          ]
+        },
+        "D": {
+          "additions": [],
+          "source": [
+            "- for_each: order.loads",
+            "  id: washing",
+            "  mode: parallel",
+            "  steps:",
+            "  - process: wash",
+            "- for_each: order.loads",
+            "  id: drying",
+            "  mode: parallel",
+            "  steps:",
+            "  - process: dry"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 4,
+          "wash_dry_endpoint_orders": 1,
+          "same_or_subset": true,
+          "excluded_by_barrier": 0
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 12,
+          "wash_dry_endpoint_orders": 36,
+          "same_or_subset": true,
+          "excluded_by_barrier": 34
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 16,
+          "wash_dry_endpoint_orders": 8100,
+          "same_or_subset": true,
+          "excluded_by_barrier": 26550
+        }
+      }
+    },
+    "invoices": {
+      "claim": "Finish each invoice before starting the next, in receipt order.",
+      "forms": {
+        "C": {
+          "additions": [
+            "sequence",
+            "order: receipt"
+          ],
+          "source": [
+            "- sequence: process_invoices",
+            "  for_each: invoices",
+            "  order: receipt",
+            "  steps:",
+            "  - process: process_invoice"
+          ]
+        },
+        "C+": {
+          "additions": [
+            "order: receipt"
+          ],
+          "source": [
+            "- sequence: process_invoices",
+            "  for_each: invoices",
+            "  order: receipt",
+            "  steps:",
+            "  - process: process_invoice"
+          ]
+        },
+        "D": {
+          "additions": [
+            "order: receipt"
+          ],
+          "source": [
+            "- for_each: invoices",
+            "  id: process_invoices",
+            "  mode: sequential",
+            "  order: receipt",
+            "  steps:",
+            "  - process: process_invoice"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "a"
+          ]
+        },
+        "2": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "ba"
+          ]
+        },
+        "3": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "cba"
+          ]
+        }
+      }
+    },
+    "documents": {
+      "claim": "Review one document at a time. The reviewer may choose any remaining document.",
+      "forms": {
+        "C": {
+          "additions": [
+            "sequence",
+            "order: any"
+          ],
+          "source": [
+            "- sequence: review",
+            "  for_each: documents",
+            "  order: any",
+            "  steps:",
+            "  - process: review_document"
+          ]
+        },
+        "C+": {
+          "additions": [
+            "order: any"
+          ],
+          "source": [
+            "- sequence: review",
+            "  for_each: documents",
+            "  order: any",
+            "  steps:",
+            "  - process: review_document"
+          ]
+        },
+        "D": {
+          "additions": [
+            "order: any"
+          ],
+          "source": [
+            "- for_each: documents",
+            "  id: review",
+            "  mode: sequential",
+            "  order: any",
+            "  steps:",
+            "  - process: review_document"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "choice"
+          ]
+        },
+        "2": {
+          "member_interval_orders_first_stage": 2,
+          "compatible_rules": [
+            "choice"
+          ]
+        },
+        "3": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "choice"
+          ]
+        }
+      }
+    },
+    "departments": {
+      "claim": "Obtain one response per affected department. All are required and may respond independently.",
+      "forms": {
+        "C": {
+          "additions": [],
+          "source": [
+            "- parallel: consult",
+            "  for_each: affected_departments",
+            "  steps:",
+            "  - process: obtain_response"
+          ]
+        },
+        "C+": {
+          "additions": [],
+          "source": [
+            "- parallel: consult",
+            "  for_each: affected_departments",
+            "  steps:",
+            "  - process: obtain_response"
+          ]
+        },
+        "D": {
+          "additions": [],
+          "source": [
+            "- for_each: affected_departments",
+            "  id: consult",
+            "  mode: parallel",
+            "  steps:",
+            "  - process: obtain_response"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 3
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 7
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 9
+        }
+      }
+    },
+    "equipment": {
+      "claim": "Inspect every machine. The shop's rules for overlap and priority are unknown.",
+      "forms": {
+        "C": {
+          "additions": [
+            "unresolved group"
+          ],
+          "source": [
+            "- unresolved: inspection",
+            "  for_each: machines",
+            "  steps:",
+            "  - process: inspect_machine"
+          ]
+        },
+        "C+": {
+          "additions": [
+            "unresolved group"
+          ],
+          "source": [
+            "- unresolved: inspection",
+            "  for_each: machines",
+            "  steps:",
+            "  - process: inspect_machine"
+          ]
+        },
+        "D": {
+          "additions": [
+            "mode: unknown"
+          ],
+          "source": [
+            "- for_each: machines",
+            "  id: inspection",
+            "  mode: unknown",
+            "  steps:",
+            "  - process: inspect_machine"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "a",
+            "choice",
+            "free"
+          ]
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "ab",
+            "ba",
+            "choice",
+            "free"
+          ]
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "abc",
+            "acb",
+            "bac",
+            "bca",
+            "cab",
+            "cba",
+            "choice",
+            "free"
+          ]
+        }
+      }
+    },
+    "damage": {
+      "claim": "Items can be processed independently. Inspect each and repair only damaged items.",
+      "forms": {
+        "C": {
+          "additions": [],
+          "source": [
+            "- parallel: assess",
+            "  for_each: items",
+            "  steps:",
+            "  - decision: inspect",
+            "    outcomes:",
+            "      sound: []",
+            "      damaged:",
+            "      - process: repair"
+          ]
+        },
+        "C+": {
+          "additions": [],
+          "source": [
+            "- parallel: assess",
+            "  for_each: items",
+            "  steps:",
+            "  - decision: inspect",
+            "    outcomes:",
+            "      sound: []",
+            "      damaged:",
+            "      - process: repair"
+          ]
+        },
+        "D": {
+          "additions": [],
+          "source": [
+            "- for_each: items",
+            "  id: assess",
+            "  mode: parallel",
+            "  steps:",
+            "  - decision: inspect",
+            "    outcomes:",
+            "      sound: []",
+            "      damaged:",
+            "      - process: repair"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 5
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 11
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 15
+        }
+      }
+    },
+    "quality": {
+      "claim": "Components can be tested independently. Retest the same component until it passes.",
+      "forms": {
+        "C": {
+          "additions": [],
+          "source": [
+            "- parallel: verify",
+            "  for_each: components",
+            "  steps:",
+            "  - process: test",
+            "  - decision: result",
+            "    outcomes:",
+            "      pass: []",
+            "      fail:",
+            "        target: test"
+          ]
+        },
+        "C+": {
+          "additions": [],
+          "source": [
+            "- parallel: verify",
+            "  for_each: components",
+            "  steps:",
+            "  - process: test",
+            "  - decision: result",
+            "    outcomes:",
+            "      pass: []",
+            "      fail:",
+            "        target: test"
+          ]
+        },
+        "D": {
+          "additions": [],
+          "source": [
+            "- for_each: components",
+            "  id: verify",
+            "  mode: parallel",
+            "  steps:",
+            "  - process: test",
+            "  - decision: result",
+            "    outcomes:",
+            "      pass: []",
+            "      fail:",
+            "        target: test"
+          ]
+        }
+      },
+      "observations": {
+        "1": {
+          "member_interval_orders_first_stage": 1,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 5
+        },
+        "2": {
+          "member_interval_orders_first_stage": 6,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 11
+        },
+        "3": {
+          "member_interval_orders_first_stage": 90,
+          "compatible_rules": [
+            "free"
+          ],
+          "inline_matches_reference": true,
+          "work_edges": 15
+        }
+      }
+    }
+  }
+}

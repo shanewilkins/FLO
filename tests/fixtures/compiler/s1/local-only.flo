@@ -1,0 +1,5 @@
+process: round
+steps:
+  - process: inspect
+  - ref: inspect
+    id: outgoing

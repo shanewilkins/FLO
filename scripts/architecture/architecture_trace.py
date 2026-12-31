@@ -299,12 +299,8 @@ def build_report(installed_python: Path | None = None) -> dict:
     if git is None:
         raise RuntimeError("Git is required to record the candidate revision.")
     architecture_docs = [
-        "docs/design/adr/simplified_package_architecture.md",
-        "docs/design/adr/render_stack_elk_svg_typst.md",
-        "docs/design/renderers/boundaries.md",
-        "docs/design/renderers/sppm.md",
-        "docs/design/renderers/render_platform_target_architecture.md",
-        "docs/design/adr/render_layout_finalization.md",
+        "docs/engineering/architecture.md",
+        "docs/engineering/rendering.md",
     ]
     return {
         "schema_version": 1,
@@ -351,7 +347,7 @@ def build_report(installed_python: Path | None = None) -> dict:
         "architecture_document_digests": {
             name: digest((REPO_ROOT / name).read_bytes()) for name in architecture_docs
         },
-        "findings_source": "docs/design/architecture_validation/architecture_validation.md",
+        "findings_source": "docs/engineering/architecture.md",
     }
 
 

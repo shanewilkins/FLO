@@ -1,6 +1,6 @@
 # Renderer goldens
 
-The [SPPM corpus](../../docs/specs/sppm.md) has its own regeneration workflow.
+The [SPPM corpus](../../docs/engineering/rendering.md#standard-process-procedure-map-sppm) has its own regeneration workflow.
 The commands below regenerate the Yellow Belt swimlane and spaghetti SVGs from
 the root of this repository. Review the rendered SVGs and their diffs before
 updating the checked-in files.

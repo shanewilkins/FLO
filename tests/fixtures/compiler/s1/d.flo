@@ -1,0 +1,8 @@
+process: fulfil_order
+steps:
+  - ref: inspect
+    id: incoming
+  - {ref: inspect, id: outgoing}
+---
+process: inspect
+name: Inspect the order

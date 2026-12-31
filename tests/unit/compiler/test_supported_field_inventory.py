@@ -9,7 +9,7 @@ import pytest
 from flo.process import contracts
 from flo.source import models
 
-INVENTORY = Path("docs/specs/book_aligned_fields.md")
+INVENTORY = Path("docs/user_guide.md")
 BOUNDARIES = [
     models.SourceDocument,
     models.SourceFragment,

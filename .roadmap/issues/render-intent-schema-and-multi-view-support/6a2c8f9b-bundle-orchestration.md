@@ -62,7 +62,7 @@ Current renderer is single-diagram dispatcher ([src/flo/render/__init__.py](../.
 ## References
 
 - Audit finding #3 (No Multi-View Bundle Orchestration)
-- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - multi-view intent spec
+- [docs/design/renderers/render_intent_schema.md](../../../docs/engineering/interchange.md#render-intent-schema) - multi-view intent spec
 - [src/flo/render/__init__.py](../../../src/flo/render/__init__.py) - current single-diagram dispatcher (_DOT_RENDERERS)
 - [src/flo/app/__init__.py](../../../src/flo/app/__init__.py) - execution orchestrator (integration point)
 - Example use case: [examples/reference/chocolate_chip_cookies.flo](../../../examples/reference/chocolate_chip_cookies.flo) (would render SPPM + spaghetti)

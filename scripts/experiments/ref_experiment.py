@@ -10,7 +10,7 @@ import yaml
 from prepare_order_experiment import export
 from washnfold_control import MANIFEST, ROOT, checked, require
 
-EXAMPLES = ROOT / "docs/design/ref_experiment"
+EXAMPLES = ROOT / "scripts/experiments/ref_experiment"
 
 
 def inline(outline, keep):

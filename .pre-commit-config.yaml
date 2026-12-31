@@ -61,11 +61,11 @@ repos:
         pass_filenames: false
         always_run: true
       - id: docs-governance-check
-        name: docs governance
+        name: verify documentation and evidence
         entry: uv run --locked python scripts/checks/check_docs_governance.py --strict
         language: system
         pass_filenames: false
-        files: '^(docs/|examples/|schema/|README\.md$|src/flo/errors\.py$|scripts/checks/check_docs_governance\.py$|pyproject\.toml$|uv\.lock$|\.pre-commit-config\.yaml$)'
+        files: '^(docs/|\.roadmap/issues/|tests/|examples/|schema/|README\.md$|src/flo/errors\.py$|scripts/checks/check_docs_governance\.py$|pyproject\.toml$|uv\.lock$|\.pre-commit-config\.yaml$)'
       - id: contract-schema-check
         name: generated contract schemas
         entry: uv run --locked python scripts/checks/generate_contract_schemas.py --check

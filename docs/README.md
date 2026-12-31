@@ -1,62 +1,61 @@
-# FLO Documentation Map
+# Reading FLO
 
-FLO uses domain-based governance: each type of question has one authoritative
-home. The complete rules are in `GOVERNANCE.md`.
+## Use the released software
 
-## Authority By Question
+Start with the [user guide](user_guide.md) for installation, a first process, commands and the released language reference.
+The [examples](../examples/README.md) run against the released dialect.
+See the [changelog](../CHANGELOG.md) for version history.
 
-| Question | Start here |
-| --- | --- |
-| What must FLO deliver, and by when? | `requirements/` |
-| What does FLO source or a public interface mean? | `specs/` |
-| What serialized shape is valid? | `../schema/` |
-| What safety, privacy, scope, or governance rule applies? | `GOVERNANCE.md` and `policy/` |
-| Why was a durable decision made? | `design/adr/` |
-| How is a component implemented? | `design/` and source code |
-| How does a user accomplish a task? | `Quickstart.md` and `User_Manual.md` |
+## Understand the language
 
-No total document hierarchy applies across these domains. A requirement owns
-scope but does not silently change current semantics; an ADR records rationale
-but does not override a specification; a schema owns serialized structure but
-does not set release priority.
+1. The [manifesto](manifesto.md) describes what FLO owes the people doing the work.
+2. The [white paper](white_paper.md) develops the design through a laundry order and six investigations.
+3. The [language specification](language_specification.md) defines the Yellow Belt rewrite and its first compiler subset, S1.
 
-## Main Document Sets
+The released compiler uses the language in the user guide.
+The rewrite examples are design material.
 
-- `requirements/`: normative user outcomes and cross-cutting technical
-  constraints, including the committed path through 1.0
-- `specs/`: normative current language, CLI, diagram, and interchange meaning
-- `policy/`: durable scope and privacy boundaries
-- `design/adr/`: accepted and superseded durable decisions
-- `design/`: explanatory architecture, implementation strategy, renderer
-  notes, migration plans, and history
-- `../schema/`: machine-readable canonical structural contracts
+## Build FLO
 
-Supporting documents:
+- [Architecture](engineering/architecture.md) covers package responsibilities and dependency rules.
+- [Compiler](engineering/compiler.md) covers validation, diagnostics and analysis.
+- [Rendering](engineering/rendering.md) covers diagram contracts and layout.
+- [Interchange](engineering/interchange.md) covers data exchanged with other tools.
 
-- `Quickstart.md`: shortest end-to-end user path
-- `User_Manual.md`: complete user reference
-- `SUPPORT.md`: supported platforms, runtimes, and trust assumptions
-- `ROADMAP.md`: milestone themes, MVP meaning, and release gates
-- `CHANGELOG.md`: released changes
-- [Migrate to FLO 0.5](howto/migrate_to_0_5.md): breaking source and consumer changes
-- `FLO_Manifesto.md`: product and modeling principles
+See [contributing](../CONTRIBUTING.md) for checks and [issues](../.roadmap/issues/) for delivery work.
 
-## Code and ecosystem reviews
+<details>
+<summary>Implementation decisions and design notes</summary>
 
-Start with the [code and ecosystem review prompt](design/reviews/code_ecosystem_review_prompt.md)
-for engineering and cross-project compatibility. The [release quality gate](design/reviews/release_quality_gate_prompt.md)
-assesses a release candidate. Both use one [shared lens catalog and evidence rules](design/reviews/review_lenses.md).
+**Architecture decisions**
 
-## Placement Rules
+- [Simplified Package Architecture And PM4Py Boundary](engineering/adr/simplified_package_architecture.md)
+- [Observed Events, Discovery, And Conformance](engineering/adr/observed_event_mining.md)
+- [Quantity Validation And Units](engineering/adr/quantity_validation_and_units.md)
+- [Render Stack Direction](engineering/adr/render_stack_elk_svg_typst.md)
+- [FLO-owned layout finalization and SVG consumption](engineering/adr/render_layout_finalization.md)
+- [Render Geometry And Overflow](engineering/adr/render_geometry_overflow.md)
 
-- Put a user outcome or release commitment in the appropriate requirement
-  register.
-- Put language, CLI, diagram, or public-interface meaning in a specification.
-- Put serialized structure in a schema.
-- Put durable safety, privacy, scope, or governance rules in policy.
-- Put decision rationale in an ADR.
-- Put implementation explanation and temporary migration plans in design.
-- Put task-oriented teaching in the Quickstart or reference guide.
+**Design notes**
 
-Working notes stay in `notes/` until their role is clear. Completed plans should
-move to history or point directly to the current contract.
+- [Renderer Architecture Boundaries](engineering/design/boundaries.md)
+- [Render Platform Target Architecture](engineering/design/render_platform_target_architecture.md)
+- [Publication Model](engineering/design/publication_model.md)
+- [Layout To Canvas Boundary Contract (ELK/SVG)](engineering/design/layout_canvas_boundary_contract.md)
+- [Spaghetti Renderer Design](engineering/design/spaghetti.md)
+- [SPPM Renderer Design](engineering/design/sppm.md)
+- [SPPM Publication and Feature Completeness Design](engineering/design/sppm_layout_enhancement.md)
+- [Swimlane Renderer Design](engineering/design/swimlane.md)
+- [Value Stream Renderer Design](engineering/design/value_stream.md)
+
+**Superseded decisions**
+
+- [Package Dependency Direction](engineering/adr/package_dependency_direction.md)
+- [Pydantic Source And Render Inputs](engineering/adr/pydantic_source_and_render_inputs.md)
+- [Canonical IR Metadata And Subprocess Hierarchy](engineering/adr/canonical_ir_metadata_and_subprocess_hierarchy.md)
+
+</details>
+
+## Investigate the design
+
+The [BPM paper outline](research/bpm_paper.md), [formal semantics](research/formal_semantics.md) and [workflow patterns](research/workflow_patterns.md) describe research questions, counterexamples and evidence.

@@ -1,4 +1,4 @@
-"""Check local Markdown links and design artifact paths in the Git checkout."""
+"""Check local Markdown links and artifact paths in the Git checkout."""
 
 import os
 import re
@@ -26,20 +26,20 @@ def missing_links(source: Path, content: str, tracked: set[Path]):
             target = Path(os.path.normpath(source.parent / path))
             if target not in tracked:
                 yield f"{source}:{number}: missing local target {path}"
-        if source.is_relative_to("docs/design") and not source.is_relative_to(
-            "docs/design/history"
-        ):
+        if source.is_relative_to("docs"):
             for artifact in ARTIFACT.findall(line):
-                if artifact.startswith("docs/design/"):
-                    target = Path(artifact)
-                elif source == Path(
-                    "docs/design/README.md"
-                ) and not artifact.startswith("docs/"):
-                    target = source.parent / artifact
-                else:
-                    continue
-                if target not in tracked:
-                    yield f"{source}:{number}: missing design artifact {artifact}"
+                if (
+                    artifact.startswith(
+                        (
+                            "docs/",
+                            "tests/fixtures/",
+                            "scripts/studies/data/",
+                            "scripts/experiments/",
+                        )
+                    )
+                    and Path(artifact) not in tracked
+                ):
+                    yield f"{source}:{number}: missing artifact {artifact}"
 
 
 def main() -> int:

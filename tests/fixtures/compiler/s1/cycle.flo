@@ -1,0 +1,7 @@
+process: clean
+steps:
+  - ref: wash
+---
+process: wash
+steps:
+  - ref: clean

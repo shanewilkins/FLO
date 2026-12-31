@@ -1,0 +1,5 @@
+process: round
+---
+process: inspect
+steps:
+  - ref: inspect

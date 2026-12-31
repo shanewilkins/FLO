@@ -1,0 +1,4 @@
+process: clean
+steps:
+  - process: wash
+  - process: dry

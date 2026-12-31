@@ -15,10 +15,8 @@ from flo.source.models import SourceFragment, SourceStep, validate_source_shape
 
 DOCUMENTS = [
     Path("README.md"),
-    Path("docs/Quickstart.md"),
-    Path("docs/User_Manual.md"),
-    *sorted(Path("docs/specs").glob("*.md")),
-    Path("docs/design/renderers/render_intent_schema.md"),
+    Path("docs/user_guide.md"),
+    *sorted(Path("docs/engineering").glob("*.md")),
 ]
 
 

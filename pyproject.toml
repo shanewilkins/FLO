@@ -26,7 +26,7 @@ dependencies = [
 Homepage = "https://github.com/shanewilkins/FLO"
 Repository = "https://github.com/shanewilkins/FLO"
 Issues = "https://github.com/shanewilkins/FLO/issues"
-Changelog = "https://github.com/shanewilkins/FLO/blob/master/docs/CHANGELOG.md"
+Changelog = "https://github.com/shanewilkins/FLO/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 

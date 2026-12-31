@@ -52,7 +52,7 @@ Currently, malformed `.render` intent keys in process metadata flow directly to 
 
 ## Implementation Notes
 
-- Reference render-intent schema from [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) for structure
+- Reference render-intent schema from [docs/design/renderers/render_intent_schema.md](../../../docs/engineering/interchange.md#render-intent-schema) for structure
 - Add helper function `validate_render_intent(metadata: dict) -> ValidationError | None`
 - Update `ensure_schema_aligned()` in validate.py to call new render-intent validator
 - Consider validator message quality for common errors (unknown diagram type, duplicate view names)
@@ -60,5 +60,5 @@ Currently, malformed `.render` intent keys in process metadata flow directly to 
 ## References
 
 - Audit finding #1 (No Render Intent Validation)
-- [docs/design/renderers/render_intent_schema.md](../../../docs/design/renderers/render_intent_schema.md) - design requirements
+- [docs/design/renderers/render_intent_schema.md](../../../docs/engineering/interchange.md#render-intent-schema) - design requirements
 - [src/flo/process/ir/validate.py](../../../src/flo/process/ir/validate.py) - schema validation entry point

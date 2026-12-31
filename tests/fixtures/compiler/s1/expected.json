@@ -1,0 +1,42 @@
+{
+  "a.flo": {
+    "root": "fulfil_order",
+    "definitions": ["fulfil_order"],
+    "atoms": ["fulfil_order"],
+    "references": []
+  },
+  "c.flo": {
+    "root": "clean",
+    "definitions": ["clean"],
+    "atoms": ["clean/wash", "clean/dry"],
+    "references": []
+  },
+  "d.flo": {
+    "root": "fulfil_order",
+    "definitions": ["fulfil_order", "inspect"],
+    "atoms": ["fulfil_order/incoming", "fulfil_order/outgoing"],
+    "references": [
+      {"path": "fulfil_order/incoming", "target": "inspect", "use": [3, 10], "declaration": [7, 10]},
+      {"path": "fulfil_order/outgoing", "target": "inspect", "use": [5, 11], "declaration": [7, 10]}
+    ]
+  },
+  "shared-body.flo": {
+    "root": "round",
+    "definitions": ["round", "inspect"],
+    "atoms": ["round/incoming/scan", "round/incoming/sign", "round/outgoing/scan", "round/outgoing/sign"],
+    "references": [
+      {"path": "round/incoming", "target": "inspect", "use": [3, 11], "declaration": [6, 10]},
+      {"path": "round/outgoing", "target": "inspect", "use": [4, 11], "declaration": [6, 10]}
+    ]
+  },
+  "local-only.flo": {"error": "UNKNOWN_REF", "at": [4, 10]},
+  "phase-order.flo": {"error": "FORM_INVALID", "at": [6, 8]},
+  "unused-cycle.flo": {"error": "REF_CYCLE", "at": [5, 10]},
+  "ambiguous.flo": {"error": "FORM_INVALID", "at": [4, 5]},
+  "b.flo": {"error": "FORM_INVALID", "at": [2, 8]},
+  "e.flo": {"error": "UNKNOWN_REF", "at": [3, 10]},
+  "duplicate-use.flo": {"error": "DUP_USE", "at": [4, 10], "related": [[3, 10]]},
+  "duplicate-definition.flo": {"error": "DUP_DEF", "at": [3, 10], "related": [[1, 10]]},
+  "cycle.flo": {"error": "REF_CYCLE", "at": [7, 10], "related": [[3, 10]]},
+  "duplicate-key.flo": {"error": "YAML_INVALID", "at": [2, 1], "related": [[1, 1]]}
+}

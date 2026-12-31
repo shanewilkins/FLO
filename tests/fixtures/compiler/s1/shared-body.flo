@@ -1,0 +1,9 @@
+process: round
+steps:
+  - {ref: inspect, id: incoming}
+  - {ref: inspect, id: outgoing}
+---
+process: inspect
+steps:
+  - process: scan
+  - process: sign

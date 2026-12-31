@@ -23,7 +23,7 @@ from scripts.experiments.washnfold_control import (
     require,
 )
 
-LAUNDRY = ROOT / "docs/design/miniflo/laundry.mini"
+LAUNDRY = ROOT / "scripts/experiments/miniflo/laundry.mini"
 TIMES = ["Queue Entry", "Setup Start", "Work Start", "Work End"]
 FOLD = "fold_package"
 

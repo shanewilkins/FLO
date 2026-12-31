@@ -1,0 +1,3 @@
+process: fulfil_order
+steps:
+  - ref: inspect

@@ -1,0 +1,88 @@
+# One row per business statement. Each stage shares its body across three
+# alternative headers. The runner expands these into standalone fragments.
+# C borrows the C+ alternatives outside parallel work. See extension ledger.
+laundry:
+  claim: Wash then dry each load. No order between loads. Fold after all are dry.
+  stages:
+    - C:  {parallel: clean, for_each: order.loads}
+      C+: {parallel: clean, for_each: order.loads}
+      D:  {for_each: order.loads, id: clean, mode: parallel}
+      steps:
+        - process: wash
+        - process: dry
+
+synchronized:
+  claim: Wash all loads before any drying. Fold after all are dry.
+  stages:
+    - C:  {parallel: washing, for_each: order.loads}
+      C+: {parallel: washing, for_each: order.loads}
+      D:  {for_each: order.loads, id: washing, mode: parallel}
+      steps:
+        - process: wash
+    - C:  {parallel: drying, for_each: order.loads}
+      C+: {parallel: drying, for_each: order.loads}
+      D:  {for_each: order.loads, id: drying, mode: parallel}
+      steps:
+        - process: dry
+
+invoices:
+  claim: Finish each invoice before starting the next, in receipt order.
+  stages:
+    - C:  {sequence: process_invoices, for_each: invoices, order: receipt}
+      C+: {sequence: process_invoices, for_each: invoices, order: receipt}
+      D:  {for_each: invoices, id: process_invoices, mode: sequential, order: receipt}
+      steps:
+        - process: process_invoice
+
+documents:
+  claim: Review one document at a time. The reviewer may choose any remaining document.
+  stages:
+    - C:  {sequence: review, for_each: documents, order: any}
+      C+: {sequence: review, for_each: documents, order: any}
+      D:  {for_each: documents, id: review, mode: sequential, order: any}
+      steps:
+        - process: review_document
+
+departments:
+  claim: Obtain one response per affected department. All are required and may respond independently.
+  stages:
+    - C:  {parallel: consult, for_each: affected_departments}
+      C+: {parallel: consult, for_each: affected_departments}
+      D:  {for_each: affected_departments, id: consult, mode: parallel}
+      steps:
+        - process: obtain_response
+
+equipment:
+  claim: Inspect every machine. The shop's rules for overlap and priority are unknown.
+  stages:
+    - C:  {unresolved: inspection, for_each: machines}
+      C+: {unresolved: inspection, for_each: machines}
+      D:  {for_each: machines, id: inspection, mode: unknown}
+      steps:
+        - process: inspect_machine
+
+damage:
+  claim: Items can be processed independently. Inspect each and repair only damaged items.
+  stages:
+    - C:  {parallel: assess, for_each: items}
+      C+: {parallel: assess, for_each: items}
+      D:  {for_each: items, id: assess, mode: parallel}
+      steps:
+        - decision: inspect
+          outcomes:
+            sound: []
+            damaged:
+              - process: repair
+
+quality:
+  claim: Components can be tested independently. Retest the same component until it passes.
+  stages:
+    - C:  {parallel: verify, for_each: components}
+      C+: {parallel: verify, for_each: components}
+      D:  {for_each: components, id: verify, mode: parallel}
+      steps:
+        - process: test
+        - decision: result
+          outcomes:
+            pass: []
+            fail: {target: test}
