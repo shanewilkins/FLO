@@ -1,0 +1,15 @@
+process: prepare
+steps:
+  - process: fold_package
+  - ref: inspect_package
+    outcomes:
+      acceptable: []
+      defective: {repeat: true, rework: {}}
+---
+process: inspect_package
+steps:
+  - decision: check
+    outcomes:
+      inconclusive: {repeat: true}
+      acceptable: {return: acceptable}
+      defective: {return: defective}

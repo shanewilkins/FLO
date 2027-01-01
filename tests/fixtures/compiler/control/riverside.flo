@@ -1,0 +1,20 @@
+process: intake
+steps:
+  - process: receive_order
+  - ref: check_packet
+  - process: administrative_completion
+---
+process: check_packet
+steps:
+  - process: review_packet
+  - decision: packet_complete
+    outcomes:
+      yes: []
+      no:
+        - ref: clarify
+          next: {repeat: true}
+---
+process: clarify
+steps:
+  - process: request_documents
+  - process: supply_documents

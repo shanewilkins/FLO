@@ -1,0 +1,4 @@
+[workspace]
+members = ["crates/*"]
+default-members = ["crates/flo-core", "crates/flo-compiler"]
+resolver = "3"

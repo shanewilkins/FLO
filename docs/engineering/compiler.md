@@ -3,8 +3,109 @@
 The released compiler validates the [source contract](../user_guide.md) before constructing the canonical model.
 Analysis consumes that model.
 
-For the rewrite, start with [S1](../language_specification.md) and its [fixture corpus](../../tests/fixtures/compiler/s1/README.md).
-Keep the resolved definition separate from each use and preserve diagnostic spans.
+## Rewrite pipeline
+
+The [compiler design](adr/semantic_representation.md) defines the target for [S1](../language_specification.md) and later extensions.
+A private operation receives UTF-8 source and a source identifier.
+
+1. Read the stream into located syntax, retaining duplicate keys until checked.
+2. Check source shapes and construct the abstract syntax tree.
+3. Index definitions, bind references and check cycles in specification order.
+4. Produce a checked semantic model with shared definitions and distinct uses.
+5. Derive only the requested projection, starting with the [S1 test observations](../../tests/fixtures/compiler/s1/README.md).
+
+Report failures in deterministic order using stable codes, severity, primary and related spans, structured arguments, explanatory text and optional guidance.
+Use the same diagnostics across Rust, Python and future CLI consumers.
+Keep file selection, output formatting and logging in the host.
+
+## Private boundary queries
+
+The strict S1 entry point continues to check the original subset.
+The next increment adds `compile_revision(file, source, revision)` in Rust.
+The caller supplies a nonempty snapshot identifier and must change it when assigning a new revision.
+No document field or filename is used to guess it.
+A lookup requires both that identifier and a root-qualified use path.
+An unresolved path or stale revision returns no boundary.
+A successful lookup describes a structural use and makes no claim about whether it ran.
+
+For the private Python wheel, the equivalent query uses the following calling convention.
+
+```python
+import json
+from pathlib import Path
+from flo_s1_trial import compile_revision
+
+source = Path("tests/fixtures/compiler/boundaries/manufacture.flo")
+result = compile_revision(source.read_text(), source.name, "factory-v1")
+inspection = json.loads(result.boundary_json("factory-v1", "manufacture/incoming"))
+assert inspection["inputs"][0]["item"]["name"] == "component"
+```
+
+The [manufacturing case](../../tests/fixtures/compiler/boundaries/manufacture.flo) reuses the same inspection definition.
+At each use, the compiler substitutes caller names only for declared input and output roles.
+Each query follows the requested path through shared definitions, carrying resolved names down the path.
+The private findings of the two inspections have different enclosing uses.
+The [laundry case](../../tests/fixtures/compiler/boundaries/prepare.flo) shows how a matching start or end event can be shared down an inline chain.
+A reference starts its own event scope.
+
+The checker summarizes item constraints in dependency order before checking callers.
+It checks explicit sharing after defaulting unbound roles.
+The [collision case](../../tests/fixtures/compiler/boundaries/collision.flo) reports the conflicting outputs and their common target.
+Item declarations can describe material, information, collections and Boolean or categorical properties.
+Property tests, requirement inheritance, runtime visits and cross-revision evidence transfer remain outside this increment.
+The query projection and diagnostic codes are private trial interfaces.
+
+## Private structured control
+
+The [control binder](../../crates/flo-compiler/src/control.rs) resolves each transfer to its enclosing process declaration.
+A handler at a reference belongs to the caller.
+Inside a parallel arm only a nested process can introduce a new return or repeat scope.
+Every branch participates in reference, cycle and binding checks even when a particular trace skips it.
+
+Use `compile_revision` for this increment.
+The [retry fixture](../../tests/fixtures/compiler/control/retry.flo) is the nested inspection example from [the specification](../language_specification.md#when-do-we-fold-the-clothes-again).
+With the private wheel installed, run the following from the repository root.
+
+```python
+import json
+from pathlib import Path
+from flo_s1_trial import compile_revision
+
+source = Path("tests/fixtures/compiler/control/retry.flo")
+model = compile_revision(source.read_text(), source.name, "retry-v1")
+plan = json.loads(model.control_json())
+trace = json.loads(model.trace_json({
+    "prepare/inspect_package/check": ["inconclusive", "defective", "acceptable"]
+}))
+assert trace["status"] == "complete"
+assert [e["path"] for e in trace["events"] if e["kind"] == "repeat"] == [
+    "prepare/inspect_package", "prepare"
+]
+```
+
+The plan lists definitions once in file order.
+A reference targets a zero-based table index.
+The plan preserves decision alternatives separately from handler tables and identifies transfer owners by declaration position.
+Only explicit returns populate a definition’s result list.
+A bare call retains the returned label in the trace.
+An explicit handler table must cover the complete public result set.
+
+The trace is a bounded example of possible behavior under supplied findings.
+It assumes ordinary completion of each atomic step it reaches.
+Missing findings yield `awaiting_finding`, while a finding absent from the decision raises an error.
+Unknown and blocked routes stop without producing a result or completing an arm.
+Each parallel arm has its own ordered event list.
+A single join follows only when all arms finish.
+The trace records previous passes and rework annotations without constructing timestamps or observed visits.
+
+Private path segments `@case:label`, `@result:label` and `@arm:1` distinguish alternatives, caller handlers and one-based arm positions.
+These addresses are internal to the snapshot.
+The trial accepts at least two nonempty arms, an optional named join and empty maps for rework annotations.
+The trace defaults to 1,000 step visits from Python, caps requests at 10,000 and stops beyond 64 nesting levels.
+A `limit` status describes the probe budget and carries no conclusion about the process.
+
+## Released implementation
+
 The remaining sections describe released behavior.
 
 - [Static Analysis](#static-analysis)

@@ -29,6 +29,9 @@ See [contributing](../CONTRIBUTING.md) for checks and [issues](../.roadmap/issue
 
 **Architecture decisions**
 
+- [Rust compiler with a Python API](engineering/adr/rust_compiler.md)
+- [Staged compilation and shared semantic values](engineering/adr/semantic_representation.md)
+
 - [Simplified Package Architecture And PM4Py Boundary](engineering/adr/simplified_package_architecture.md)
 - [Observed Events, Discovery, And Conformance](engineering/adr/observed_event_mining.md)
 - [Quantity Validation And Units](engineering/adr/quantity_validation_and_units.md)

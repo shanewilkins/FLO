@@ -1,0 +1,25 @@
+process: inspect_equipment
+inputs: [machines]
+outputs: [reports, maintenance_requests]
+steps:
+  - for_each: machines
+    as: machine
+    steps:
+      - ref: inspect
+        bindings:
+          item: machine
+      - decision: assess
+        inputs: [report]
+        outcomes:
+          acceptable: []
+          defective:
+            - process: issue_request
+              inputs: [machine, report]
+              outputs: [request]
+    collect:
+      report: reports
+      request: maintenance_requests
+---
+process: inspect
+inputs: [item]
+outputs: [report]

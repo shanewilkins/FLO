@@ -1,0 +1,22 @@
+process: fulfil_order
+unit_of_analysis: customer_order
+start: drop_off
+end: ready
+events:
+  - {id: drop_off, name: Arrive at counter}
+items:
+  - {id: loads, collection_of: load}
+  - {id: load, kind: material}
+steps:
+  - process: receive
+    start: drop_off
+    outputs: [loads]
+  - process: prepare
+    inputs: [loads]
+    outputs: [package]
+    end: ready
+    steps:
+      - process: fold_package
+        inputs: [loads]
+        outputs: [package]
+        end: ready

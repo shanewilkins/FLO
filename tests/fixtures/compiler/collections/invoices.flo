@@ -1,0 +1,14 @@
+process: invoice_batch
+inputs: [shipments]
+outputs: [invoices]
+steps:
+  - for_each: shipments
+    as: shipment
+    steps:
+      - process: invoice_shipment
+        inputs: [shipment]
+        outputs: [invoice]
+    collect:
+      invoice: invoices
+  - process: reconcile
+    inputs: [invoices]

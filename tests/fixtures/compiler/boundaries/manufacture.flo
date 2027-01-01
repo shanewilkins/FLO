@@ -1,0 +1,28 @@
+process: manufacture
+inputs: [component]
+outputs: [assembly, incoming_report, outgoing_report]
+steps:
+  - ref: inspect
+    id: incoming
+    bindings:
+      item: component
+      report: incoming_report
+  - process: assemble
+    inputs: [component]
+    outputs: [assembly]
+  - ref: inspect
+    id: outgoing
+    bindings:
+      item: assembly
+      report: outgoing_report
+---
+process: inspect
+inputs: [item]
+outputs: [report]
+steps:
+  - process: examine
+    inputs: [item]
+    outputs: [findings]
+  - process: write_report
+    inputs: [findings]
+    outputs: [report]

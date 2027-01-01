@@ -2,6 +2,9 @@
 
 Status: accepted
 
+Scope: released Python implementation.
+The [Rust compiler decision](rust_compiler.md) defines the rewrite target and transition.
+
 Supersedes: `package_dependency_direction.md`
 
 Refines: `observed_event_mining.md`

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.10,<2"]
+build-backend = "maturin"
+
+[project]
+name = "flo-s1-trial"
+version = "0.0.0"
+requires-python = ">=3.14"
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "flo_s1_trial._flo_s1"

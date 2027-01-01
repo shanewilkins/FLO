@@ -1,0 +1,12 @@
+process: clean
+steps:
+  - parallel: clean_loads
+    branches:
+      - steps:
+          - process: wash_1
+          - process: dry_1
+      - steps:
+          - process: wash_2
+          - process: dry_2
+    join: {id: loads_reunited}
+  - process: prepare

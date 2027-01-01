@@ -2,7 +2,7 @@
 id: 25e74a10
 title: Yellow Belt compiler readiness
 priority: medium
-status: todo
+status: open
 archived: false
 issue_type: task
 milestone: null
@@ -10,46 +10,28 @@ labels:
 - documentation-migration
 remote_ids: {}
 created: '2026-12-31T00:00:00+00:00'
-updated: '2026-12-31T00:00:00+00:00'
+updated: '2027-01-01T15:15:00+00:00'
 depends_on: []
 blocks: []
 ---
 
 ## Yellow Belt compiler readiness
 
-Review the remaining acceptance criteria against the current implementation.
-The original planning context below records the baseline at migration.
-Adopted language rules take precedence over trial proposals.
-
-
-**Recommendation: begin the S1 prototype.** The [source transition](../../../docs/language_specification.md)
-and [six subsequent decisions](../../../docs/language_specification.md) settle the design questions
-identified in the audit. The [white paper](../../../docs/white_paper.md) explains the
-language. The [design specification](../../../docs/language_specification.md) defines a closed first
-subset in §§1–3 and 9. It does not yet specify every Yellow Belt construct
-to that depth. The released [core](../../../docs/user_guide.md#flo-core-language) still governs
-the public CLI and exchange schema.
+The [Rust compiler decision](../../../docs/engineering/adr/rust_compiler.md) authorizes a private S1 trial.
+The [language specification](../../../docs/language_specification.md) defines the subset in §§1–3 and 9.
 
 ## Before the first implementation change
 
-1. **Separate the baselines.** Keep the documentation and fixture changes in
-   a reviewable checkpoint before replacing production behavior. The historical
-   compiler has a tag, `v0.5.2` (7c66548). The design checkout at 5eb1e9a also
-   includes later dependency and experiment changes. Record the revision and
-   lockfile used for each comparison. Keep the pinned Friday control distinct.
-2. **Review the test oracle.** Have an independent reader derive the expected
-   results of the [14 cases](../../../tests/fixtures/compiler/s1/README.md) before comparing them with
-   [expected.json](../../../tests/fixtures/compiler/s1/expected.json). Check the four accepted streams,
-   ten rejections, phase precedence and positions on multi-document inputs.
-   The [document tests](../../../tests/policy/test_yellow_belt_documents.py)
-   check fixture integrity. They do not run a Yellow Belt compiler.
-3. **Agree on the narrow boundary.** Recommended first entry point: a private
-   operation taking UTF-8 source and a source identifier, yielding either a
-   resolved description or a diagnostic with primary and related spans.
-   Follow the [package architecture](../../../docs/engineering/architecture.md#simplified-package-architecture-and-pm4py-boundary).
-   Keep reading, shape checking and binding in `flo.source`, semantic values
-   in `flo.process`, and filesystem and CLI selection in `flo.app`. No
-   automatic fallback, public dialect switch, renderer or export change.
+1. **Baseline recorded.** Compare the released tag `v0.5.2` with the pre-trial documentation checkpoint `775645f`.
+   Use each revision’s own lockfile.
+   The checkpoint’s `uv.lock` Git blob is `72ae9f48cb7c5a19b5a5eaa38810819cd9a9830b`.
+   Record trial revisions and lockfiles separately from the pinned Friday control.
+2. **Fixture review complete.** Before opening the machine expectations, derive the ordered definition and atomic paths, reference positions, primary failures and related locations from the inputs and rules.
+   The separate derivation matched [all 14 expectations](../../../tests/fixtures/compiler/s1/expected.json) exactly.
+   This was a same-session review, not a second human sign-off.
+   In particular, the later shape error outranks the earlier missing reference, and the unused self-cycle has no related edge.
+3. **Boundary agreed.** Use the [private compiler operation](../../../docs/engineering/compiler.md#rewrite-pipeline) and [workspace boundaries](../../../docs/engineering/architecture.md#rewrite-target).
+   Leave the public CLI, renderer and exchange schema unchanged.
 
 ## First implementation and exit test
 
@@ -72,18 +54,94 @@ size safeguard. Exercise the accepted scalar rules with quoted and plain
 values, prohibited YAML features and line endings. Pin deterministic
 locations on ambiguous inputs before relying on them in editor integrations.
 
-**S1 exit.** Compare all 14 cases against actual compiler results. Verify the
-extra lexical probes and shared-body behavior. Run existing released CLI and
-contract checks unchanged. Keep the result internal until later projections
-can represent the required distinctions. A successful S1 run by itself
-does not establish analytical continuity.
+## Rust feasibility and S1 exit
+
+- [x] Build the Rust library and exercise the reader probes, resource limits, shared bodies and diagnostic locations.
+- [x] Run the same 14 fixtures through Rust and the private PyO3 binding, comparing results and spans with the reviewed expectations.
+- [x] Build mixed wheels with maturin and test clean installs on supported Linux and macOS targets.
+- [x] Demonstrate a browser path with a compiled example and a diagnostic, documenting compatibility with the existing Pyodide integration.
+- [x] Measure startup, compilation time and memory on recorded inputs and environments.
+- [x] Run the released CLI and contract suite unchanged.
+- [x] Review distribution and developer costs before extending the Rust implementation beyond S1.
+
+Keep the trial private.
+Add generated cases, transformations that should preserve meaning and comparisons with the old compiler where meanings coincide.
+S1 success alone does not establish analytical continuity.
+
+## Trial evidence and recommendation
+
+Proceed with Rust for the next private increment.
+The core and compiler have no Python runtime dependency.
+The cost is a native toolchain, per-platform wheel builds and a separate browser adapter.
+Keep the released distribution unchanged until those paths have ongoing coverage.
+
+- Rust tests, clean CPython 3.14 wheel installs on macOS arm64 and Linux aarch64, and headless Chromium each matched all 14 cases.
+- Both wheels passed the two D mutations.
+  Rust also exercised diagnostic ordering, nested references, Unicode, CRLF, closed shapes, disallowed YAML features and resource limits.
+- A 41-definition chain with two uses per level compiled without materializing the 2^40 atomic paths.
+  The separate test projection refused expansion at its path budget.
+- The existing Python suite passed 2,701 tests with seven warnings.
+  No released command or API selects this compiler.
+
+The trial uses saphyr-parser 0.0.6 for start and exclusive end markers.
+The evaluated yaml-rust2 0.13.2 event interface supplies one marker.
+The reader adjusts zero-based columns and interprets core scalars before shape checks.
+Before public use, broaden YAML conformance tests, particularly duplicate non-string keys and malformed input ranges.
+The trial preserves positions, not comments or lossless source text.
+Its 128-container cap and one-million-byte projection budget are private safeguards, separate from the existing one-million-byte input limit.
+
+The WebAssembly module runs directly in a browser.
+The JavaScript host acquires its memory view after allocating the input buffer because allocation can detach the previous view.
+A Pyodide host could call the same JavaScript adapter.
+Loading the native CPython wheel into Pyodide, integrating the renderer and Linux x86-64 distribution remain unverified.
+
+### Measurements
+
+The isolated macOS Python 3.14.7 process took a median 14.1 ms for an empty invocation and 19.8 ms including import and one compilation over 21 fresh processes.
+For 11 batches of 1,000 calls, median time per call on A and the shared body was 2.34 and 7.72 microseconds on macOS and 1.35 and 8.47 microseconds on Linux Python 3.14.11.
+Peak process RSS was approximately 18.5 MiB and 18.3 MiB respectively, including Python.
+These small fixture measurements exclude JSON projection from the timed loop and establish no speedup over the released compiler.
+
+### Reproduction
+
+Run from the repository root using Cargo.lock and an isolated Python 3.14 environment.
+The private wheel uses its own package name to avoid shadowing the released API.
+
+```sh
+cargo test --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
+uv venv --python 3.14 .tmp/s1-check
+uvx maturin build --locked --release -m crates/flo-python/Cargo.toml -i .tmp/s1-check/bin/python
+uv pip install --python .tmp/s1-check/bin/python --find-links target/wheels --no-index flo-s1-trial
+.tmp/s1-check/bin/python -I crates/flo-python/check_wheel.py
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release -p flo-compiler --target wasm32-unknown-unknown
+.tmp/s1-check/bin/python crates/flo-compiler/browser_probe.py
+```
+
+Open the generated `target/s1.html` in Chromium and verify that it reports 14 passes.
+
+## Boundary increment
+
+The [private boundary API](../../../docs/engineering/compiler.md#private-boundary-queries) uses a caller-supplied revision with a qualified path.
+The [Rust checks](../../../crates/flo-compiler/tests/boundaries.rs) cover flat and regrouped Prepare, separate uses of Inspect, nested substitutions, item conflicts, event identity and explicit output sharing.
+The private wheel checks the same three source fixtures alongside the S1 corpus.
+Cross-revision evidence still requires external correspondence and independent verification of the claim.
+
+## Structured control increment
+
+The [private compiler](../../../docs/engineering/compiler.md#private-structured-control) now checks fixed parallel arms, decision findings, procedure results and lexical transfers.
+The [control tests](../../../crates/flo-compiler/tests/control.rs) cover the required two folds and three checks, swapped results, missing handlers, incomplete routes and arm escapes.
+The [Riverside case](../../../tests/fixtures/compiler/control/riverside.flo) repeats review after clarification while retaining one receipt.
+The Python trial wheel exposes the static plan and a bounded trace.
+Review the private grammar, diagnostic codes and result-interface changes before publishing an exchange contract.
 
 ## Before freezing the wider representation
 
 | Next capability | Specification work and discriminating test |
 |---|---|
-| Boundaries, identity and items | Specify how the snapshot and correspondence are encoded. Regroup Prepare order, preserve distinct references and reject an implicit output collision. |
-| Control flow | Close the grammar for decisions, results, repetition and explicit unknown and blocked routes. Compare swapped public returns, an unhandled result, a retry escaping its branch and the Riverside return into a group. |
+| Boundaries, identity and items | Private snapshot queries implemented. Define public correspondence encoding with the exchange contract and check claims before evidence reuse. |
+| Control flow | Implemented for private trials. Verify member-scope escapes with collections and compare public result sets across revisions before release. |
 | Collections | Implement [Option D](../../../docs/language_specification.md). Check generated stage addresses under PATH-01 and invalid field combinations under SELECT-01. Check unknown versus discretionary priority, empty versus unavailable rosters and the one-pass versus two-pass laundry barrier. |
 | Requirements and measurement | Resolve subjects, clocks, provenance and applicable references. Preserve a measured whole without inventing parts. Test the [measurement register](77a16e17-flo-measurement-repairs-and-release-checks.md) against overlap and missing evidence. |
 | Exchange, views and migration | Compare the observations required of each projection. Specify loss diagnostics, artifact versions and one-way mappings before changing the public schemas. Flag ambiguous legacy routes for review. |

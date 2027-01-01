@@ -1,0 +1,7 @@
+process: review
+steps:
+  - ref: inspect
+    bindings: {quality_report: compliance_report}
+---
+process: inspect
+outputs: [quality_report, compliance_report]

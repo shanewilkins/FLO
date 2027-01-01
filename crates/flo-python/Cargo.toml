@@ -1,0 +1,17 @@
+[package]
+name = "flo-python"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde_json = "1"
+flo-core = { path = "../flo-core" }
+flo-compiler = { path = "../flo-compiler" }
+pyo3 = { version = "0.28", features = ["extension-module"] }
+
+[lib]
+name = "_flo_s1"
+crate-type = ["cdylib"]
+test = false
+doctest = false

@@ -7,6 +7,22 @@ The [rendering contract](rendering.md) covers diagram-specific boundaries.
 - [Pydantic Source And Render Inputs](#pydantic-source-and-render-inputs)
 - [Architecture validation: White Belt candidate](#architecture-validation-white-belt-candidate)
 
+## Rewrite target
+
+The [Rust compiler decision](adr/rust_compiler.md) applies to the new implementation.
+The table describes planned boundaries within one Cargo workspace.
+Create each crate when its first consumer needs it.
+
+| Crate | Owns | Workspace dependencies |
+|---|---|---|
+| `flo-core` | Semantic types, shared values and operations independent of YAML and Python | None |
+| `flo-compiler` | Reading, syntax, binding, checking and diagnostics | `flo-core` |
+| `flo-python` | Private PyO3 bindings behind the public Python API | `flo-compiler`, `flo-core` |
+| `flo-cli` | Later native command handling, filesystem access and presentation | `flo-compiler`, `flo-core` |
+
+S1 exercises the first three boundaries.
+The released Python architecture below remains in effect during the trial.
+
 ## Simplified Package Architecture And PM4Py Boundary
 
 Decision record · [Simplified Package Architecture And PM4Py Boundary](adr/simplified_package_architecture.md)

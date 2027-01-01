@@ -1,0 +1,27 @@
+process: fulfil_order
+name: Fulfil an order
+unit_of_analysis: customer_order
+start: drop_off
+end: message_sent
+steps:
+  - process: receive
+    start: drop_off
+  - process: clean
+  - ref: prepare
+    outcomes:
+      acceptable: []
+      corrected: []
+  - process: notify
+    end: message_sent
+---
+process: prepare
+name: Prepare the order for collection
+steps:
+  - process: fold_package
+  - decision: check
+    name: Check the package
+    outcomes:
+      acceptable: {return: acceptable}
+      defective:
+        - process: correct
+          next: {return: corrected}

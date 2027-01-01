@@ -1,0 +1,14 @@
+process: clean
+inputs: [loads]
+outputs: [loads]
+steps:
+  - for_each: loads
+    as: load
+    mode: parallel
+    steps:
+      - process: wash
+        inputs: [load]
+        outputs: [load]
+      - process: dry
+        inputs: [load]
+        outputs: [load]
