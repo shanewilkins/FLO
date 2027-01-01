@@ -10,7 +10,7 @@ flo-conformance = { path = "../flo-conformance" }
 serde_json = "1"
 flo-core = { path = "../flo-core" }
 flo-compiler = { path = "../flo-compiler" }
-pyo3 = { version = "0.28", features = ["extension-module"] }
+pyo3 = { version = "0.29", features = ["extension-module"] }
 
 [lib]
 name = "_flo_s1"
