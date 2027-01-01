@@ -86,6 +86,7 @@ fn summarize<'a>(
         scope.insert(&item.id.value, facts);
     }
     check_steps(&def.steps, defs, summaries, &visible, &mut scope)?;
+    predicates(&i.criteria, &scope, &visible)?;
     let public: HashSet<_> = i
         .inputs
         .iter()
@@ -204,6 +205,9 @@ fn check_steps<'a>(
             _ => {}
         }
     }
+    for step in local_steps(steps) {
+        predicates(&step.criteria, scope, visible)?
+    }
     Ok(())
 }
 fn apply<'a>(
@@ -255,6 +259,43 @@ fn apply<'a>(
                 .entry(&name.value)
                 .or_default()
                 .merge(facts, caller.map_or(site, |n| n.span))?;
+        }
+    }
+    Ok(())
+}
+
+fn predicates(criteria: &Criteria, scope: &Scope<'_>, visible: &Visible<'_>) -> Result<()> {
+    for rule in &criteria.requirements {
+        let condition = if let Some(Condition::Property(p)) = &rule.when {
+            Some(p)
+        } else {
+            None
+        };
+        let test = if let Some(Test::Property { predicate, .. }) = &rule.test {
+            Some(predicate)
+        } else {
+            None
+        };
+        for p in condition.into_iter().chain(test) {
+            let name = p.subject.value.as_str();
+            let prop = scope
+                .get(name)
+                .and_then(|f| f.properties.get(p.property.as_str()).copied())
+                .or_else(|| {
+                    visible
+                        .get(name)
+                        .and_then(|i| i.properties.iter().find(|f| f.id.value == p.property))
+                })
+                .ok_or_else(|| Error::new("UNKNOWN_PROPERTY", p.subject.span))?;
+            p.domain.get_or_init(|| prop.domain.clone());
+            match (&prop.domain, &p.expected) {
+                (Domain::Boolean, Expected::Boolean(_)) => {}
+                (Domain::Category(values), Expected::Category(value)) if values.contains(value) => {
+                }
+                _ => {
+                    return Err(Error::new("PROPERTY_DOMAIN", p.subject.span).related(prop.id.span));
+                }
+            }
         }
     }
     Ok(())

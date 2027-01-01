@@ -1,0 +1,24 @@
+spec_version: '0.1'
+process: {id: service, name: Service, version: 3}
+steps:
+  - {id: arrive, kind: start}
+  - id: pack
+    kind: task
+    name: Pack
+    cycle_time:
+      basis: observed
+      observation_unit: order
+      observation_count: 39
+      primary: median
+      analysis_input: mean
+      results:
+        median: {method: median, value: 12.50, unit: min}
+        mean: {method: mean, value: 16.2, unit: min}
+    changeover_time:
+      basis: observed
+      observation_unit: order
+      observation_count: 39
+      primary: mean
+      results:
+        mean: {method: mean, value: 0, unit: s}
+  - {id: finish, kind: end}

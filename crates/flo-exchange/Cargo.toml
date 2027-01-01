@@ -1,0 +1,11 @@
+[package]
+name = "flo-exchange"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+flo-core = { path = "../flo-core" }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+flo-compiler = { path = "../flo-compiler" }
+flo-conformance = { path = "../flo-conformance" }

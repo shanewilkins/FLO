@@ -3,6 +3,7 @@ use super::{Binding, Definition, DefinitionId, Span, Text};
 
 #[derive(Debug)]
 pub struct Step {
+    pub criteria: Box<super::Criteria>,
     pub action: Action,
     pub next: Option<Transfer>,
 }

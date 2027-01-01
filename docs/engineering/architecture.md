@@ -17,10 +17,15 @@ Create each crate when its first consumer needs it.
 |---|---|---|
 | `flo-core` | Semantic types, shared values and operations independent of YAML and Python | None |
 | `flo-compiler` | Reading, syntax, binding, checking and diagnostics | `flo-core` |
-| `flo-python` | Private PyO3 bindings behind the public Python API | `flo-compiler`, `flo-core` |
+| `flo-conformance` | Histories, visit evidence, conformance checks and bounded witnesses | `flo-core` |
+| `flo-exchange` | Private projections, archives, replay and one-way migration | `flo-core`, `flo-compiler`, `flo-conformance` |
+| `flo-python` | Private PyO3 bindings | `flo-core`, `flo-compiler`, `flo-conformance`, `flo-exchange` |
 | `flo-cli` | Later native command handling, filesystem access and presentation | `flo-compiler`, `flo-core` |
 
-S1 exercises the first three boundaries.
+The first five crates now build in the workspace.
+The conformance tests use the compiler to load fixtures.
+The conformance library has no parser dependency.
+The [history and identity notes](compiler.md#private-histories-and-identity) describe the interface between the semantic model and the checker.
 The released Python architecture below remains in effect during the trial.
 
 ## Simplified Package Architecture And PM4Py Boundary

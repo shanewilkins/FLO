@@ -76,6 +76,17 @@ pub(super) fn stage(n: &Node) -> Result<Syntax> {
     if steps.is_empty() {
         return Err(Error::form(body.span));
     }
+    let mut interface = Box::<Interface>::default();
+    interface.criteria.requirements = receipt_checks
+        .iter()
+        .map(|id| Requirement {
+            id: id.clone(),
+            name: None,
+            description: None,
+            when: None,
+            test: Some(Test::Receipt),
+        })
+        .collect();
     Ok(Syntax {
         tag: "for_each",
         key,
@@ -92,7 +103,7 @@ pub(super) fn stage(n: &Node) -> Result<Syntax> {
         reference: None,
         name: None,
         bindings: vec![],
-        interface: Box::default(),
+        interface,
         routes: None,
         next: None,
         arms: vec![],

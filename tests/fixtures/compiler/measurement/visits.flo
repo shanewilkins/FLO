@@ -1,0 +1,42 @@
+process: shop
+steps:
+  - queue: notification_queue
+    requirements:
+      - id: staging_wait_limit
+        wait_time:
+          clock: operating
+          maximum: {value: 20, unit: min}
+  - decision: check
+    performed_by: [attendant]
+    requirements:
+      - id: authorized_inspector
+        performed_by: [supervisor]
+    outcomes:
+      acceptable: []
+      defective:
+        - process: correct
+  - process: fold_package
+    name: Fold and package the order
+    performed_by: [attendant]
+    processing_time:
+      basis: simulated
+      clock: operating
+      observation_count: 39
+      observation_unit: customer_order
+      cohort: Friday 91
+      results:
+        mean: {value: 16.2, unit: min}
+    setup_time:
+      basis: simulated
+      clock: operating
+      observation_count: 39
+      observation_unit: customer_order
+      cohort: Friday 91
+      results:
+        mean: {value: 0.5, unit: min}
+    requirements:
+      - id: cap
+        processing_time: {clock: operating, maximum: {value: 774, unit: s}}
+    steps:
+      - process: fold
+      - process: package

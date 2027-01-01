@@ -52,7 +52,7 @@ The checker summarizes item constraints in dependency order before checking call
 It checks explicit sharing after defaulting unbound roles.
 The [collision case](../../tests/fixtures/compiler/boundaries/collision.flo) reports the conflicting outputs and their common target.
 Item declarations can describe material, information, collections and Boolean or categorical properties.
-Property tests, requirement inheritance, runtime visits and cross-revision evidence transfer remain outside this increment.
+The [visit checker](#private-requirements-and-measurement) resolves property tests and inherited requirements against the selected use.
 The query projection and diagnostic codes are private trial interfaces.
 
 ## Private structured control
@@ -103,6 +103,234 @@ These addresses are internal to the snapshot.
 The trial accepts at least two nonempty arms, an optional named join and empty maps for rework annotations.
 The trace defaults to 1,000 step visits from Python, caps requests at 10,000 and stops beyond 64 nesting levels.
 A `limit` status describes the probe budget and carries no conclusion about the process.
+
+## Private collection stages
+
+A `for_each` stage stores one body and a policy.
+The compiled plan exposes the stage key, source collection, optional member alias, mode, order, collection bindings and selection requirements.
+An omitted ID produces an internal key such as `@each[1]`, numbered among collection stages in that sequence.
+Use explicit IDs for durable references.
+A member identity belongs to a visit and never becomes part of the structural address.
+
+The [one-pass laundry example](../../tests/fixtures/compiler/collections/one-pass.flo) allows each load to dry after its own wash.
+The [two-pass example](../../tests/fixtures/compiler/collections/two-pass.flo) requires every wash to finish before drying begins.
+The second stage can reuse the roster established by the first.
+Both arrangements have an all-member completion barrier.
+A retry inside an individual member’s nested process stays local to that member.
+
+### Supplying a roster
+
+Pass the private wheel a JSON string through the keyword-only `stages` argument of `trace_json`.
+Each qualified stage path maps to a list of visits consumed in occurrence order.
+A visit accepts a roster of unique string identifiers, optional receipt ranking and selection lists, and a map of member records.
+The [invoice example](../../tests/fixtures/compiler/collections/invoices.flo) illustrates two shipments covered by one invoice.
+
+```python
+import json
+from pathlib import Path
+from flo_s1_trial import compile_revision
+
+source = Path("tests/fixtures/compiler/collections/invoices.flo")
+model = compile_revision(source.read_text(), source.name, "batch-v1")
+visit = {
+    "roster": ["S1", "S2"],
+    "members": {
+        "S1": {"outputs": {"invoice": "I1"}},
+        "S2": {"outputs": {"invoice": "I1"}},
+    },
+}
+stages = {"invoice_batch/@each[1]": [visit]}
+trace = json.loads(model.trace_json({}, stages=json.dumps(stages)))
+batch = trace["events"][0]
+assert len(batch["associations"]) == 2
+assert batch["collections"]["invoices"] == {"known": ["I1"], "complete": True}
+```
+
+An explicit empty roster completes immediately.
+Without a supplied or previously established roster the probe reports `awaiting_roster`.
+Member records can supply `findings` by decision path relative to the stage, `outputs` by caller-visible role and nested `stages` by qualified path.
+For the [inspection example](../../tests/fixtures/compiler/collections/inspection.flo), a member finding of `{"assess": ["acceptable"]}` skips request production.
+A defective finding reaches request production even when the request identity is unavailable.
+The trace records the route’s predicted production separately from supplied identity evidence.
+A batch with unidentified outputs exposes known identities and marks membership incomplete.
+
+### Selection and completion
+
+Roster order alone establishes no priority.
+For multiple sequential visits supply a full `selection` permutation, or the business ranking in `receipt` when the stage declares receipt order.
+The probe waits for missing selection or receipt information.
+Sequential work stops at the first unfinished member.
+Parallel and unknown modes preserve separate member logs without asserting a timeline.
+Omitted mode stays unknown.
+Only `order: any` explicitly grants discretion.
+
+The private checker supports stage requirements with an ID and `selection_order: receipt`.
+It compares the witness selection with the supplied ranking without changing the declared policy.
+This narrow check assumes the requirement applies to the completed stage.
+Use the separate visit checker for an external applicability decision.
+
+## Private histories and identity
+
+The [semantic identities](../../crates/flo-core/src/identity.rs) distinguish a definition key from a use of that definition in a revision.
+A definition table index is local to one compilation.
+The readable path accepted at the input boundary becomes a sequence of typed keys, stages, decision cases, result handlers and parallel arms.
+The [history](../../crates/flo-conformance/src/history.rs) records one run at one revision.
+Visit IDs are unique within that run.
+Each occurrence points to its enclosing visit and identifies the enclosing pass.
+A repeated body starts another pass of the same process visit.
+A stage has a separate child visit for each member, with the same stage path and a distinct member identity.
+Member visits retain collected outputs, including whether the work produced the output and whether its identity was observed.
+
+The bounded witness assigns local visit IDs and defaults the run ID to `witness`.
+Supply a distinct run ID before combining observations from different traces.
+Physical row order and generated visit numbers imply no temporal ordering.
+Parallel arms receive independent copies of the environment at the split.
+Only a completed join merges outputs and compatible roster changes.
+The [regression cases](../../crates/flo-conformance/tests/history.rs) swap arm order, follow nested retries and check two members at the same use.
+
+The private wheel exposes the history inside a trace.
+Pass the history to `export_history_json` for a separate `flo.history/1` artifact.
+A check against that artifact resolves each record by visit ID and rejects conflicting revision, run or path claims.
+Use a member's work visit to assess a work requirement and its enclosing stage visit for a selection rule.
+
+```python
+import json
+from flo_s1_trial import compile_revision
+
+model = compile_revision("process: pack", "pack.flo", "r1")
+trace = json.loads(model.trace_json({}, run="order-17"))
+history = trace["history"]
+archive = model.export_history_json(json.dumps(history))
+record = {"visit": history["visits"][0]["id"]}
+reports = json.loads(model.check_history_json(archive, json.dumps([record])))
+assert reports[0]["run"] == "order-17"
+```
+
+Validation checks identities, containment, declared results, member and roster consistency, and collection associations.
+An incomplete history can still contain valid observations.
+Structural validation alone cannot establish that all required work occurred.
+
+## Private requirements and measurement
+
+The [Rust checker](../../crates/flo-conformance/src/evidence.rs) accepts one visit at a time through `check(&model, evidence)`.
+The private wheel exposes the same operation through `compilation.check_json(json.dumps(evidence))`.
+The [wheel smoke test](../../crates/flo-python/check_wheel.py) supplies a complete example for the [Friday promise](../../tests/fixtures/compiler/measurement/friday.flo).
+The report groups findings by revision, path, run and visit and retains the submitted records and assumptions.
+A stale revision or unknown path fails the query.
+A missing external scope leaves applicability unknown.
+Repeated visits require separate evidence.
+
+Supply the external basis, unit, purpose, period and applicability decision under `scope`.
+A rule attached at a call runs alongside inherited rules.
+Each finding includes the declaration position and any resolved property keys and binding locations.
+For example, `facts` can contain `"at_end:fulfil_order/customer_order.ready": [false]`.
+Each entry in the array represents an exact observation.
+Use `when` for the observation that selects the case and `at_start` or `at_end` for a boundary observation.
+For roles, equipment and locations each observation is a complete list of IDs.
+Receipt checks take complete member sequences under `receipt` and `selection`.
+List deferred rule IDs in `deferred`.
+A finding never changes control flow.
+
+Each timeline supplies a source, a single operating or elapsed clock, a unit and arrays of exact readings.
+The caller maps raw event names to the visit's start, end, queue entry, setup start, work start and work end.
+Use `setup_absent: true` only with positive evidence.
+For an outstanding completion, supply `awaiting_end: true` and a `now` reading.
+The calendar identifies the site, zone, local start date, mapping and local cutoffs expressed on that timeline.
+List cutoffs that fall inside a closure under `ambiguous` so an equal reading leaves the result unknown.
+Calendar conversion remains external.
+
+The trial accepts nonnegative decimal seconds, minutes or hours (`s`, `min`, `h`) with up to six fractional digits and reports individual intervals in integer microseconds.
+Optional `parts` pairs name start and stop readings for a proposed decomposition.
+The checker verifies contiguous coverage against the parent endpoints without adding parts to the parent.
+The [shop example](../../tests/fixtures/compiler/measurement/visits.flo) keeps simulated means on the measured process when its steps are visible.
+The [acceptance tests](../../crates/flo-conformance/tests/measurement.rs) exercise the seven findings, clock ambiguity, item substitution and independent visit checks.
+The evidence encoding is private.
+Public exchange, legacy migration and statistical estimation remain separate work.
+
+## Private exchange and projections
+
+The [exchange module](../../crates/flo-exchange/src/exchange.rs) provides four private artifact types.
+Each carries a language edition, compiler version, schema identifier and author-supplied target revision.
+The compiler version currently identifies the unreleased workspace package.
+These trial formats can change before publication.
+
+A `flo.snapshot/2` stores the original source, a structured definition table and the checked reports for the supplied visits.
+References use definition names, with the root identified separately.
+Generated addresses remain local to the given revision.
+Definitions retain ordered steps, interfaces, declared properties, bindings, results, transfers, collection policies, requirements and observation profiles.
+A group with a body contributes no additional work occurrence.
+
+Restoration recompiles the embedded source and checks every visit again.
+It rejects incompatible versions, duplicate occasions and differences between derived fields and replay.
+This tests consistency with the supplied inputs.
+It does not authenticate the author, prove an adoption decision or establish correspondence across revisions.
+The snapshot contains source and evidence in full.
+Share it only with consumers entitled to both.
+
+A `flo.view/2` describes the requested projection, the distinctions it preserves and its omissions.
+
+| View | Preserved observations | Limits |
+|---|---|---|
+| `structure` | Shared definitions, ordered bodies, handlers, member barriers, binding rules and profiles | No visit evidence |
+| `precedence` | Ordered work and queue paths with immediate precedence edges | Declines alternatives, named results, explicit transfers, parallelism, member scopes and excessive expansion |
+| `measurements` | Checked visits with rule origins, clocks, assumptions, observations and interval coverage | No inferred visits or control graph |
+
+On refusal the precedence view returns a `PROJECTION_LOSS` entry with the path, source location and reason and omits the graph.
+A flat chain cannot distinguish an all-member barrier from the order of work on one member.
+The [projection tests](../../crates/flo-exchange/tests/exchange.rs) cover all four comparisons in [LOWER-01](../language_specification.md#9-compiler-output-and-tests).
+The released canonical graph remains a separate contract.
+
+The private wheel can restore an archive and query it without compiling again for each view.
+
+```python
+import json
+from pathlib import Path
+from flo_s1_trial import compile_revision, restore_json
+
+source = Path("tests/fixtures/compiler/collections/two-pass.flo")
+compiled = compile_revision(source.read_text(), source.name, "laundry-v1")
+snapshot = compiled.export_json()
+restored = restore_json(snapshot)
+plan = json.loads(restored.project_json("structure"))
+assert len(plan["data"]["definitions"][0]["steps"]) == 2
+assert json.loads(restored.project_json("precedence"))["losses"]
+```
+
+Pass a JSON array of visit inputs to `export_json` to include the corresponding reports.
+The restored model uses these visits by default for re-export and the measurements view.
+An explicit array replaces that selection.
+
+## Private one-way migration
+
+The [migration utility](../../crates/flo-exchange/src/bin/flo-migrate.rs) reads the released compiler's 0.5 meanings and requires source `spec_version: '0.1'`.
+The ordinary compiler never invokes the utility.
+Run it from the repository root with a target revision and the legacy filename.
+
+```sh
+cargo run --locked --bin flo-migrate -- 0.5 v1 examples/yb/linear.flo
+```
+
+The command writes a `flo.migration/2` report to standard output and leaves the input untouched.
+Exit status 0 means the generated source compiled and appears in `snapshot.source`.
+Status 2 means review is required and no snapshot was emitted.
+Status 1 means invalid input or invocation.
+The private wheel exposes the same operation as `migrate_json(source, file, release, revision, contexts=None)`.
+
+The [converter](../../crates/flo-exchange/src/migration.rs) handles a single implicit linear sequence with start and end events, tasks and queues.
+Explicit routes, uncertain work kinds, includes, unresolved measurement references and unsupported fields require review.
+The tool retains the original source, original process version, mapped profiles, selectors and supplied contexts in the report.
+Restore the whole successful report to replay migration and keep that provenance on re-export.
+Restoring just the embedded snapshot selects the generated process and its evidence.
+
+Legacy `cycle_time` becomes processing time and `changeover_time` becomes setup time.
+Wait and lead retain their names.
+Supply the clock and any missing cohort for each measured subject in the optional fourth command argument, a JSON file.
+For the [timed migration fixture](../../tests/fixtures/compiler/exchange/timed.flo) the keys are `service/pack.processing_time` and `service/pack.setup_time`.
+Each value could be `{"clock":"operating","cohort":"Friday"}` if established by the evidence.
+A conflicting cohort, unresolved selector or unsupported statistical method blocks conversion.
+The converter preserves authored profile details and zero values and normalizes the unit aliases `m` and `hr` to `min` and `h` in generated source.
+The profile metadata remains available in the migration report for downstream consumers.
+Public schema publication and LSS4PY interoperability checks remain release work.
 
 ## Released implementation
 

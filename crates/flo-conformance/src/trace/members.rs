@@ -39,7 +39,7 @@ struct Collection {
     identities: BTreeSet<String>,
     unidentified: bool,
 }
-impl<'a> Witness<'a> {
+impl<'a> Witness<'a, '_> {
     fn roster(
         &self,
         stage: &CollectionStage,
@@ -89,12 +89,27 @@ impl<'a> Witness<'a> {
             .get_mut(path)
             .and_then(VecDeque::pop_front)
             .unwrap_or_default();
-        let mut event = json!({"kind":"for_each","path":path,"source":stage.source.value,"mode":stage.mode.label(),"order":stage.order.map(Order::label)});
+        let mut event = json!({"kind":"for_each","visit":self.records.current(),"path":path,"source":stage.source.value,"mode":stage.mode.label(),"order":stage.order.map(Order::label)});
         let Some(roster) = self.roster(stage, &visit)? else {
             event["status"] = json!("awaiting_roster");
             events.push(event);
             return Ok(Flow::Stop("awaiting_roster"));
         };
+        self.records.active().roster = Some(
+            roster
+                .iter()
+                .cloned()
+                .map(MemberId::new)
+                .collect::<Result<_, _>>()?,
+        );
+        let identities = |order: &Vec<String>| {
+            order
+                .iter()
+                .cloned()
+                .map(MemberId::new)
+                .collect::<Result<Vec<_>, _>>()
+        };
+        self.records.active().receipt = visit.receipt.as_ref().map(identities).transpose()?;
         event["roster"] = json!(roster);
         let size = roster.len();
         self.rosters
@@ -116,6 +131,7 @@ impl<'a> Witness<'a> {
         }
         let order = selected.unwrap_or(&roster);
         if stage.mode == Mode::Sequential || selected.is_some() {
+            self.records.active().selection = Some(identities(order)?);
             event["selection"] = json!(order)
         }
         let mut logs = BTreeMap::new();
@@ -138,7 +154,9 @@ impl<'a> Witness<'a> {
             {
                 return Err(format!("unrecognized collected output {id}/{unused}"));
             }
+            let visit_id = self.records.enter(path, Some(MemberId::new(id.clone())?))?;
             let mut member = Witness {
+                records: self.records,
                 model: self.model,
                 remaining: self.remaining,
                 stages: input.stages,
@@ -153,12 +171,13 @@ impl<'a> Witness<'a> {
             let mut log = vec![];
             let state = member.sequence(steps, owner, path, &mut log, depth + 1)?;
             self.remaining = member.remaining;
-            let mut record = json!({"events":log,"status":state.status()});
+            let mut record = json!({"visit":visit_id,"events":log,"status":state.status()});
             if let Some(alias) = &stage.member {
                 record["binding"] = json!({alias.value.clone():id});
             }
             logs.insert(id, record);
             if let Flow::Stop(reason) = state {
+                member.records.leave();
                 stops.push(reason);
                 if stage.mode == Mode::Sequential {
                     break;
@@ -187,8 +206,20 @@ impl<'a> Witness<'a> {
                         batch.unidentified = true
                     }
                 }
-                associations.push(json!({"member":id,"output":role,"collection":link.caller.value,"produced":produced,"identity":identity,"observed":observed.is_some()}));
+                member
+                    .records
+                    .active()
+                    .outputs
+                    .push(crate::CollectedOutput {
+                        role: role.clone(),
+                        collection: link.caller.value.clone(),
+                        produced,
+                        observed: observed.is_some(),
+                        identity: identity.cloned().map(ItemId::new).transpose()?,
+                    });
+                associations.push(json!({"visit":visit_id,"member":id,"output":role,"collection":link.caller.value,"produced":produced,"identity":identity,"observed":observed.is_some()}));
             }
+            member.records.leave();
         }
         event["members"] = json!(logs);
         event["associations"] = json!(associations);

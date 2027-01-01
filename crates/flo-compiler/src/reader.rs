@@ -4,13 +4,14 @@ use saphyr_parser::{Event, Marker, Parser, ScalarStyle};
 use std::collections::HashMap;
 
 pub struct Node {
+    pub quoted: bool,
     pub span: Span,
     pub kind: Kind,
 }
 pub enum Kind {
     String(String),
     True,
-    Other,
+    Other(String),
     Map(Vec<(Node, Node)>),
     List(Vec<Node>),
 }
@@ -89,6 +90,7 @@ pub fn read(source: &str) -> Result<Vec<Node>> {
             start: pos(range.start),
             end: pos(range.end),
         };
+        let mut quoted = false;
         let kind = match ev {
             Event::StreamStart
             | Event::StreamEnd
@@ -116,11 +118,12 @@ pub fn read(source: &str) -> Result<Vec<Node>> {
                 }
             }
             Event::Scalar(s, style, 0, None) => {
+                quoted = matches!(style, ScalarStyle::SingleQuoted | ScalarStyle::DoubleQuoted);
                 if style == ScalarStyle::Plain && !plain_string(&s) {
                     if matches!(s.as_ref(), "true" | "True" | "TRUE") {
                         Kind::True
                     } else {
-                        Kind::Other
+                        Kind::Other(s.into_owned())
                     }
                 } else {
                     Kind::String(s.into_owned())
@@ -128,7 +131,7 @@ pub fn read(source: &str) -> Result<Vec<Node>> {
             }
             _ => return Err(Error::yaml(span)),
         };
-        let node = Node { span, kind };
+        let node = Node { quoted, span, kind };
         match stack.last_mut() {
             None => docs.push(node),
             Some((_, Container::List(v))) => v.push(node),

@@ -165,6 +165,11 @@ impl Body<'_> {
                 return Err(Error::new("DUP_USE", n.key.span).related(first));
             }
             let next = n.next.take();
+            let criteria = if n.tag == "process" {
+                Box::default()
+            } else {
+                Box::new(std::mem::take(&mut n.interface.criteria))
+            };
             let action = match n.tag {
                 "process" => Action::Inline(Box::new(bind(n, self.index, self.edges)?)),
                 "ref" => {
@@ -213,7 +218,11 @@ impl Body<'_> {
             let next = next
                 .map(|t| t.resolve(self.owner, arm, self.results))
                 .transpose()?;
-            steps.push(Step { action, next })
+            steps.push(Step {
+                criteria,
+                action,
+                next,
+            })
         }
         Ok(steps)
     }

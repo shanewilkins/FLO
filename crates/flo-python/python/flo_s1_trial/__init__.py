@@ -2,9 +2,9 @@
 
 import json
 
-from ._flo_s1 import compile, compile_revision
+from ._flo_s1 import compile, compile_revision, migrate_json, restore_json
 
-__all__ = ["compile", "compile_revision", "observe"]
+__all__ = ["compile", "compile_revision", "migrate_json", "observe", "restore_json"]
 
 
 def observe(source: str, file: str) -> dict:

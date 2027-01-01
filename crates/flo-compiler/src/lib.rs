@@ -1,17 +1,16 @@
 //! Private compiler trial. Only the small fixture projection expands use paths.
 mod collection;
 mod control;
+mod measurement;
 use control::bind;
 mod interface;
 mod items;
 mod projection;
-mod reader;
-mod trace;
+pub mod reader;
 use flo_core::*;
-pub use projection::{boundary, control_plan, observe};
+pub use projection::{control_plan, observe};
 use reader::{Kind, Node};
 use std::collections::HashMap;
-pub use trace::{MemberInput, StageInputs, StageVisit, trace, trace_collections};
 
 #[derive(Debug)]
 pub struct OutputCollision {
@@ -133,6 +132,13 @@ fn shape(n: &Node, top: bool, extended: bool) -> Result<Syntax> {
             }
             (_, Some("next")) if extended && !top => next = Some(control::transfer(v, false)?),
             ("decision", Some("inputs")) => interface::field(&mut interface, k, v)?,
+            (
+                "process" | "ref" | "decision" | "queue",
+                Some(
+                    "requirements" | "performed_by" | "location" | "uses" | "processing_time"
+                    | "setup_time" | "lead_time" | "wait_time",
+                ),
+            ) if extended => measurement::field(&mut interface.criteria, k, v)?,
             ("process", _) if extended => interface::field(&mut interface, k, v)?,
             _ => return Err(Error::form(k.span)),
         }
@@ -221,8 +227,9 @@ pub fn compile_revision(file: &str, source: &str, revision: &str) -> Result<Mode
 fn build(file: &str, source: &str, revision: Option<&str>) -> Result<Model> {
     resolve(source, revision.is_some())
         .map(|definitions| Model {
+            source: source.into(),
             file: file.into(),
-            revision: revision.map(str::to_owned),
+            revision: revision.map(|s| RevisionId::new(s).expect("validated revision")),
             definitions,
         })
         .map_err(|mut e| {

@@ -1,0 +1,40 @@
+process: fulfil_order
+name: Fulfil an order
+unit_of_analysis: customer_order
+start: drop_off
+end: message_sent
+inputs: [garments, service_request]
+outputs: [package, readiness_message]
+items:
+  - id: customer_order
+    name: Customer order
+    properties:
+      service:
+        domain: category
+        values: [standard, express]
+        description: Service purchased for this order at drop-off.
+      ready:
+        domain: boolean
+        description: >
+          All garments are accounted for, the package is
+          acceptable and the customer can collect it.
+requirements:
+  - id: same_day_promise
+    name: Same-day service
+    description: Customers who come in by nine get a message by five.
+    when:
+      start:
+        clock: local
+        at_or_before: "09:00"
+    deadline:
+      clock: local
+      day: same_day
+      by: "17:00"
+  - id: ready_at_notification
+    at_end:
+      customer_order.ready: true
+  - id: express_promise
+    when: {customer_order.service: express}
+    lead_time:
+      clock: operating
+      maximum: {value: 240, unit: min}

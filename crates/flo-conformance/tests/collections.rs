@@ -1,4 +1,5 @@
-use flo_compiler::{compile_revision, control_plan, trace};
+use flo_compiler::{compile_revision, control_plan};
+use flo_conformance::trace;
 const INVOICES: &str = include_str!("../../../tests/fixtures/compiler/collections/invoices.flo");
 const INSPECTION: &str =
     include_str!("../../../tests/fixtures/compiler/collections/inspection.flo");
@@ -14,7 +15,7 @@ fn missing_roster_cannot_complete() {
     }
 }
 
-use flo_compiler::trace_collections;
+use flo_conformance::trace_collections;
 use serde_json::{Value, json};
 const ONE: &str = include_str!("../../../tests/fixtures/compiler/collections/one-pass.flo");
 const TWO: &str = include_str!("../../../tests/fixtures/compiler/collections/two-pass.flo");

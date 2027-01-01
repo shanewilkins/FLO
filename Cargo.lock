@@ -14,6 +14,15 @@ version = "0.0.0"
 dependencies = [
  "flo-core",
  "saphyr-parser",
+ "serde_json",
+]
+
+[[package]]
+name = "flo-conformance"
+version = "0.0.0"
+dependencies = [
+ "flo-compiler",
+ "flo-core",
  "serde",
  "serde_json",
 ]
@@ -21,13 +30,28 @@ dependencies = [
 [[package]]
 name = "flo-core"
 version = "0.0.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "flo-exchange"
+version = "0.0.0"
+dependencies = [
+ "flo-compiler",
+ "flo-conformance",
+ "flo-core",
+ "serde_json",
+]
 
 [[package]]
 name = "flo-python"
 version = "0.0.0"
 dependencies = [
  "flo-compiler",
+ "flo-conformance",
  "flo-core",
+ "flo-exchange",
  "pyo3",
  "serde_json",
 ]

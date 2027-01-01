@@ -6,7 +6,7 @@ import statistics
 import time
 from pathlib import Path
 
-from flo_s1_trial import compile, compile_revision, observe
+from flo_s1_trial import compile, compile_revision, migrate_json, observe, restore_json
 
 
 def check_boundaries(folder: Path):
@@ -72,7 +72,23 @@ def check_collections(folder: Path):
     for name, count in [("one-pass.flo", 1), ("two-pass.flo", 2)]:
         result = build(name)
         stages = {"clean/@each[1]": [{"roster": ["L1", "L2"]}]}
-        t = json.loads(result.trace_json({}, stages=json.dumps(stages)))
+        t = json.loads(
+            result.trace_json({}, stages=json.dumps(stages), run="laundry-1")
+        )
+        archive = result.export_history_json(json.dumps(t["history"]))
+        visits = t["history"]["visits"]
+        washes = [v for v in visits if v["path"][-1] == {"key": "wash"}]
+        reports = json.loads(
+            result.check_history_json(
+                archive, json.dumps([{"visit": v["id"]} for v in washes])
+            )
+        )
+        if (
+            len(reports) != 2
+            or reports[0]["run"] != "laundry-1"
+            or reports[0]["occurrence"]["parent"] == reports[1]["occurrence"]["parent"]
+        ):
+            raise AssertionError(reports)
         if len(t["events"]) != count or t["status"] != "complete":
             raise AssertionError(t)
     batch = build("invoices.flo")
@@ -102,9 +118,73 @@ def check_collections(folder: Path):
     print("Collection checks passed")
 
 
+def check_measurements(folder: Path):
+    """Exercise the Friday comparison through the installed extension."""
+    model = compile_revision((folder / "friday.flo").read_text(), "friday", "r1")
+    evidence = {
+        "revision": "r1",
+        "path": "fulfil_order",
+        "run": "WNF-003",
+        "visit": "v1",
+        "scope": {
+            "basis": "Friday trial",
+            "unit": "WNF-003",
+            "purpose": "audit",
+            "period": "Friday",
+            "applies": True,
+        },
+        "timeline": {
+            "clock": "operating",
+            "source": "Friday log",
+            "unit": "min",
+            "readings": {"start": [12.1], "end": [178.4]},
+            "calendar": {
+                "site": "shop",
+                "zone": "America/New_York",
+                "start_date": "2026-01-02",
+                "mapping": "Friday schedule",
+                "cutoffs": {"09:00": 120, "17:00": 600},
+            },
+        },
+    }
+    result = json.loads(model.check_json(json.dumps(evidence)))
+    if [row["finding"] for row in result["findings"]] != [
+        "Satisfied",
+        "Unknown",
+        "Unknown",
+    ] or result["intervals"][0]["value"] != 9_978_000_000:
+        raise AssertionError(result)
+    snapshot = model.export_json(json.dumps([evidence]))
+    restored = restore_json(snapshot)
+    if restored.export_json() != snapshot:
+        raise AssertionError("Snapshot failed round trip")
+    if json.loads(restored.project_json("measurements"))["data"] != [result]:
+        raise AssertionError("Visit findings changed")
+    print("Measurement and exchange checks passed")
+
+
+def check_migration(folder: Path):
+    """Round trip a released timing profile and its separate selectors."""
+    contexts = {
+        f"service/pack.{measure}": {"clock": "operating", "cohort": "Friday"}
+        for measure in ("processing_time", "setup_time")
+    }
+    source = (folder / "timed.flo").read_text()
+    report = migrate_json(source, "legacy", "0.5", "v3", json.dumps(contexts))
+    restored = restore_json(report)
+    if restored.export_json() != report:
+        raise AssertionError("Migration failed round trip")
+    nodes = json.loads(restored.project_json("precedence"))["data"]["nodes"]
+    if [n["path"] for n in nodes] != ["service/pack"]:
+        raise AssertionError(nodes)
+    print("Migration and precedence checks passed")
+
+
 def main():
     """Compare every fixture and report timings for two representative inputs."""
     fixtures = Path(__file__).resolve().parents[2] / "tests/fixtures/compiler/s1"
+    check_migration(fixtures.parent / "exchange")
+    check_measurements(fixtures.parent / "measurement")
     check_collections(fixtures.parent / "collections")
     check_control(fixtures.parent / "control")
     check_boundaries(fixtures.parent / "boundaries")

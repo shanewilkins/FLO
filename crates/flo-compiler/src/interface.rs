@@ -18,7 +18,7 @@ impl Node {
         }
         Ok(t)
     }
-    fn label(&self) -> Result<Text> {
+    pub fn label(&self) -> Result<Text> {
         let t = self.text()?;
         if t.value.trim().is_empty() {
             return Err(Error::form(t.span));
@@ -48,7 +48,7 @@ impl Node {
             _ => Err(Error::form(self.span)),
         }
     }
-    fn names(&self, ids: bool) -> Result<Vec<Text>> {
+    pub fn names(&self, ids: bool) -> Result<Vec<Text>> {
         let mut seen = HashMap::new();
         let mut names = vec![];
         for n in self.list()? {

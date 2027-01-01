@@ -1,4 +1,5 @@
-use flo_compiler::{compile_revision, trace};
+use flo_compiler::compile_revision;
+use flo_conformance::trace;
 use serde_json::json;
 const RETRY: &str = include_str!("../../../tests/fixtures/compiler/control/retry.flo");
 const RESULTS: &str = include_str!("../../../tests/fixtures/compiler/control/results.flo");
@@ -162,7 +163,7 @@ fn join_requires_every_arm() {
     assert_eq!(events[0]["arms"].as_array().unwrap().len(), 2);
     assert_eq!(
         events[1],
-        json!({"kind":"join","path":"clean/clean_loads","id":"loads_reunited"})
+        json!({"kind":"join","visit":events[0]["visit"],"path":"clean/clean_loads","id":"loads_reunited"})
     );
     assert_eq!(events[2]["path"], "clean/prepare");
     for state in ["blocked", "unknown"] {

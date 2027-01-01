@@ -5,6 +5,8 @@ edition = "2024"
 publish = false
 
 [dependencies]
+flo-exchange = { path = "../flo-exchange" }
+flo-conformance = { path = "../flo-conformance" }
 serde_json = "1"
 flo-core = { path = "../flo-core" }
 flo-compiler = { path = "../flo-compiler" }

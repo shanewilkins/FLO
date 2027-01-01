@@ -131,20 +131,39 @@ Cross-revision evidence still requires external correspondence and independent v
 ## Structured control increment
 
 The [private compiler](../../../docs/engineering/compiler.md#private-structured-control) now checks fixed parallel arms, decision findings, procedure results and lexical transfers.
-The [control tests](../../../crates/flo-compiler/tests/control.rs) cover the required two folds and three checks, swapped results, missing handlers, incomplete routes and arm escapes.
+The [control tests](../../../crates/flo-conformance/tests/control.rs) cover the required two folds and three checks, swapped results, missing handlers, incomplete routes and arm escapes.
 The [Riverside case](../../../tests/fixtures/compiler/control/riverside.flo) repeats review after clarification while retaining one receipt.
 The Python trial wheel exposes the static plan and a bounded trace.
 Review the private grammar, diagnostic codes and result-interface changes before publishing an exchange contract.
+
+## Collection increment
+
+The [collection probe](../../../docs/engineering/compiler.md#private-collection-stages) supports one compiled body per stage, visit-local members, receipt checks and all-member completion.
+The [Rust cases](../../../crates/flo-conformance/tests/collections.rs) exercise both laundry barriers, sequential stopping, missing versus empty rosters, member-local retries, type and scope errors, renamed outputs, shared invoices and conditional maintenance requests.
+The installed macOS trial wheel covers all four fixture files.
+The [visit checker](../../../docs/engineering/compiler.md#private-requirements-and-measurement) applies external scope to receipt checks and process requirements.
+The [measurement tests](../../../crates/flo-conformance/tests/measurement.rs) cover the eight Friday cases, WNF-003, WNF-016, WNF-019, setup evidence, coverage and inherited rules.
+The installed macOS wheel checks the Friday promise and its independent property observations.
+
+The [private exchange trial](../../../docs/engineering/compiler.md#private-exchange-and-projections) replays source, bindings, observations and findings on import.
+The [Rust comparisons](../../../crates/flo-exchange/tests/exchange.rs) distinguish barriers, priority, grouping and overlapping intervals.
+The [one-way utility](../../../docs/engineering/compiler.md#private-one-way-migration) converts the released linear example and identifies the rework loop for review.
+The installed wheel exercises snapshot and migration replay.
+
+The [semantic architecture](../../../docs/engineering/architecture.md#rewrite-target) separates compilation, conformance and exchange.
+[History checks](../../../crates/flo-conformance/tests/history.rs) cover typed identities, visit containment, nested passes, member separation and parallel state isolation.
+Evidence outside a declared category domain produces a conflict.
+The history artifact is private and independent of the source snapshot.
 
 ## Before freezing the wider representation
 
 | Next capability | Specification work and discriminating test |
 |---|---|
 | Boundaries, identity and items | Private snapshot queries implemented. Define public correspondence encoding with the exchange contract and check claims before evidence reuse. |
-| Control flow | Implemented for private trials. Verify member-scope escapes with collections and compare public result sets across revisions before release. |
-| Collections | Implement [Option D](../../../docs/language_specification.md). Check generated stage addresses under PATH-01 and invalid field combinations under SELECT-01. Check unknown versus discretionary priority, empty versus unavailable rosters and the one-pass versus two-pass laundry barrier. |
-| Requirements and measurement | Resolve subjects, clocks, provenance and applicable references. Preserve a measured whole without inventing parts. Test the [measurement register](77a16e17-flo-measurement-repairs-and-release-checks.md) against overlap and missing evidence. |
-| Exchange, views and migration | Compare the observations required of each projection. Specify loss diagnostics, artifact versions and one-way mappings before changing the public schemas. Flag ambiguous legacy routes for review. |
+| Control flow | Implemented for private trials. Member-scope escapes checked. Compare public result sets across revisions before release. |
+| Collections | Implemented for private trials. Preserve stage policy, scoped visits and output identity in downstream projections. |
+| Requirements and measurement | Private visit checks implemented. Carry evidence, clock mappings and provenance through exchange and verify the [measurement register](77a16e17-flo-measurement-repairs-and-release-checks.md) before migration. |
+| Exchange, views and migration | Private replay, projections and conservative migration implemented. Validate downstream compatibility, review unsupported legacy mappings and define public schemas and diagnostics before cutover. |
 
 ## Release work on a separate schedule
 

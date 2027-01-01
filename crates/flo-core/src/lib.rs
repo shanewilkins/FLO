@@ -13,8 +13,9 @@ pub struct Text {
 pub struct DefinitionId(pub usize);
 #[derive(Debug)]
 pub struct Model {
+    pub source: String,
     pub file: String,
-    pub revision: Option<String>,
+    pub revision: Option<RevisionId>,
     pub definitions: Vec<Definition>,
 }
 #[derive(Debug)]
@@ -26,6 +27,8 @@ pub struct Definition {
     pub span: Span,
     pub steps: Vec<Step>,
 }
+mod measurement;
+pub use measurement::*;
 mod control;
 pub use control::*;
 
@@ -34,6 +37,7 @@ pub use boundary::*;
 
 #[derive(Debug, Default)]
 pub struct Interface {
+    pub criteria: Criteria,
     pub inputs: Vec<Text>,
     pub outputs: Vec<Text>,
     pub unit: Option<Text>,
@@ -76,3 +80,6 @@ pub struct Property {
     pub domain: Domain,
     pub description: Option<Text>,
 }
+
+mod identity;
+pub use identity::*;

@@ -58,28 +58,6 @@ pub fn observe(result: &Result<Model>) -> Value {
     json!({"root":defs[0].id.value,"definitions":defs.iter().map(|d|&d.id.value).collect::<Vec<_>>(),"atoms":atoms,"references":refs})
 }
 
-/// Private query projection. A stale revision or nonexistent path has no result.
-pub fn boundary(model: &Model, revision: &str, path: &str) -> Option<Value> {
-    let b = model.boundary(revision, path)?;
-    let scoped = |n: &flo_core::ScopedName| json!({"scope":n.scope,"name":n.name});
-    let roles = |associations: &[flo_core::Association]| {
-        associations
-            .iter()
-            .map(|a| {
-                json!({
-                "role":a.role,"item":scoped(&a.item),"binding":a.binding.map(|s|s.start)
-                })
-            })
-            .collect::<Vec<_>>()
-    };
-    Some(json!({
-    "revision":revision,"path":path,"results":b.definition.results.iter().map(|t|&t.value).collect::<Vec<_>>(),"definition":b.definition.id.value,"declaration":b.definition.id.span.start,
-    "start":b.start.as_ref().map(scoped),"end":b.end.as_ref().map(scoped),
-    "unit_of_analysis":b.unit.as_ref().map(scoped),
-    "inputs":roles(&b.inputs),"outputs":roles(&b.outputs)
-    }))
-}
-
 /// Preserve all alternatives once per declaration, independently of a trace.
 /// References point into the file table and never expand the called body.
 pub fn control_plan(model: &Model) -> Value {
