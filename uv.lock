@@ -405,7 +405,7 @@ dev = [
 requires-dist = [
     { name = "click", specifier = ">=8.1" },
     { name = "jsonschema", specifier = ">=4.26.0" },
-    { name = "mpi-theme", specifier = ">=0.2,<0.3" },
+    { name = "mpi-theme", specifier = ">=0.2,<0.4" },
     { name = "networkx", specifier = ">=3.6" },
     { name = "opentelemetry-api", specifier = ">=1.20.0" },
     { name = "opentelemetry-sdk", specifier = ">=1.20.0" },
@@ -654,10 +654,10 @@ wheels = [
 
 [[package]]
 name = "mpi-theme"
-version = "0.2.1"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/08/57eaabaeb03a238625393aa4c05bbfa750aacfa9cdb774987c917545979d/mpi_theme-0.2.1-py3-none-any.whl", hash = "sha256:8cf7e41c9857604f408d9a01f0d388d2ba7cd5a584ea8166b90946d04b54abbd", size = 1222536, upload-time = "2026-12-14T14:12:14.685Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/7e/68290f73dbf13175e4c7d3ff79daaff520783e65f2318b2aeb3b891835ed/mpi_theme-0.3.0-py3-none-any.whl", hash = "sha256:3b922c89bce6931625c08da260047a76b3ba96583eafd879b9baa5c62272ccc3", size = 1249647, upload-time = "2026-12-17T18:51:47.453Z" },
 ]
 
 [[package]]
